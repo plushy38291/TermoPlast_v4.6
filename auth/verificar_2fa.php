@@ -132,8 +132,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <form method="post" action="">
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Código de verificación</label>
-                    <input type="text" name="codigo" inputmode="numeric" pattern="\d{6}" maxlength="6"
+                    <label for="verifi_codigo">Código de verificación</label>
+                    <input id="verifi_codigo" type="text" name="codigo" inputmode="numeric" pattern="\d{6}" maxlength="6"
                            placeholder="______" autocomplete="one-time-code" autofocus required
                            style="letter-spacing:6px; text-align:center; font-size:1.3rem;">
                 </div>

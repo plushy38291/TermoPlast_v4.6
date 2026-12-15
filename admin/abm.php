@@ -318,22 +318,22 @@ $flash_t = ($_GET['t'] ?? 'success') === 'error' ? 'error' : 'success';
                 <div class="abm-grid">
                     <?php foreach ($campos as $col => $def): ?>
                         <div class="form-group">
-                            <label><?php echo htmlspecialchars($def['label']); ?>
+                            <label for="abm_<?php echo $col; ?>"><?php echo htmlspecialchars($def['label']); ?>
                                 <?php if (!empty($def['req']) && !($def['tipo']==='password' && $form_id)): ?><span style="color:var(--danger)">*</span><?php endif; ?>
                             </label>
                             <?php $v = val_campo($col, $old, $editando); ?>
                             <?php if ($def['tipo'] === 'select'): ?>
-                                <select name="<?php echo $col; ?>">
+                                <select name="<?php echo $col; ?>" id="abm_<?php echo $col; ?>">
                                     <?php foreach ($def['opciones'] as $ov => $ol): ?>
                                         <option value="<?php echo htmlspecialchars($ov); ?>" <?php echo ((string)$v === (string)$ov) ? 'selected' : ''; ?>><?php echo htmlspecialchars($ol); ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             <?php elseif ($def['tipo'] === 'password'): ?>
-                                <input type="password" name="<?php echo $col; ?>" autocomplete="new-password"
+                                <input type="password" name="<?php echo $col; ?>" id="abm_<?php echo $col; ?>" autocomplete="new-password"
                                        placeholder="<?php echo $form_id ? 'Dejar vacío para no cambiarla' : '••••••••'; ?>">
                             <?php else: ?>
                                 <input type="<?php echo $def['tipo'] === 'number' ? 'number' : ($def['tipo'] === 'email' ? 'email' : 'text'); ?>"
-                                       name="<?php echo $col; ?>"
+                                       name="<?php echo $col; ?>" id="abm_<?php echo $col; ?>"
                                        value="<?php echo htmlspecialchars((string)$v); ?>"
                                        <?php echo isset($def['step']) ? 'step="' . htmlspecialchars($def['step']) . '"' : ''; ?>
                                        <?php echo !empty($def['max']) ? 'maxlength="' . (int)$def['max'] . '"' : ''; ?>>

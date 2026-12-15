@@ -143,12 +143,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <form method="post" action="">
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="username" required>
+                    <label for="login_email">Email</label>
+                    <input id="login_email" type="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="username" required>
                 </div>
                 <div class="form-group">
-                    <label>Contraseña</label>
-                    <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+                    <label for="login_password">Contraseña</label>
+                    <input id="login_password" type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
                 </div>
                 <button type="submit" class="btn btn-block">Entrar →</button>
             </form>

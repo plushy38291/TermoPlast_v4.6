@@ -2,6 +2,7 @@
 require __DIR__ . '/../includes/proteger.php';
 require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../includes/funciones.php';
 require __DIR__ . '/../config/catalogo.php';
 
 // ------------------------------------------------------------
@@ -120,7 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                             <span class="badge <?php echo claseBadgeDiseno($d['estado']); ?>"><?php echo $ESTADOS_DISENO[$d['estado']] ?? $d['estado']; ?></span>
                         </div>
                         <p style="font-size:0.85rem; margin-bottom:4px;">Tipo: <strong><?php echo $NOMBRE_LINDO[$d['tipo_objeto']] ?? $d['tipo_objeto']; ?></strong></p>
-                        <p style="font-size:0.85rem; margin-bottom:4px;">Medidas: <?php echo $d['ancho_mm']; ?> × <?php echo $d['largo_mm']; ?> × <?php echo $d['espesor_mm']; ?> mm</p>
+                        <p style="font-size:0.85rem; margin-bottom:4px;">Medidas: <?php echo tp_num((float)$d['ancho_mm']); ?> × <?php echo tp_num((float)$d['largo_mm']); ?> × <?php echo tp_num((float)$d['espesor_mm']); ?> mm</p>
                         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">Subido el <?php echo date("d/m/Y", strtotime($d['fecha_subida'])); ?></p>
 
                         <?php if ($d['estado'] === 'rechazado'): ?>

@@ -34,7 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['cancelar_pedido'])) {
     }
 }
 
-$sql = "SELECT p.id, p.cantidad, p.gramos_totales, p.estado, p.fecha, p.codigo,
+entrega_columna_ok($pdo);
+$sql = "SELECT p.id, p.cantidad, p.gramos_totales, p.estado, p.fecha, p.codigo, p.entregado_en,
                d.nombre AS diseno_nombre, d.tipo_objeto, m.nombre AS material_nombre
         FROM pedidos p
         INNER JOIN disenos d    ON p.diseno_id   = d.id
@@ -47,7 +48,7 @@ $pedidos = $stmt->fetchAll();
 $listos_retiro = [];
 $en_proceso    = [];
 foreach ($pedidos as $p) {
-    if ($p['estado'] === 'finalizado') $listos_retiro[] = $p;
+    if ($p['estado'] === 'finalizado' && empty($p['entregado_en'])) $listos_retiro[] = $p;
     elseif ($p['estado'] !== 'cancelado') $en_proceso[] = $p;
 }
 
@@ -128,7 +129,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                     <div class="retiro-lista">
                         <?php foreach ($listos_retiro as $p): ?>
                             <div class="retiro-item">
-                                <div><strong>#<?php echo $p['id']; ?></strong> — <?php echo htmlspecialchars($p['diseno_nombre']); ?> (<?php echo $NOMBRE_LINDO[$p['tipo_objeto']] ?? $p['tipo_objeto']; ?>) × <?php echo $p['cantidad']; ?></div>
+                                <div><strong>#<?php echo $p['id']; ?></strong> — <?php echo htmlspecialchars(tp_nombre_pieza($p['diseno_nombre'], $p['tipo_objeto'], $NOMBRE_LINDO)); ?> × <?php echo $p['cantidad']; ?></div>
                                 <span class="badge badge-finalizado">Listo para retirar</span>
                             </div>
                         <?php endforeach; ?>
@@ -142,7 +143,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                     <?php $paso_actual = $PASO_POR_ESTADO[$p['estado']] ?? 1; ?>
                     <div class="card fade-in">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-                            <h3 style="margin:0;">Pedido #<?php echo $p['id']; ?> — <?php echo htmlspecialchars($p['diseno_nombre']); ?> (<?php echo $NOMBRE_LINDO[$p['tipo_objeto']] ?? $p['tipo_objeto']; ?>) × <?php echo $p['cantidad']; ?></h3>
+                            <h3 style="margin:0;">Pedido #<?php echo $p['id']; ?> — <?php echo htmlspecialchars(tp_nombre_pieza($p['diseno_nombre'], $p['tipo_objeto'], $NOMBRE_LINDO)); ?> × <?php echo $p['cantidad']; ?></h3>
                             <span class="badge <?php echo clase_badge_pedido($p['estado']); ?>"><?php echo $ESTADOS_PEDIDO[$p['estado']] ?? $p['estado']; ?></span>
                         </div>
                         <p style="font-size:0.85rem; margin-bottom:24px;">Material: <?php echo htmlspecialchars($p['material_nombre']); ?></p>
@@ -222,7 +223,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                                     <td data-label="Cantidad"><?php echo $p['cantidad']; ?> un.</td>
                                     <td data-label="Material"><?php echo htmlspecialchars($p['material_nombre']); ?></td>
                                     <td data-label="Fecha"><?php echo date("d/m/Y", strtotime($p['fecha'])); ?></td>
-                                    <td data-label="Estado"><span class="badge <?php echo clase_badge_pedido($p['estado']); ?>"><?php echo $ESTADOS_PEDIDO[$p['estado']] ?? $p['estado']; ?></span></td>
+                                    <td data-label="Estado"><?php if ($p['estado'] === 'finalizado' && !empty($p['entregado_en'])): ?><span class="badge badge-entregado" title="Entregado el <?php echo date('d/m/Y', strtotime($p['entregado_en'])); ?>">Entregado</span><?php else: ?><span class="badge <?php echo clase_badge_pedido($p['estado']); ?>"><?php echo $p['estado'] === 'finalizado' ? 'Listo para retirar' : ($ESTADOS_PEDIDO[$p['estado']] ?? $p['estado']); ?></span><?php endif; ?></td>
                                     <td data-label="Acción"><a href="<?php echo BASE_URL; ?>/pages/hacer_pedido.php?rehacer=<?php echo $p['id']; ?>" style="font-size:0.82rem;">Pedir de nuevo →</a></td>
                                 </tr>
                             <?php endforeach; ?>

@@ -29,8 +29,16 @@
             col.querySelector('.kb-vacio').hidden = cards.length > 0;
             Array.prototype.forEach.call(cards, function (c) {
                 c.setAttribute('data-estado', orden[i]);
-                c.querySelector('[data-dir="-1"]').disabled = (i === 0);
-                c.querySelector('[data-dir="1"]').disabled = (i === orden.length - 1);
+                var atras = c.querySelector('[data-dir="-1"]'), adelante = c.querySelector('[data-dir="1"]');
+                if (atras) atras.disabled = (i === 0);
+                if (adelante) adelante.disabled = (i === orden.length - 1);
+                // El botón "Marcar entregado" solo tiene sentido en Finalizado.
+                var ent = c.querySelector('.kb-entrega');
+                if (orden[i] === 'finalizado' && !ent) {
+                    ent = document.createElement('div'); ent.className = 'kb-entrega';
+                    ent.innerHTML = '<button type="button" class="btn kb-entregar">📦 Marcar entregado</button>';
+                    c.insertBefore(ent, c.querySelector('.kb-mover'));
+                } else if (orden[i] !== 'finalizado' && ent) { ent.remove(); }
             });
         });
     }
@@ -73,7 +81,7 @@
     // ---- Drag & drop ----
     tablero.addEventListener('dragstart', function (e) {
         var c = e.target.closest && e.target.closest('.kb-card');
-        if (!c) return;
+        if (!c || c.classList.contains('kb-entregado')) return;
         arrastrada = c;
         c.classList.add('kb-arrastrando');
         e.dataTransfer.effectAllowed = 'move';
@@ -99,6 +107,33 @@
             col.classList.remove('kb-sobre');
             if (arrastrada) mover(arrastrada, col.getAttribute('data-estado'));
         });
+    });
+
+    // ---- Registrar la entrega ----
+    tablero.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.kb-entregar');
+        if (!b) return;
+        var card = b.closest('.kb-card');
+        b.disabled = true;
+        var datos = new FormData();
+        datos.append('accion', 'entregar');
+        datos.append('csrf', csrf);
+        datos.append('pedido_id', card.getAttribute('data-id'));
+        fetch(window.location.pathname, { method: 'POST', body: datos, credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+                if (!j.ok) throw new Error(j.msg || 'No se pudo registrar la entrega');
+                var hoy = new Date();
+                b.parentNode.innerHTML = '<span class="badge badge-entregado">✓ Entregado ' +
+                    String(hoy.getDate()).padStart(2, '0') + '/' + String(hoy.getMonth() + 1).padStart(2, '0') + '</span>';
+                card.classList.add('kb-entregado');
+                card.setAttribute('draggable', 'false');
+                var mv = card.querySelector('.kb-mover'); if (mv) mv.remove();
+                lista('finalizado').appendChild(card);
+                lista('finalizado').appendChild(lista('finalizado').querySelector('.kb-vacio'));
+                mostrar(j.msg + ' Se le avisó al emprendedor.', true);
+            })
+            .catch(function (err) { b.disabled = false; mostrar(err.message, false); });
     });
 
     // ---- Flechas (celular y teclado) ----

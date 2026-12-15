@@ -24,7 +24,7 @@ if (is_array($cb_cfg) && !empty($cb_cfg['nombre_asistente'])) { $cb_nombre = $cb
     </div>
     <form id="cb-form" class="cb-form" autocomplete="off" data-ajax="1" data-endpoint="<?php echo BASE_URL; ?>/api/chatbot_responder.php">
         <input type="hidden" id="cb-csrf" value="<?php echo htmlspecialchars($_SESSION['csrf'] ?? ''); ?>">
-        <input type="text" id="cb-input" class="cb-input" placeholder="Escribí tu consulta…" maxlength="1000" required>
+        <input type="text" id="cb-input" class="cb-input" aria-label="Escribí tu consulta al asistente" placeholder="Escribí tu consulta…" maxlength="1000" required>
         <button type="submit" class="btn" aria-label="Enviar">→</button>
     </form>
 </section>

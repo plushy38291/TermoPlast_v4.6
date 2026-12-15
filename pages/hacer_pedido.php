@@ -172,8 +172,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                         <?php foreach ($disenos_aprobados as $d): ?>
                             <?php $g = $GRAMOS_POR_TIPO[$d['tipo_objeto']] ?? 0; ?>
                             <option value="<?php echo $d['id']; ?>" data-gramos="<?php echo $g; ?>" <?php echo ($pre_diseno == $d['id']) ? 'selected' : ''; ?>>
-                                <?php echo htmlspecialchars($d['nombre']); ?>
-                                (<?php echo $NOMBRE_LINDO[$d['tipo_objeto']] ?? $d['tipo_objeto']; ?>)
+                                <?php echo htmlspecialchars(tp_nombre_pieza($d['nombre'], $d['tipo_objeto'], $NOMBRE_LINDO)); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>

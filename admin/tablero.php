@@ -14,6 +14,7 @@ require __DIR__ . '/../includes/funciones.php';
 require __DIR__ . '/../includes/avisos.php';
 
 $COLUMNAS = ['registrado', 'en_calentamiento', 'moldeado', 'finalizado'];
+entrega_columna_ok($pdo);
 
 // ---- Mover un pedido (pedido por fetch desde tablero.js) ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'mover') {
@@ -29,13 +30,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'mover
         echo json_encode(['ok' => false, 'msg' => 'Movimiento no válido.']);
         exit;
     }
+    $ent = $pdo->prepare("SELECT entregado_en FROM pedidos WHERE id = ?");
+    $ent->execute([$pid]);
+    if ($ent->fetchColumn()) {
+        echo json_encode(['ok' => false, 'msg' => "El pedido #{$pid} ya fue entregado; no se puede mover."]);
+        exit;
+    }
     $res = pedido_cambiar_estado($pdo, $pid, $estado, $ESTADOS_PEDIDO, $_SESSION['admin_usuario'] ?? 'Administrador');
     echo json_encode(['ok' => $res['ok'], 'msg' => $res['msg']]);
     exit;
 }
 
+// ---- Registrar la ENTREGA de un pedido finalizado ----
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'entregar') {
+    header('Content-Type: application/json; charset=utf-8');
+    if (!hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? ''))) {
+        http_response_code(419);
+        echo json_encode(['ok' => false, 'msg' => 'La sesión venció. Recargá la página.']);
+        exit;
+    }
+    $pid = filter_input(INPUT_POST, 'pedido_id', FILTER_VALIDATE_INT);
+    $res = $pid ? pedido_marcar_entregado($pdo, $pid, $_SESSION['admin_usuario'] ?? 'Administrador')
+                : ['ok' => false, 'msg' => 'Pedido no válido.'];
+    echo json_encode($res);
+    exit;
+}
+
 // ---- Pedidos por columna ----
-$sql = "SELECT p.id, p.cantidad, p.gramos_totales, p.estado, p.fecha, p.codigo,
+$sql = "SELECT p.id, p.cantidad, p.gramos_totales, p.estado, p.fecha, p.codigo, p.entregado_en,
                COALESCE(e.nombre, '(sin emprendedor)') AS emprendedor,
                COALESCE(d.nombre, '') AS diseno, COALESCE(d.tipo_objeto, '') AS tipo,
                COALESCE(m.nombre, '') AS material
@@ -44,20 +66,22 @@ $sql = "SELECT p.id, p.cantidad, p.gramos_totales, p.estado, p.fecha, p.codigo,
         LEFT JOIN disenos d       ON d.id = p.diseno_id
         LEFT JOIN materiales m    ON m.id = p.material_id
         WHERE p.estado IN ('registrado','en_calentamiento','moldeado')
-           OR (p.estado = 'finalizado' AND p.fecha >= (NOW() - INTERVAL 30 DAY))
+           OR (p.estado = 'finalizado' AND p.entregado_en IS NULL)
+           OR (p.estado = 'finalizado' AND p.entregado_en >= (NOW() - INTERVAL 7 DAY))
         ORDER BY p.fecha ASC, p.id ASC";
 $por = array_fill_keys($COLUMNAS, []);
 try {
     foreach ($pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC) as $r) { $por[$r['estado']][] = $r; }
 } catch (PDOException $e) { /* tablero vacío */ }
-// En "Finalizado" mostramos los más nuevos primero.
+// En "Finalizado": primero los que esperan retiro, después los entregados.
 $por['finalizado'] = array_reverse($por['finalizado']);
+usort($por['finalizado'], fn($a, $b) => (int)!empty($a['entregado_en']) <=> (int)!empty($b['entregado_en']));
 
 $AYUDA = [
     'registrado'       => 'Pedidos nuevos esperando turno',
     'en_calentamiento' => 'Tapitas en la prensa caliente',
     'moldeado'         => 'Pieza prensada, enfriando',
-    'finalizado'       => 'Listos para retirar (últimos 30 días)',
+    'finalizado'       => 'Listos para retirar · entregados en los últimos 7 días',
 ];
 ?>
 <!DOCTYPE html>
@@ -92,7 +116,8 @@ $AYUDA = [
                     <div class="kb-lista">
                         <?php foreach ($por[$col] as $p):
                             $tapitas = $PESO_TAPITA_G > 0 ? (int)ceil($p['gramos_totales'] / $PESO_TAPITA_G) : 0; ?>
-                            <article class="kb-card" draggable="true" tabindex="0" data-id="<?php echo (int)$p['id']; ?>" data-estado="<?php echo $col; ?>">
+                            <?php $entregado = !empty($p['entregado_en']); ?>
+                            <article class="kb-card<?php echo $entregado ? ' kb-entregado' : ''; ?>" draggable="<?php echo $entregado ? 'false' : 'true'; ?>" tabindex="0" data-id="<?php echo (int)$p['id']; ?>" data-estado="<?php echo $col; ?>">
                                 <div class="kb-card-top">
                                     <strong>#<?php echo (int)$p['id']; ?></strong>
                                     <span class="kb-tipo"><?php echo htmlspecialchars($NOMBRE_LINDO[$p['tipo']] ?? ucfirst($p['tipo'])); ?> × <?php echo (int)$p['cantidad']; ?></span>
@@ -103,10 +128,21 @@ $AYUDA = [
                                     <span>🧴 <?php echo number_format($tapitas, 0, ',', '.'); ?> tapitas · <?php echo htmlspecialchars($p['material']); ?></span>
                                     <span>📅 <?php echo date('d/m', strtotime($p['fecha'])); ?></span>
                                 </div>
+                                <?php if ($col === 'finalizado'): ?>
+                                    <div class="kb-entrega">
+                                        <?php if ($entregado): ?>
+                                            <span class="badge badge-entregado">✓ Entregado <?php echo date('d/m', strtotime($p['entregado_en'])); ?></span>
+                                        <?php else: ?>
+                                            <button type="button" class="btn kb-entregar">📦 Marcar entregado</button>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!$entregado): ?>
                                 <div class="kb-mover">
                                     <button type="button" class="kb-btn" data-dir="-1" aria-label="Mover a la etapa anterior" <?php echo $i === 0 ? 'disabled' : ''; ?>>◀</button>
                                     <button type="button" class="kb-btn" data-dir="1" aria-label="Mover a la etapa siguiente" <?php echo $i === count($COLUMNAS) - 1 ? 'disabled' : ''; ?>>▶</button>
                                 </div>
+                                <?php endif; ?>
                             </article>
                         <?php endforeach; ?>
                         <p class="kb-vacio"<?php echo $por[$col] ? ' hidden' : ''; ?>>Sin pedidos</p>

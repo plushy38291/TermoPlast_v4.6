@@ -14,14 +14,15 @@ require __DIR__ . '/../config/conexion.php';
 if (!headers_sent()) {
     $n = csp_nonce();
     header("Content-Security-Policy: default-src 'self'; "
-         . "img-src 'self' data: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com; "
+         . "img-src 'self' data: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://tile.openstreetmap.org; "
          . "style-src 'self' 'unsafe-inline'; "
          . "script-src 'self' 'nonce-$n'; "
          . "object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
 }
 
 // CARTO exige una API key gratuita (https://carto.com/basemaps/apikey). Se lee de la
-// variable de entorno CARTO_KEY (archivo .env). Sin clave, el mapa muestra solo el aviso.
+// variable de entorno CARTO_KEY (archivo .env). Sin clave se usa el mapa estándar de
+// OpenStreetMap (no pide clave), así el mapa siempre se ve.
 $carto_key = getenv('CARTO_KEY') ?: '';
 
 // Puntos activos desde la base (tabla puntos_retiro, con lat/lng).
@@ -66,7 +67,7 @@ try {
                     <div class="mapa-offline-card">
                         <span class="mapa-offline-ic">🛰️</span>
                         <strong>Mapa sin conexión</strong>
-                        <p>No se pudo cargar el mapa (sin internet o falta la clave CARTO_KEY). Igual podés ver las direcciones en la lista de abajo 👇</p>
+                        <p>No se pudo cargar el mapa (parece que no hay conexión a internet). Igual podés ver las direcciones en la lista de abajo 👇</p>
                     </div>
                 </div>
             </div>
@@ -116,15 +117,17 @@ try {
         function ocultarOffline(){ if (offline) offline.hidden = true; }
         // Tiles de CARTO (basados en OpenStreetMap). Requieren una API key gratuita
         // (CARTO_KEY). {r} carga la versión retina. Dejar visible la atribución.
-        var capa = L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(CARTO_KEY), {
-            maxZoom: 20,
-            attribution: '© OpenStreetMap contributors · © CARTO'
-        });
+        // Sin CARTO_KEY: mapa estándar de OpenStreetMap (gratis, sin clave).
+        var capa = CARTO_KEY
+            ? L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(CARTO_KEY), {
+                maxZoom: 20, attribution: '© OpenStreetMap contributors · © CARTO' })
+            : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19, attribution: '© OpenStreetMap contributors' });
         capa.on('tileload',  function(){ ok++;  ocultarOffline(); });
         capa.on('tileerror', function(){ err++; mostrarOffline(); });
-        if (CARTO_KEY) { capa.addTo(mapa); } else { mostrarOffline(); }
+        capa.addTo(mapa);
         // Red tipo portal cautivo / timeout: si en 5 s no cargó ningún tile, avisamos.
-        if (CARTO_KEY) { setTimeout(mostrarOffline, 5000); }
+        setTimeout(mostrarOffline, 5000);
 
         var grupo = [];
         PUNTOS.forEach(function (p) {

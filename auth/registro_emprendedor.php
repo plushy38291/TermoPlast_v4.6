@@ -106,13 +106,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <form method="post" action="">
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Nombre</label>
-                    <input type="text" name="nombre" placeholder="Tu nombre o el de tu emprendimiento"
+                    <label for="regist_nombre">Nombre</label>
+                    <input id="regist_nombre" type="text" name="nombre" placeholder="Tu nombre o el de tu emprendimiento"
                            value="<?php echo htmlspecialchars($_POST['nombre'] ?? ''); ?>" autocomplete="name" required>
                 </div>
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="tucorreo@ejemplo.com"
+                    <label for="regist_email">Email</label>
+                    <input id="regist_email" type="email" name="email" placeholder="tucorreo@ejemplo.com"
                            value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" autocomplete="username" required>
                 </div>
                 <div class="form-group">

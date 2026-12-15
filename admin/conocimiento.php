@@ -175,8 +175,8 @@ if (function_exists('curl_init')) {
                 <h3 style="margin-top:0;">Subir un documento</h3>
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Archivo (.txt, .md, .csv o .pdf — hasta 8 MB)</label>
-                    <input type="file" name="archivo" accept=".txt,.md,.markdown,.csv,.pdf" required>
+                    <label for="conoci_archivo">Archivo (.txt, .md, .csv o .pdf — hasta 8 MB)</label>
+                    <input id="conoci_archivo" type="file" name="archivo" accept=".txt,.md,.markdown,.csv,.pdf" required>
                 </div>
                 <p style="font-size:.82rem; color:var(--text-muted);">El PDF se procesa como texto. Si un PDF es escaneado (imagen), conviene subir su contenido como .txt.</p>
                 <button type="submit" name="subir" class="btn btn-block" <?php echo $servicio_ok ? '' : 'disabled'; ?>>Subir y agregar al conocimiento</button>
@@ -187,12 +187,12 @@ if (function_exists('curl_init')) {
                 <h3 style="margin-top:0;">O pegar texto</h3>
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Nombre (para poder borrarlo luego)</label>
-                    <input type="text" name="nombre" maxlength="120" placeholder="Ej.: Política de garantía">
+                    <label for="conoci_nombre">Nombre (para poder borrarlo luego)</label>
+                    <input id="conoci_nombre" type="text" name="nombre" maxlength="120" placeholder="Ej.: Política de garantía">
                 </div>
                 <div class="form-group">
-                    <label>Texto</label>
-                    <textarea name="texto" rows="6" placeholder="Pegá acá el contenido que querés que el asistente conozca…"></textarea>
+                    <label for="conoci_texto">Texto</label>
+                    <textarea id="conoci_texto" name="texto" rows="6" placeholder="Pegá acá el contenido que querés que el asistente conozca…"></textarea>
                 </div>
                 <button type="submit" name="pegar" class="btn btn-block" <?php echo $servicio_ok ? '' : 'disabled'; ?>>Agregar texto al conocimiento</button>
             </form>

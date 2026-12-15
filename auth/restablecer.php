@@ -106,12 +106,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <?php csrf_campo(); ?>
                     <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
                     <div class="form-group">
-                        <label>Nueva contraseña</label>
-                        <input type="password" name="password" class="pw-fuerza" placeholder="Creá una contraseña segura" minlength="8" autocomplete="new-password" required>
+                        <label for="restab_password">Nueva contraseña</label>
+                        <input id="restab_password" type="password" name="password" class="pw-fuerza" placeholder="Creá una contraseña segura" minlength="8" autocomplete="new-password" required>
                     </div>
                     <div class="form-group">
-                        <label>Repetir contraseña</label>
-                        <input type="password" name="password2" placeholder="Repetí la contraseña" minlength="8" autocomplete="new-password" required>
+                        <label for="restab_password2">Repetir contraseña</label>
+                        <input id="restab_password2" type="password" name="password2" placeholder="Repetí la contraseña" minlength="8" autocomplete="new-password" required>
                     </div>
                     <button type="submit" class="btn btn-block">Guardar nueva contraseña →</button>
                 </form>

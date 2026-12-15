@@ -110,3 +110,19 @@ function pedido_cambiar_estado(PDO $pdo, int $pedido_id, string $nuevo, array $E
     avisar($pdo, (int)$ped['emprendedor_id'], avisos_texto_estado($nuevo, $pedido_id, $pieza), $pedido_id, 'pages/seguimiento.php');
     return ['ok' => true, 'msg' => "¡Pedido #{$pedido_id} actualizado a '{$ESTADOS_PEDIDO[$nuevo]}'!", 'cambio' => true];
 }
+
+/** Registra que el taller entregó un pedido finalizado (y le avisa al emprendedor). */
+function pedido_marcar_entregado(PDO $pdo, int $pedido_id, string $admin): array {
+    entrega_columna_ok($pdo);
+    $st = $pdo->prepare("UPDATE pedidos SET entregado_en = NOW() WHERE id = ? AND estado = 'finalizado' AND entregado_en IS NULL");
+    $st->execute([$pedido_id]);
+    if ($st->rowCount() === 0) {
+        return ['ok' => false, 'msg' => "El pedido #{$pedido_id} no está listo para entregar o ya se entregó."];
+    }
+    registrar_historial($pdo, $pedido_id, 'finalizado', 'Entregado al emprendedor', $admin);
+    $q = $pdo->prepare("SELECT emprendedor_id FROM pedidos WHERE id = ?");
+    $q->execute([$pedido_id]);
+    $eid = (int)$q->fetchColumn();
+    if ($eid) { avisar($pdo, $eid, "📦 Registramos la entrega de tu pedido #{$pedido_id}. ¡Gracias por reciclar con TermoPlast!", $pedido_id, 'pages/seguimiento.php'); }
+    return ['ok' => true, 'msg' => "Pedido #{$pedido_id} marcado como entregado."];
+}

@@ -95,6 +95,7 @@ $confianza = $analisis["confianza"] ?? 0;
 $dudosa    = !empty($analisis["dudosa"]);
 $alts      = $analisis["alternativas"] ?? [];
 $eid = (int)$_SESSION["emprendedor_id"];
+entrega_columna_ok($pdo);
 
 // Nombre "lindo" de cada intención (para pedir aclaración en lenguaje natural).
 $INTENT_LABEL = [
@@ -259,7 +260,7 @@ if ($intencion === "estado_pedido") {
     if ($num_pedido !== null) {
         // Pregunta por UN pedido puntual: respondemos solo por ese (y solo si es suyo).
         $st = $pdo->prepare(
-            "SELECT p.id, p.estado, d.nombre AS diseno
+            "SELECT p.id, p.estado, p.entregado_en, d.nombre AS diseno
              FROM pedidos p LEFT JOIN disenos d ON p.diseno_id = d.id
              WHERE p.id = ? AND p.emprendedor_id = ?"
         );
@@ -275,7 +276,9 @@ if ($intencion === "estado_pedido") {
             $flujo = ['registrado' => 'En calentamiento', 'en_calentamiento' => 'Moldeado', 'moldeado' => 'Finalizado'];
             $siguiente = $flujo[$p["estado"]] ?? null;
             $extra = $siguiente ? " La próxima etapa es <strong>{$siguiente}</strong>."
-                   : ($p["estado"] === 'finalizado' ? " ¡Ya está listo para retirar! 📦" : "");
+                   : ($p["estado"] === 'finalizado'
+                        ? (!empty($p['entregado_en']) ? " Ya lo retiraste el " . date('d/m/Y', strtotime($p['entregado_en'])) . ". ✅" : " ¡Ya está listo para retirar! 📦")
+                        : "");
             $respuesta = "El pedido #{$p['id']} (" . htmlspecialchars($p["diseno"] ?? "diseño")
                        . ") está en <strong>{$estadoLindo}</strong>.{$extra} Podés ver la trazabilidad completa en «Seguimiento».";
         }

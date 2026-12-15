@@ -86,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["actualizar_estado"]))
 try {
     $sqlKg = "SELECT COALESCE(SUM(gramos_totales), 0) / 1000 AS total_kg
               FROM pedidos WHERE estado = 'finalizado'";
-    $totalKg = number_format($pdo->query($sqlKg)->fetchColumn(), 2);
+    $totalKg = tp_num((float)$pdo->query($sqlKg)->fetchColumn(), 2);
 
     $sqlActivos = "SELECT COUNT(*) FROM pedidos
                    WHERE estado IN ('registrado', 'en_calentamiento', 'moldeado')";
@@ -156,8 +156,18 @@ $sqlPedidos = "SELECT
                LEFT JOIN materiales m     ON p.material_id = m.id"
              . $sqlWhere .
              " ORDER BY p.id DESC";
+// Paginación: 20 pedidos por página (con 70+ pedidos la tabla se hacía eterna).
+$POR_PAGINA = 20;
+$pag = max(1, (int)($_GET['pag'] ?? 1));
+$total_pedidos_filtro = 0;
+$total_paginas = 1;
 try {
-    $stmtPed = $pdo->prepare($sqlPedidos);
+    $stCnt = $pdo->prepare("SELECT COUNT(*) FROM pedidos p LEFT JOIN emprendedores e ON p.emprendedor_id = e.id" . $sqlWhere);
+    $stCnt->execute($params);
+    $total_pedidos_filtro = (int)$stCnt->fetchColumn();
+    $total_paginas = max(1, (int)ceil($total_pedidos_filtro / $POR_PAGINA));
+    $pag = min($pag, $total_paginas);
+    $stmtPed = $pdo->prepare($sqlPedidos . " LIMIT " . (int)$POR_PAGINA . " OFFSET " . (int)(($pag - 1) * $POR_PAGINA));
     $stmtPed->execute($params);
     $pedidos = $stmtPed->fetchAll();
 } catch (PDOException $e) {
@@ -218,7 +228,7 @@ try {
                             <strong><?php echo htmlspecialchars($d['nombre']); ?></strong><br>
                             <small><?php echo htmlspecialchars($NOMBRE_LINDO[$d['tipo_objeto']] ?? $d['tipo_objeto']); ?></small>
                         </td>
-                        <td><?php echo $d['ancho_mm']; ?> x <?php echo $d['largo_mm']; ?> x <?php echo $d['espesor_mm']; ?></td>
+                        <td><?php echo tp_num((float)$d['ancho_mm']); ?> × <?php echo tp_num((float)$d['largo_mm']); ?> × <?php echo tp_num((float)$d['espesor_mm']); ?> mm</td>
                         <td>
                             <?php if (!empty($d['archivo_svg'])): ?>
                                 <a href="<?php echo BASE_URL . "/pages/ver_diseno.php?id=" . (int)$d['id']; ?>" target="_blank" rel="noopener">🔍 Ver SVG</a>
@@ -232,14 +242,14 @@ try {
                                 <?php csrf_campo(); ?>
                                 <input type="hidden" name="diseno_id" value="<?php echo $d['id']; ?>">
                                 <div style="display:flex; gap:8px; align-items:center;">
-                                    <select name="estado_diseno" class="select-decision" style="padding:6px 10px; font-size:0.85rem;">
+                                    <select name="estado_diseno" aria-label="Decisión sobre el diseño" class="select-decision" style="padding:6px 10px; font-size:0.85rem;">
                                         <option value="aprobado">Aprobar</option>
                                         <option value="rechazado">Rechazar</option>
                                     </select>
                                     <button type="submit" name="actualizar_diseno" style="padding:6px 14px; font-size:0.85rem; width:auto;">Aplicar</button>
                                 </div>
                                 <!-- El campo de motivo aparece solo si se elige "Rechazar" -->
-                                <input type="text" name="motivo_rechazo" class="input-motivo"
+                                <input type="text" name="motivo_rechazo" aria-label="Motivo del rechazo" class="input-motivo"
                                        placeholder="Motivo del rechazo..."
                                        style="display:none; padding:6px 10px; font-size:0.85rem;">
                             </form>
@@ -310,16 +320,16 @@ try {
                                 <a href="<?php echo BASE_URL . "/pages/ver_diseno.php?id=" . (int)$p['diseno_id']; ?>" target="_blank" rel="noopener">🔍 Ver SVG</a>
                             <?php endif; ?>
                         </td>
-                        <td data-label="Dimensiones"><?php echo $p['ancho_mm']; ?> x <?php echo $p['largo_mm']; ?> mm</td>
+                        <td data-label="Dimensiones"><?php echo tp_num((float)$p['ancho_mm']); ?> × <?php echo tp_num((float)$p['largo_mm']); ?> mm</td>
                         <td data-label="Material"><?php echo htmlspecialchars($p['material_nombre']); ?></td>
                         <td data-label="Piezas"><?php echo $p['cantidad']; ?> u.</td>
-                        <td data-label="Peso Total"><?php echo $p['gramos_totales']; ?> g</td>
+                        <td data-label="Peso Total"><?php echo tp_num((float)$p['gramos_totales'], 1); ?> g</td>
                         <td data-label="Estado"><span class="badge <?php echo $claseBadge; ?>"><?php echo htmlspecialchars($estadoTexto); ?></span></td>
                         <td data-label="Acciones">
                             <form method="post" action="" style="display:flex; gap:8px; align-items:center; max-width:none; padding:0; background:none; border:none; box-shadow:none; margin:0;">
                                 <?php csrf_campo(); ?>
                                 <input type="hidden" name="pedido_id" value="<?php echo $p['pedido_id']; ?>">
-                                <select name="nuevo_estado" style="padding:6px 10px; font-size:0.85rem;">
+                                <select name="nuevo_estado" aria-label="Nuevo estado del pedido #<?php echo (int)$p['pedido_id']; ?>" style="padding:6px 10px; font-size:0.85rem;">
                                     <?php foreach ($ESTADOS_PEDIDO as $clave => $texto): ?>
                                         <option value="<?php echo $clave; ?>" <?php echo ($estadoActual === $clave) ? 'selected' : ''; ?>>
                                             <?php echo $texto; ?>
@@ -355,6 +365,23 @@ try {
                 <?php endforeach; ?>
             </tbody>
         </table></div>
+        <?php if ($total_paginas > 1):
+            $urlPag = function (int $n) use ($f_estado, $f_q) {
+                return BASE_URL . '/admin/admin_panel.php?' . http_build_query(array_filter(['estado' => $f_estado, 'q' => $f_q, 'pag' => $n > 1 ? $n : null], fn($v) => $v !== '' && $v !== null));
+            };
+            $desde = ($pag - 1) * $POR_PAGINA + 1; $hasta = min($pag * $POR_PAGINA, $total_pedidos_filtro);
+        ?>
+            <nav class="paginacion" aria-label="Páginas de pedidos">
+                <?php if ($pag > 1): ?><a href="<?php echo htmlspecialchars($urlPag($pag - 1)); ?>" rel="prev">← Anterior</a><?php endif; ?>
+                <?php for ($i = 1; $i <= $total_paginas; $i++):
+                    if ($i !== 1 && $i !== $total_paginas && abs($i - $pag) > 2) { if (abs($i - $pag) === 3) echo '<span class="pag-info">…</span>'; continue; } ?>
+                    <?php if ($i === $pag): ?><span class="actual" aria-current="page"><?php echo $i; ?></span>
+                    <?php else: ?><a href="<?php echo htmlspecialchars($urlPag($i)); ?>"><?php echo $i; ?></a><?php endif; ?>
+                <?php endfor; ?>
+                <?php if ($pag < $total_paginas): ?><a href="<?php echo htmlspecialchars($urlPag($pag + 1)); ?>" rel="next">Siguiente →</a><?php endif; ?>
+                <span class="pag-info"><?php echo $desde; ?>–<?php echo $hasta; ?> de <?php echo $total_pedidos_filtro; ?></span>
+            </nav>
+        <?php endif; ?>
     <?php endif; ?>
 
     </main>

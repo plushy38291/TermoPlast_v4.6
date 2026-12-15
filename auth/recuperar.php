@@ -112,8 +112,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <form method="post" action="">
                     <?php csrf_campo(); ?>
                     <div class="form-group">
-                        <label>Email de tu cuenta</label>
-                        <input type="email" name="email" placeholder="tucorreo@ejemplo.com"
+                        <label for="recupe_email">Email de tu cuenta</label>
+                        <input id="recupe_email" type="email" name="email" placeholder="tucorreo@ejemplo.com"
                                value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" autocomplete="username" required>
                     </div>
                     <button type="submit" class="btn btn-block">Enviar enlace de recuperación →</button>

@@ -13,12 +13,13 @@ require __DIR__ . '/../config/catalogo.php';
 require __DIR__ . '/../includes/funciones.php';
 
 $codigo = trim($_GET['c'] ?? '');
+entrega_columna_ok($pdo);
 $pedido = null;
 
 // El código es alfanumérico de 10; validamos antes de consultar.
 if ($codigo !== '' && preg_match('/^[A-Za-z0-9]{6,16}$/', $codigo)) {
     $st = $pdo->prepare(
-        "SELECT p.id, p.cantidad, p.estado, p.fecha, p.codigo,
+        "SELECT p.id, p.cantidad, p.estado, p.fecha, p.codigo, p.entregado_en,
                 d.tipo_objeto, d.nombre AS diseno_nombre
          FROM pedidos p
          LEFT JOIN disenos d ON p.diseno_id = d.id
@@ -94,7 +95,11 @@ if (!$retiro && !empty($PUNTOS_RETIRO[0])) { $retiro = ['nombre' => $PUNTOS_RETI
                     </ol>
                 <?php endif; ?>
 
-                <?php if ($pedido['estado'] === 'finalizado' && $retiro): ?>
+                <?php if ($pedido['estado'] === 'finalizado' && !empty($pedido['entregado_en'])): ?>
+                    <div class="alert alert-success" style="margin-top:14px;">
+                        ✅ Entregado el <strong><?php echo date('d/m/Y', strtotime($pedido['entregado_en'])); ?></strong>. ¡Gracias por reciclar!
+                    </div>
+                <?php elseif ($pedido['estado'] === 'finalizado' && $retiro): ?>
                     <div class="alert alert-success" style="margin-top:14px;">
                         📦 Listo para retirar en <strong><?php echo htmlspecialchars($retiro['nombre']); ?></strong>
                         <?php if (!empty($retiro['direccion'])): ?><br><small><?php echo htmlspecialchars($retiro['direccion']); ?></small><?php endif; ?>

@@ -300,16 +300,16 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                 <h3 style="margin-top:0;">Cambiar contraseña</h3>
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Contraseña actual</label>
-                    <input type="password" name="password_actual" autocomplete="current-password" required>
+                    <label for="perfil_password_actual">Contraseña actual</label>
+                    <input id="perfil_password_actual" type="password" name="password_actual" autocomplete="current-password" required>
                 </div>
                 <div class="form-group">
-                    <label>Nueva contraseña (mínimo 8 caracteres)</label>
-                    <input type="password" name="password_nueva" class="pw-fuerza" minlength="8" autocomplete="new-password" required>
+                    <label for="perfil_password_nueva">Nueva contraseña (mínimo 8 caracteres)</label>
+                    <input id="perfil_password_nueva" type="password" name="password_nueva" class="pw-fuerza" minlength="8" autocomplete="new-password" required>
                 </div>
                 <div class="form-group">
-                    <label>Repetir nueva contraseña</label>
-                    <input type="password" name="password_repetir" minlength="8" autocomplete="new-password" required>
+                    <label for="perfil_password_repetir">Repetir nueva contraseña</label>
+                    <input id="perfil_password_repetir" type="password" name="password_repetir" minlength="8" autocomplete="new-password" required>
                 </div>
                 <button type="submit" name="cambiar_password" class="btn btn-block">Actualizar contraseña</button>
             </form>
@@ -325,8 +325,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                     Además de la contraseña, al entrar te pedimos un código de 6 dígitos que genera una app en tu celular
                     (Google Authenticator, Microsoft Authenticator, Authy…). Estado:
                     <strong style="color:<?php echo $activo2fa ? 'var(--success-text)' : 'var(--warning-text)'; ?>;">
-                        <?php echo $activo2fa ? ($con_app ? 'ACTIVADA con app' : 'ACTIVADA (modo demostración)') : 'Desactivada'; ?>
-                    </strong>.
+                        <?php echo $activo2fa ? ($con_app ? 'ACTIVADA con app' : 'ACTIVADA (modo demostración)') : 'Desactivada'; ?></strong>.
                 </p>
                 <?php if (!$totp_ok): ?>
                     <p class="alert alert-error" style="margin:0;">No se pudo preparar la base para el 2FA. Aplicá <code>sql/9d_totp.sql</code>.</p>
@@ -383,13 +382,13 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                 <h3 style="margin-top:0;">Datos de la cuenta<?php echo $perfil_ampliado ? ' y emprendimiento' : ''; ?></h3>
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Nombre</label>
-                    <input type="text" name="nombre" maxlength="100" required
+                    <label for="perfil_nombre">Nombre</label>
+                    <input id="perfil_nombre" type="text" name="nombre" maxlength="100" required
                            value="<?php echo htmlspecialchars($yo['nombre']); ?>">
                 </div>
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" required
+                    <label for="perfil_email">Email</label>
+                    <input id="perfil_email" type="email" name="email" required
                            value="<?php echo htmlspecialchars($yo['email']); ?>">
                 </div>
 
@@ -399,40 +398,40 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                     Contanos sobre tu emprendimiento. Estos datos nos ayudan a acompañarte mejor y son opcionales.
                 </p>
                 <div class="form-group">
-                    <label>Marca / nombre del emprendimiento</label>
-                    <input type="text" name="marca" maxlength="120"
+                    <label for="perfil_marca">Marca / nombre del emprendimiento</label>
+                    <input id="perfil_marca" type="text" name="marca" maxlength="120"
                            value="<?php echo htmlspecialchars($yo['marca'] ?? ''); ?>">
                 </div>
                 <div class="form-group">
-                    <label>Rubro</label>
-                    <input type="text" name="rubro" maxlength="80" placeholder="Ej.: deco, bijouterie, gastronomía…"
+                    <label for="perfil_rubro">Rubro</label>
+                    <input id="perfil_rubro" type="text" name="rubro" maxlength="80" placeholder="Ej.: deco, bijouterie, gastronomía…"
                            value="<?php echo htmlspecialchars($yo['rubro'] ?? ''); ?>">
                 </div>
                 <div class="form-group">
-                    <label>Descripción (hasta 500 caracteres)</label>
-                    <textarea name="descripcion" maxlength="500" rows="3"
+                    <label for="perfil_descripcion">Descripción (hasta 500 caracteres)</label>
+                    <textarea id="perfil_descripcion" name="descripcion" maxlength="500" rows="3"
                               placeholder="¿Qué hacés y qué buscás producir en plástico reciclado?"><?php echo htmlspecialchars($yo['descripcion'] ?? ''); ?></textarea>
                 </div>
                 <div class="form-group">
-                    <label>Teléfono / WhatsApp</label>
-                    <input type="text" name="telefono" maxlength="40"
+                    <label for="perfil_telefono">Teléfono / WhatsApp</label>
+                    <input id="perfil_telefono" type="text" name="telefono" maxlength="40"
                            value="<?php echo htmlspecialchars($yo['telefono'] ?? ''); ?>">
                 </div>
                 <div class="form-group">
-                    <label>Sitio web o red social</label>
-                    <input type="text" name="web" maxlength="150" placeholder="https://… o @tumarca"
+                    <label for="perfil_web">Sitio web o red social</label>
+                    <input id="perfil_web" type="text" name="web" maxlength="150" placeholder="https://… o @tumarca"
                            value="<?php echo htmlspecialchars($yo['web'] ?? ''); ?>">
                 </div>
                 <div class="form-group">
-                    <label>Localidad</label>
-                    <input type="text" name="localidad" maxlength="120"
+                    <label for="perfil_localidad">Localidad</label>
+                    <input id="perfil_localidad" type="text" name="localidad" maxlength="120"
                            value="<?php echo htmlspecialchars($yo['localidad'] ?? ''); ?>">
                 </div>
                 <?php endif; ?>
 
                 <div class="form-group">
-                    <label>Confirmá tu contraseña actual para guardar</label>
-                    <input type="password" name="password_confirmar" autocomplete="current-password" required>
+                    <label for="perfil_password_confirmar">Confirmá tu contraseña actual para guardar</label>
+                    <input id="perfil_password_confirmar" type="password" name="password_confirmar" autocomplete="current-password" required>
                 </div>
                 <button type="submit" name="guardar_datos" class="btn btn-block">Guardar cambios</button>
             </form>

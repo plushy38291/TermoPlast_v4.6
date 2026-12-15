@@ -46,9 +46,15 @@ $st->execute([$eid]);
 foreach ($st->fetchAll() as $r) { $mesPedVal[] = (int)$r['c']; }
 
 $nk = count($mesKgVal);
-[$dKg, $dKgCls] = delta_e($nk ? $mesKgVal[$nk-1] : 0, $nk > 1 ? $mesKgVal[$nk-2] : 0);
-$np = count($mesPedVal);
-[$dPed, $dPedCls] = delta_e($np ? $mesPedVal[$np-1] : 0, $np > 1 ? $mesPedVal[$np-2] : 0);
+// Lo de ESTE mes (calendario), en valores absolutos: más claro que un % entre meses.
+$st = $pdo->prepare("SELECT COALESCE(SUM(gramos_totales),0)/1000 FROM pedidos
+    WHERE emprendedor_id = ? AND estado='finalizado' AND DATE_FORMAT(fecha,'%Y-%m') = DATE_FORMAT(CURRENT_DATE,'%Y-%m')");
+$st->execute([$eid]); $kgMes = (float)$st->fetchColumn();
+$st = $pdo->prepare("SELECT COUNT(*) FROM pedidos WHERE emprendedor_id = ? AND DATE_FORMAT(fecha,'%Y-%m') = DATE_FORMAT(CURRENT_DATE,'%Y-%m')");
+$st->execute([$eid]); $pedMes = (int)$st->fetchColumn();
+[$dKg, $dKgCls]   = $kgMes > 0 ? ['+' . tp_num($kgMes, 2) . ' kg', 'pos'] : ['Sin kilos nuevos', 'mut'];
+[$dPed, $dPedCls] = $pedMes > 0 ? ['+' . $pedMes . ($pedMes === 1 ? ' pedido' : ' pedidos'), 'pos'] : ['Ninguno', 'mut'];
+$mesKgLbl = array_map('tp_mes_corto', $mesKgLbl);
 
 // Progreso hacia la meta de 50 kg (anillo tipo gauge).
 $gMeta = (int)round(min(100, $kg_reciclados / 50 * 100));
@@ -110,7 +116,16 @@ $hay_serie = $nk > 0;
                         <span class="delta mut">~<?php echo number_format($tapitas, 0, ',', '.'); ?> tapitas</span>
                     </div>
                 </div>
-                <div class="ch-sm ch-fill"><canvas id="chKg"></canvas></div>
+                <?php if ($hay_serie): ?>
+                    <div class="ch-sm ch-fill"><canvas id="chKg" aria-label="Plástico reciclado por mes"></canvas></div>
+                <?php else: ?>
+                    <div class="panel-vacio">
+                        <span class="panel-vacio-ic" aria-hidden="true">♻️</span>
+                        <strong>Todavía no hay datos para el gráfico</strong>
+                        <p>Cuando tu primer pedido esté terminado, vas a ver acá cuántos kilos de plástico reciclás cada mes.</p>
+                        <a class="btn" href="<?php echo BASE_URL; ?>/pages/<?php echo $disenos_aprobados > 0 ? 'hacer_pedido.php">Hacer mi primer pedido →' : 'subir_diseno.php">Subir mi primer diseño →'; ?></a>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <!-- Columna lateral: meta + indicadores (ocupa el alto del gráfico) -->
@@ -195,7 +210,7 @@ $hay_serie = $nk > 0;
         function mk(id,cfg){ try{ var el=document.getElementById(id); if(el) return new Chart(el,cfg); }catch(e){} return null; }
 
         if (D.kg && D.kg.data && D.kg.data.length) mk('chKg',{type:'line',
-            data:{labels:D.kg.labels,datasets:[{data:D.kg.data,borderColor:TEAL,borderWidth:2.5,tension:.4,pointRadius:3,pointBackgroundColor:DEEP,fill:true,
+            data:{labels:D.kg.labels,datasets:[{data:D.kg.data,borderColor:TEAL,borderWidth:2.5,cubicInterpolationMode:'monotone',pointRadius:3,pointBackgroundColor:DEEP,fill:true,
                 backgroundColor:function(c){return grad(c,'rgba(21,179,166,.28)','rgba(21,179,166,0)');}}]},
             options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false}},y:{beginAtZero:true,grid:{color:gridc},border:{display:false},ticks:{maxTicksLimit:4}}}}});
 

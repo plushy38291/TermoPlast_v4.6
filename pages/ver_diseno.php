@@ -11,6 +11,7 @@
 // ============================================================
 require_once __DIR__ . '/../includes/sesion_segura.php';   // sesión + BASE_URL + RAIZ + CSP
 require __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../includes/funciones.php';
 require __DIR__ . '/../config/catalogo.php';                // $NOMBRE_LINDO, $ESTADOS_PEDIDO
 require __DIR__ . '/../includes/svg_seguro.php';
 
@@ -137,7 +138,7 @@ if (isset($_GET['miniatura'])) {
                 </div>
                 <p style="color:var(--text-muted);font-size:.9rem;margin:.4rem 0 0;">
                     <?php echo htmlspecialchars($NOMBRE_LINDO[$dis['tipo_objeto']] ?? $dis['tipo_objeto']); ?>
-                    · <?php echo $dis['ancho_mm']; ?> × <?php echo $dis['largo_mm']; ?> × <?php echo $dis['espesor_mm']; ?> mm
+                    · <?php echo tp_num((float)$dis['ancho_mm']); ?> × <?php echo tp_num((float)$dis['largo_mm']); ?> × <?php echo tp_num((float)$dis['espesor_mm']); ?> mm
                     <?php if ($es_admin && !empty($dis['emp_nombre'])): ?> · <?php echo htmlspecialchars($dis['emp_nombre']); ?><?php endif; ?>
                 </p>
 
@@ -156,7 +157,7 @@ if (isset($_GET['miniatura'])) {
                      data-ancho="<?php echo (float)$dis['ancho_mm']; ?>"
                      data-largo="<?php echo (float)$dis['largo_mm']; ?>"
                      data-espesor="<?php echo (float)$dis['espesor_mm']; ?>"></div>
-                <p class="visor-3d-hint" id="visor3dHint" hidden>Arrastrá para girar la pieza · rueda o pellizco para acercar · medidas reales <?php echo $dis['ancho_mm']; ?> × <?php echo $dis['largo_mm']; ?> × <?php echo $dis['espesor_mm']; ?> mm</p>
+                <p class="visor-3d-hint" id="visor3dHint" hidden>Arrastrá para girar la pieza · rueda o pellizco para acercar · medidas reales <?php echo tp_num((float)$dis['ancho_mm']); ?> × <?php echo tp_num((float)$dis['largo_mm']); ?> × <?php echo tp_num((float)$dis['espesor_mm']); ?> mm</p>
                 <?php endif; ?>
                 <div class="svg-visor" id="visor2d">
                     <?php if ($svg_inline !== null): ?>

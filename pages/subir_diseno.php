@@ -169,6 +169,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                         <div><label class="dim-label" for="dimLargo">Largo (máx. <?php echo $LIMITES['largo_mm']; ?>)</label><input type="number" id="dimLargo" name="largo" placeholder="Ej: 40" min="1" max="<?php echo $LIMITES['largo_mm']; ?>" step="0.1" inputmode="decimal" value="<?php echo $previo('largo'); ?>" required></div>
                         <div><label class="dim-label" for="dimEspesor">Alto (máx. <?php echo $LIMITES['altura_mm']; ?>)</label><input type="number" id="dimEspesor" name="espesor" placeholder="Ej: 8" min="1" max="<?php echo $LIMITES['altura_mm']; ?>" step="0.1" inputmode="decimal" value="<?php echo $previo('espesor'); ?>" required></div>
                     </div>
+                    <p id="dimAuto" class="dim-auto" aria-live="polite" hidden></p>
                 </div>
                 <div class="form-group">
                     <label for="observaciones">Observaciones (Opcional)</label>
@@ -250,6 +251,35 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
         if (window.TP3D) window.TP3D.update(dims);
     }
 
+    // Si el SVG trae ancho/alto con unidad física (mm, cm, in, pt o px a 96 ppp),
+    // completamos Ancho y Largo solos. Solo llenamos campos vacíos: no pisamos
+    // lo que el usuario ya escribió.
+    function medidaMm(valor) {
+        const m = /^\s*([\d.]+)\s*(mm|cm|in|pt|px)?\s*$/i.exec(valor || '');
+        if (!m) return 0;
+        const n = parseFloat(m[1]);
+        const f = { mm: 1, cm: 10, in: 25.4, pt: 25.4 / 72, px: 25.4 / 96 }[(m[2] || 'px').toLowerCase()];
+        return n > 0 ? Math.round(n * f * 10) / 10 : 0;
+    }
+    function autocompletarMedidas(svgText) {
+        const aviso = document.getElementById('dimAuto');
+        aviso.hidden = true;
+        const ini = /<svg\b[^>]*>/i.exec(svgText);
+        if (!ini) return;
+        const attr = nombre => { const r = new RegExp('\\s' + nombre + '\\s*=\\s*["\']([^"\']+)["\']', 'i').exec(ini[0]); return r ? r[1] : ''; };
+        const w = medidaMm(attr('width')), h = medidaMm(attr('height'));
+        if (!(w > 0 && h > 0)) return;
+        const inA = document.getElementById('dimAncho'), inL = document.getElementById('dimLargo');
+        let lleno = false;
+        if (!inA.value) { inA.value = w; lleno = true; }
+        if (!inL.value) { inL.value = h; lleno = true; }
+        if (lleno) {
+            aviso.textContent = 'Tomamos las medidas del archivo: ' + String(w).replace('.', ',') + ' × ' + String(h).replace('.', ',') + ' mm. Revisalas y completá el alto.';
+            aviso.hidden = false;
+            onCambioDim();
+        }
+    }
+
     function previsualizarSVG(event) {
         const file = event.target.files[0];
         const container = document.getElementById('svgPreviewContainer');
@@ -272,6 +302,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
         reader.onload = function (e) {
             const svgText = e.target.result;
             ultimoSVG = svgText;     // disponible para la vista 3D
+            autocompletarMedidas(svgText);
             // 1º intento: mostrarlo como SVG limpio dentro de la página, así se
             // pueden engrosar los trazos finos (archivos de corte "hairline"
             // que como imagen quedaban casi invisibles).

@@ -6,7 +6,9 @@
 //  resumen de las últimas 24 horas.
 // ============================================================
 require __DIR__ . '/../includes/proteger_admin.php';
+require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
+requiere_rol('administrador');   // el menú ya lo oculta al operador; acá además se bloquea el acceso directo
 
 // Resumen últimas 24 h
 $resumen = [];
@@ -51,17 +53,7 @@ function badgeEvento($tipo) {
     <meta name="theme-color" content="#15b3a6">
 </head>
 <body>
-
-    <div class="topbar">
-        <span class="topbar-brand">TermoPlast Admin</span>
-        <div>
-            <a href="<?php echo BASE_URL; ?>/admin/admin_panel.php">← Volver al panel</a> |
-            <form method="post" action="<?php echo BASE_URL; ?>/admin/admin_logout.php" style="display:inline; margin:0; padding:0; background:none; border:none; box-shadow:none;">
-                <?php csrf_campo(); ?>
-                <button type="submit" class="btn-link">Cerrar sesión</button>
-            </form>
-        </div>
-    </div>
+    <?php $pagina_activa = 'seguridad'; include __DIR__ . '/../includes/admin_header.php'; ?>
 
     <main class="main-content">
         <div class="page-header">
@@ -115,6 +107,5 @@ function badgeEvento($tipo) {
         </div>
     </main>
 
-    <div class="footer-bottom">TermoPlast · Panel de administración — acceso restringido</div>
 </body>
 </html>

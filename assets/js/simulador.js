@@ -106,7 +106,7 @@
     var p = pieza(), n = est.carga.length;
     var gramos = Math.min(p.gramos, n * CFG.pesoTapita);
     var dg = p.gramos < 10 ? 2 : 0;   // piezas chicas (moneda): con decimales
-    $('simCuenta').textContent = fmtNum(n) + ' de ' + fmtNum(p.tapitas) + ' tapitas · ' + fmtNum(gramos, dg) + ' de ' + fmtNum(p.gramos, dg) + ' g';
+    $('simCuenta').textContent = fmtNum(n) + ' de ' + fmtNum(p.tapitas) + (p.tapitas === 1 ? ' tapita · ' : ' tapitas · ') + fmtNum(gramos, dg) + ' de ' + fmtNum(p.gramos, dg) + ' g';
     $('simBarra').style.width = Math.min(100, n / p.tapitas * 100) + '%';
     $('simLecCarga').textContent = fmtNum(gramos, dg) + ' g';
     var lleno = n >= p.tapitas;
@@ -321,7 +321,7 @@
 
   // ---------- inicio ----------
   function render() {
-    opciones($('simPiezas'), CFG.piezas, function (p) { return p.nombre; }, function (p) { return fmtNum(p.gramos) + ' g · ' + fmtNum(p.tapitas) + ' tapitas'; }, 'pieza');
+    opciones($('simPiezas'), CFG.piezas, function (p) { return p.nombre; }, function (p) { return fmtNum(p.gramos) + ' g · ' + fmtNum(p.tapitas) + (p.tapitas === 1 ? ' tapita' : ' tapitas'); }, 'pieza');
     opciones($('simMateriales'), CFG.materiales, function (m) { return m.nombre; }, function (m) { return '~' + m.temp + ' °C'; }, 'mat');
     actualizarCuenta();
   }

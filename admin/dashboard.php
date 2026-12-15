@@ -9,6 +9,7 @@ require __DIR__ . '/../includes/proteger_admin.php';
 require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
 require __DIR__ . '/../config/catalogo.php';   // $ESTADOS_PEDIDO, $PESO_TAPITA_G
+require_once __DIR__ . '/../includes/funciones.php';
 
 function filas(PDO $pdo, string $sql, array $p = []): array {
     $st = $pdo->prepare($sql); $st->execute($p); $r = $st->fetchAll(); $st->closeCursor(); return $r;
@@ -196,7 +197,7 @@ $DATOS = [
             <!-- CO2 evitado -->
             <div class="card" style="grid-column:span 3;">
                 <div class="rowh"><div class="card-h">CO₂ evitado</div><span class="delta <?php echo $dCo2Cls; ?>"><?php echo $dCo2; ?></span></div>
-                <div class="big-num"><span class="count" data-to="<?php echo $kpi_co2; ?>" data-dec="1"><?php echo number_format($kpi_co2,1); ?></span> <small>kg</small></div>
+                <div class="big-num"><span class="count" data-to="<?php echo $kpi_co2; ?>" data-dec="1"><?php echo tp_num($kpi_co2,1); ?></span> <small>kg</small></div>
                 <div class="ch-xs"><canvas id="chCo2" height="64"></canvas></div>
             </div>
         </div>
@@ -229,11 +230,11 @@ $DATOS = [
         // para que un gráfico sin datos no tire abajo a los demás.
         function mk(id, cfg){ try { var el=document.getElementById(id); if(el) return new Chart(el, cfg); } catch(e){} return null; }
 
-        if (has(D.mesPed)) mk('chPed',{type:'line',data:{labels:D.mesPed.labels,datasets:[{data:D.mesPed.data,borderColor:TEAL,borderWidth:2.5,tension:.4,pointRadius:0,fill:true,backgroundColor:function(c){return grad(c,'rgba(21,179,166,.35)','rgba(21,179,166,0)');}}]},options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
+        if (has(D.mesPed)) mk('chPed',{type:'line',data:{labels:D.mesPed.labels,datasets:[{data:D.mesPed.data,borderColor:TEAL,borderWidth:2.5,cubicInterpolationMode:'monotone',pointRadius:0,fill:true,backgroundColor:function(c){return grad(c,'rgba(21,179,166,.35)','rgba(21,179,166,0)');}}]},options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
 
-        if (has(D.mesKg)) mk('chKgSm',{type:'line',data:{labels:D.mesKg.labels,datasets:[{data:D.mesKg.data,borderColor:DEEP,borderWidth:2.5,tension:.45,pointRadius:0,fill:true,backgroundColor:function(c){return grad(c,'rgba(14,143,134,.35)','rgba(14,143,134,0)');}}]},options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
+        if (has(D.mesKg)) mk('chKgSm',{type:'line',data:{labels:D.mesKg.labels,datasets:[{data:D.mesKg.data,borderColor:DEEP,borderWidth:2.5,cubicInterpolationMode:'monotone',pointRadius:0,fill:true,backgroundColor:function(c){return grad(c,'rgba(14,143,134,.35)','rgba(14,143,134,0)');}}]},options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
 
-        if (has(D.mesKg)) mk('chKgBig',{type:'line',data:{labels:D.mesKg.labels,datasets:[{label:'kg',data:D.mesKg.data,borderColor:TEAL,borderWidth:2.5,tension:.45,pointRadius:4,pointBackgroundColor:DEEP,fill:true,backgroundColor:function(c){return grad(c,'rgba(21,179,166,.30)','rgba(21,179,166,0)');}}]},options:{plugins:{legend:{display:false}},scales:{x:soft,y:Object.assign({beginAtZero:true},soft)}}});
+        if (has(D.mesKg)) mk('chKgBig',{type:'line',data:{labels:D.mesKg.labels,datasets:[{label:'kg',data:D.mesKg.data,borderColor:TEAL,borderWidth:2.5,cubicInterpolationMode:'monotone',pointRadius:4,pointBackgroundColor:DEEP,fill:true,backgroundColor:function(c){return grad(c,'rgba(21,179,166,.30)','rgba(21,179,166,0)');}}]},options:{plugins:{legend:{display:false}},scales:{x:soft,y:Object.assign({beginAtZero:true},soft)}}});
 
         if (D.co2 && D.co2.data && D.co2.data.length) mk('chCo2',{type:'bar',data:{labels:D.co2.data.map(function(_,i){return i;}),datasets:[{data:D.co2.data,borderRadius:4,maxBarThickness:9,backgroundColor:function(c){return grad(c,MINT,TEAL);}}]},options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
 

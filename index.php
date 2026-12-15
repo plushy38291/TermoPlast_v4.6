@@ -90,10 +90,10 @@ foreach (['llavero' => ['🔑', 'Llaveros'], 'portavasos' => ['🥤', 'Portavaso
     </header>
 
     <section class="lp-stats">
-        <div class="lp-stat"><div class="num"><?php echo number_format($kg_total, 1); ?> kg</div><div class="lbl">Plástico recuperado</div></div>
-        <div class="lp-stat"><div class="num"><?php echo number_format($co2_total, 1); ?> kg</div><div class="lbl">CO₂ evitado</div></div>
-        <div class="lp-stat"><div class="num"><?php echo number_format($piezas_total); ?></div><div class="lbl">Piezas fabricadas</div></div>
-        <div class="lp-stat"><div class="num"><?php echo number_format($emprendedores_total); ?></div><div class="lbl">Emprendedores</div></div>
+        <div class="lp-stat"><div class="num"><?php echo tp_num($kg_total, 1); ?> kg</div><div class="lbl">Plástico recuperado</div></div>
+        <div class="lp-stat"><div class="num"><?php echo tp_num($co2_total, 1); ?> kg</div><div class="lbl">CO₂ evitado</div></div>
+        <div class="lp-stat"><div class="num"><?php echo number_format($piezas_total, 0, ',', '.'); ?></div><div class="lbl">Piezas fabricadas</div></div>
+        <div class="lp-stat"><div class="num"><?php echo number_format($emprendedores_total, 0, ',', '.'); ?></div><div class="lbl">Emprendedores</div></div>
     </section>
 
     <section class="lp-section" id="calculadora">

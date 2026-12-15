@@ -208,3 +208,42 @@ function historial_pedido(PDO $pdo, int $pedido_id): array {
     $stmt->execute([$pedido_id]);
     return $stmt->fetchAll();
 }
+
+/**
+ * ENTREGA — un pedido "finalizado" queda "listo para retirar" hasta que el
+ * taller registra que lo entregó (columna pedidos.entregado_en). No es un
+ * estado nuevo: así todos los cálculos de impacto (que usan 'finalizado')
+ * siguen igual. La columna se crea sola si no existe (ver sql/9h).
+ */
+function entrega_columna_ok(PDO $pdo): void {
+    static $hecho = false;
+    if ($hecho) return;
+    try { $pdo->exec("ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS entregado_en DATETIME NULL"); } catch (PDOException $e) {}
+    $hecho = true;
+}
+
+/**
+ * Nombre para mostrar de una pieza: evita repetir el tipo cuando el nombre
+ * del diseño ya lo dice ("Portavasos liso", no "Portavasos liso (Portavasos)").
+ */
+function tp_nombre_pieza(?string $nombre, ?string $tipo, array $NOMBRE_LINDO = []): string {
+    $nombre = trim((string)$nombre);
+    $lindo  = $NOMBRE_LINDO[$tipo] ?? (string)$tipo;
+    if ($nombre === '') return $lindo;
+    if ($lindo === '' || mb_stripos($nombre, $lindo) !== false) return $nombre;
+    return $nombre . ' (' . $lindo . ')';
+}
+
+/** Número con formato argentino sin ceros de más: 40.00 → "40", 2.50 → "2,5". */
+function tp_num($v, int $maxDec = 2): string {
+    $s = number_format((float)$v, $maxDec, ',', '.');
+    if ($maxDec > 0) { $s = rtrim(rtrim($s, '0'), ','); }
+    return $s;
+}
+
+/** "2026-05" → "may 26" (etiquetas de los gráficos mensuales). */
+function tp_mes_corto(string $ym): string {
+    $m = ['01'=>'ene','02'=>'feb','03'=>'mar','04'=>'abr','05'=>'may','06'=>'jun','07'=>'jul','08'=>'ago','09'=>'sep','10'=>'oct','11'=>'nov','12'=>'dic'];
+    if (!preg_match('/^(\d{4})-(\d{2})$/', $ym, $x)) return $ym;
+    return ($m[$x[2]] ?? $x[2]) . ' ' . substr($x[1], 2);
+}

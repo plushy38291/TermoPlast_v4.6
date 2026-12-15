@@ -1319,3 +1319,31 @@ input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito
 .kb-aviso.mal { background:var(--badge-bad-bg); color:var(--badge-bad-fg); }
 @media (max-width:1100px) { .kanban { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:600px) { .kanban { grid-template-columns:1fr; } .kb-col { min-height:0; } }
+
+/* V4.7.1 — Entregas */
+.badge-entregado { background:var(--surface-2); color:var(--text-muted); border:1px solid var(--border); }
+.kb-entrega { margin-top:8px; }
+.kb-entregar { width:100%; padding:7px 10px; font-size:.82rem; }
+.kb-card.kb-entregado { opacity:.72; cursor:default; box-shadow:none; }
+
+/* ===== V4.7.1 — ajustes de la revisión QA ===== */
+/* Panel sin datos todavía: mensaje + botón en lugar de un gráfico vacío */
+.panel-vacio { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; min-height:200px; padding:18px; border:2px dashed var(--border); border-radius:14px; color:var(--text-muted); }
+.panel-vacio strong { color:var(--text-main); font-size:1.05rem; }
+.panel-vacio p { margin:0 0 6px; max-width:360px; font-size:.9rem; }
+.panel-vacio-ic { font-size:2rem; line-height:1; }
+/* En el celular el botón del asistente no tapa lo último de la página */
+@media (max-width:640px) {
+  body:has(.cb-toggle) { padding-bottom:88px; }
+  .cb-toggle { width:50px; height:50px; right:14px; bottom:14px; font-size:1.3rem; }
+  /* Números de la portada en grilla de 2 × 2 */
+  .lp-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:8px 16px 40px; }
+  .lp-stat .num { font-size:1.5rem; }
+}
+/* Paginación de tablas del admin */
+.paginacion { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; margin:14px 0 4px; }
+.paginacion a, .paginacion span { min-width:36px; padding:6px 10px; border-radius:8px; border:1px solid var(--border); text-align:center; text-decoration:none; color:var(--text-main); font-size:.9rem; }
+.paginacion a:hover { border-color:var(--primary); color:var(--primary); }
+.paginacion .actual { background:var(--primary); border-color:var(--primary); color:#fff; font-weight:700; }
+.paginacion .pag-info { border:0; color:var(--text-muted); }
+.dim-auto { margin:8px 0 0; font-size:.85rem; color:var(--success-text); }

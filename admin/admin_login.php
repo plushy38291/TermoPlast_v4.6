@@ -103,15 +103,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <form method="post" action="" autocomplete="off">
                 <?php csrf_campo(); ?>
                 <div class="form-group">
-                    <label>Usuario Admin</label>
+                    <label for="admin__usuario">Usuario Admin</label>
                     <!-- autocomplete off + name propio: el panel admin NO debe heredar
                          las credenciales de emprendedor guardadas en el navegador. -->
-                    <input type="text" name="usuario" placeholder="admin" autocomplete="off" required>
+                    <input id="admin__usuario" type="text" name="usuario" placeholder="admin" autocomplete="off" required>
                 </div>
                 <div class="form-group">
-                    <label>Contraseña</label>
+                    <label for="admin__password">Contraseña</label>
                     <!-- "new-password" evita que el gestor autocomplete la clave guardada. -->
-                    <input type="password" name="password" placeholder="••••••••" autocomplete="new-password" required>
+                    <input id="admin__password" type="password" name="password" placeholder="••••••••" autocomplete="new-password" required>
                 </div>
                 <button type="submit" class="btn btn-block">Ingresar al Panel de Control →</button>
             </form>

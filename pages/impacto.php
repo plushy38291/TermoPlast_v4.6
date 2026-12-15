@@ -50,7 +50,7 @@ $st = $pdo->prepare(
        AND fecha >= (CURRENT_DATE - INTERVAL 12 MONTH)
      GROUP BY mes ORDER BY mes ASC");
 $st->execute([$eid]);
-foreach ($st->fetchAll() as $r) { $kg_mes[] = ['mes' => $r['mes'], 'kg' => (float)$r['kg']]; }
+foreach ($st->fetchAll() as $r) { $kg_mes[] = ['mes' => tp_mes_corto($r['mes']), 'kg' => (float)$r['kg']]; }
 
 $GRAF = [
     'tipos'  => ['labels' => array_column($piezas_tipo, 'lbl'), 'data' => array_column($piezas_tipo, 'u')],
@@ -167,7 +167,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
             <div class="card module-card impact-card fade-in">
                 <div class="impact-icon">🌳</div>
                 <h3>Árboles Preservados</h3>
-                <p class="impact-number">~<?php echo number_format($arboles, 0, ',', '.'); ?> árboles</p>
+                <p class="impact-number">~<?php echo number_format($arboles, 0, ',', '.'); ?> <?php echo $arboles === 1 ? 'árbol' : 'árboles'; ?></p>
                 <p>Capacidad de absorción anual de CO₂ de arbolado urbano.</p>
             </div>
             <div class="card module-card impact-card fade-in">
@@ -230,7 +230,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
         if (G.meses.data.length) mk('chMeses',{
             type: 'line',
             data: { labels: G.meses.labels, datasets: [{ data: G.meses.data,
-                borderColor: VERDE, borderWidth:2.5, tension:.4, pointRadius:4, pointBackgroundColor:TEAL, fill: true,
+                borderColor: VERDE, borderWidth:2.5, cubicInterpolationMode:'monotone', pointRadius:4, pointBackgroundColor:TEAL, fill: true,
                 backgroundColor:function(c){return grad(c,'rgba(21,179,166,.28)','rgba(21,179,166,0)');} }] },
             options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false } }, scales: { x:{grid:{display:false},border:{display:false}}, y: { beginAtZero: true, grid:{color:gridc}, border:{display:false}, ticks:{maxTicksLimit:5} } } }
         });
