@@ -20,7 +20,15 @@ $horas_trabajo = round($horas_trabajo, 1);
 
 $tapitas_recuperadas = $PESO_TAPITA_G > 0 ? round(($kg_reciclados * 1000) / $PESO_TAPITA_G) : 0;
 $co2_evitado = co2_evitado_kg($pdo, (int)$eid);
-$energia_ahorrada_kwh = round($kg_reciclados * 5.2, 1);
+// Factores de las equivalencias (estimaciones; se muestran en "¿Cómo se calcula?").
+$KWH_POR_KG     = 5.2;   // energía que se evita al reciclar 1 kg en vez de producir plástico virgen
+$LED_KW         = 0.01;  // lamparita LED de 10 W = 0,01 kWh por hora encendida
+$CO2_ARBOL_ANIO = 21;    // kg de CO₂ que absorbe un árbol urbano por año
+$LITROS_POR_KG  = 2;     // litros de petróleo por kg de plástico virgen
+$energia_ahorrada_kwh = round($kg_reciclados * $KWH_POR_KG, 1);
+$horas_led    = $LED_KW > 0 ? (int)round($energia_ahorrada_kwh / $LED_KW) : 0;
+$arboles      = (int)ceil($co2_evitado / $CO2_ARBOL_ANIO);
+$litros_petro = round($kg_reciclados * $LITROS_POR_KG, 1);
 
 // ---- Datos para los GRÁFICOS del emprendedor ----
 // 1) Piezas finalizadas por tipo de objeto (doughnut).
@@ -150,22 +158,38 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
             <div class="card module-card impact-card fade-in">
                 <div class="impact-icon">🌳</div>
                 <h3>Árboles Preservados</h3>
-                <p class="impact-number">~<?php echo ceil($co2_evitado / 21); ?> árboles</p>
+                <p class="impact-number">~<?php echo number_format($arboles, 0, ',', '.'); ?> árboles</p>
                 <p>Capacidad de absorción anual de CO₂ de arbolado urbano.</p>
             </div>
             <div class="card module-card impact-card fade-in">
                 <div class="impact-icon">💡</div>
                 <h3>Consumo Eléctrico</h3>
-                <p class="impact-number">~<?php echo round($energia_ahorrada_kwh / 0.8); ?> horas</p>
-                <p>De iluminación LED alimentada con la energía mitigada.</p>
+                <p class="impact-number">~<?php echo number_format($horas_led, 0, ',', '.'); ?> horas</p>
+                <p>De una lamparita LED de 10 W encendida con la energía ahorrada (<?php echo number_format($energia_ahorrada_kwh, 1, ',', '.'); ?> kWh).</p>
             </div>
             <div class="card module-card impact-card fade-in">
                 <div class="impact-icon">🛢️</div>
                 <h3>Petróleo Mitigado</h3>
-                <p class="impact-number">~<?php echo round($kg_reciclados * 2, 1); ?> litros</p>
+                <p class="impact-number">~<?php echo number_format($litros_petro, 1, ',', '.'); ?> litros</p>
                 <p>De petróleo crudo sin extraer gracias al reciclaje mecánico.</p>
             </div>
         </div>
+        <details class="card como-calcula">
+            <summary>¿Cómo se calcula?</summary>
+            <p class="cc-intro">Solo cuentan tus pedidos <strong>finalizados</strong>. Todo parte de los gramos de plástico de cada pedido, que el sistema calcula al pedir: <em>gramos por pieza × cantidad</em>.</p>
+            <div class="cc-tabla">
+                <div class="cc-fila"><span>Gramos por pieza</span><span><?php $tmp=[]; foreach ($GRAMOS_POR_TIPO as $t => $g) { $tmp[] = htmlspecialchars($NOMBRE_LINDO[$t] ?? $t) . ' ' . number_format($g, 0, ',', '.') . ' g'; } echo implode(' · ', $tmp); ?></span></div>
+                <div class="cc-fila"><span>Plástico reciclado</span><span>suma de gramos ÷ 1000 = <strong><?php echo number_format($kg_reciclados, 1, ',', '.'); ?> kg</strong></span></div>
+                <div class="cc-fila"><span>Tapitas desviadas</span><span>gramos ÷ <?php echo number_format($PESO_TAPITA_G, 1, ',', '.'); ?> g por tapita = <strong><?php echo number_format($tapitas_recuperadas, 0, ',', '.'); ?></strong></span></div>
+                <div class="cc-fila"><span>CO₂ evitado</span><span>gramos × factor del material (<?php $tmp=[]; foreach ($pdo->query("SELECT nombre, co2_por_gramo FROM materiales ORDER BY id") as $m) { $tmp[] = htmlspecialchars($m['nombre']) . ' ' . number_format($m['co2_por_gramo'] * 1000, 1, ',', '.') . ' kg por kg'; } echo implode(' · ', $tmp); ?>) = <strong><?php echo number_format((float)$co2_evitado, 1, ',', '.'); ?> kg</strong></span></div>
+                <div class="cc-fila"><span>Horas de trabajo inclusivo</span><span>piezas × horas por pieza (<?php $tmp=[]; foreach ($HORAS_POR_TIPO as $t => $h) { $tmp[] = htmlspecialchars($NOMBRE_LINDO[$t] ?? $t) . ' ' . number_format($h, 1, ',', '.') . ' h'; } echo implode(' · ', $tmp); ?>) = <strong><?php echo number_format((float)$horas_trabajo, 1, ',', '.'); ?> h</strong></span></div>
+                <div class="cc-fila"><span>Meta Semilla Eco</span><span>kg reciclados ÷ 50 kg = <strong><?php echo $gMeta; ?> %</strong></span></div>
+                <div class="cc-fila"><span>Árboles</span><span>CO₂ ÷ <?php echo $CO2_ARBOL_ANIO; ?> kg (absorción anual de un árbol urbano) = <strong>~<?php echo $arboles; ?></strong></span></div>
+                <div class="cc-fila"><span>Horas de LED</span><span>kg × <?php echo number_format($KWH_POR_KG, 1, ',', '.'); ?> kWh ahorrados ÷ 0,01 kWh por hora (LED de 10 W) = <strong>~<?php echo number_format($horas_led, 0, ',', '.'); ?> h</strong></span></div>
+                <div class="cc-fila"><span>Petróleo</span><span>kg × <?php echo $LITROS_POR_KG; ?> litros = <strong>~<?php echo number_format($litros_petro, 1, ',', '.'); ?> l</strong></span></div>
+            </div>
+            <p class="cc-nota">Los factores de CO₂, energía, árboles y petróleo son estimaciones de referencia para plástico reciclado mecánicamente; sirven para dimensionar el impacto, no son una medición certificada.</p>
+        </details>
     </main>
 
     <script src="<?php echo BASE_URL; ?>/assets/js/vendor/chart.umd.js"></script>

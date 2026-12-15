@@ -1157,3 +1157,18 @@ input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito
   .sim-res-datos { width:100%; }
 }
 @media (prefers-reduced-motion: reduce) { .sim-vapor, .sim-modal-caja { animation:none; } }
+
+/* ===== Impacto: "¿Cómo se calcula?" ===== */
+.como-calcula { margin-top:24px; }
+.como-calcula > summary { cursor:pointer; font-weight:800; font-size:1rem; list-style:none; display:flex; align-items:center; gap:8px; }
+.como-calcula > summary::-webkit-details-marker { display:none; }
+.como-calcula > summary::before { content:"▸"; color:var(--primary); transition:transform .2s ease; }
+.como-calcula[open] > summary::before { transform:rotate(90deg); }
+.cc-intro { margin:12px 0 10px; color:var(--text-muted); font-size:.9rem; }
+.cc-tabla { display:flex; flex-direction:column; }
+.cc-fila { display:grid; grid-template-columns:minmax(150px,220px) 1fr; gap:12px; padding:9px 0; border-bottom:1px dashed var(--border); font-size:.88rem; }
+.cc-fila > span:first-child { font-weight:700; }
+.cc-fila > span:last-child { color:var(--text-muted); }
+.cc-fila strong { color:var(--text-main); }
+.cc-nota { font-size:.78rem; color:var(--text-muted); margin:10px 0 0; }
+@media (max-width:560px) { .cc-fila { grid-template-columns:1fr; gap:2px; } }
