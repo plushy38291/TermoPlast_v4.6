@@ -51,7 +51,7 @@
 
     {"id": "retiro", "tema": "Punto de retiro",
      "claves": "retiro, retirar, donde busco, donde las retiro, punto, ubicacion, direccion, escuela, lugar",
-     "texto": "El punto de retiro es la Escuela Técnica N° 3 Roberto Arlt. Cuando el pedido está Finalizado, aparece en Seguimiento listo para retirar. El retiro es presencial; los días y horarios exactos se coordinan en ese punto."},
+     "texto": "El punto de retiro es la Escuela Técnica N° 3 Roberto Arlt (Las Araucarias 1450, Tortuguitas). Cuando el pedido está Finalizado, aparece en Seguimiento listo para retirar. El retiro es presencial; los días y horarios exactos se coordinan en ese punto."},
 
     {"id": "envio", "tema": "Envíos",
      "claves": "envio, envian, mandan a domicilio, delivery, correo, me lo mandan, despacho",

@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $j = json_decode($resp, true);
                 if (!empty($j['ok'])) {
                     registrar_evento($pdo, 'kb_subida', "Documento al RAG: {$j['fuente']} ({$j['fragmentos']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
-                    $mensaje = "Documento «{$j['fuente']}» agregado: {$j['fragmentos']} fragmentos indexados.";
+                    $mensaje = "Documento «" . htmlspecialchars((string)$j['fuente']) . "» agregado: {$j['fragmentos']} fragmentos indexados.";
                     $tipo_alerta = "success";
                 } else {
                     $mensaje = "No se pudo procesar: " . htmlspecialchars($j['error'] ?? 'error desconocido');
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $offline = $off;
             if ($ok) {
                 registrar_evento($pdo, 'kb_subida', "Texto al RAG: {$datos['fuente']} ({$datos['fragmentos']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
-                $mensaje = "Texto «{$datos['fuente']}» agregado: {$datos['fragmentos']} fragmentos."; $tipo_alerta = "success";
+                $mensaje = "Texto «" . htmlspecialchars((string)$datos['fuente']) . "» agregado: {$datos['fragmentos']} fragmentos."; $tipo_alerta = "success";
             } else {
                 $mensaje = is_array($datos) ? ("No se pudo procesar: " . htmlspecialchars($datos['error'] ?? '')) : htmlspecialchars((string)$datos);
                 $tipo_alerta = "error";

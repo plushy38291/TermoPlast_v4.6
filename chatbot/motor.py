@@ -106,7 +106,8 @@ class MotorIntenciones:
             if s < umbral:
                 continue
             e = self.conocimiento[i]
-            out.append({"id": e.get("id"), "tema": e.get("tema"), "texto": e.get("texto"), "score": round(s, 3)})
+            out.append({"id": e.get("id"), "tema": e.get("tema"), "texto": e.get("texto"),
+                        "fuente": e.get("fuente"), "score": round(s, 3)})
         return out
 
     def _top(self, texto: str, k: int = 3):

@@ -72,8 +72,17 @@ def responder():
         # Garantizamos el hecho correcto en el contexto: sumamos la respuesta
         # estática de la intención (si existe) como primer fragmento.
         ctx = list(contexto)
+        # Lo que el ADMIN cargó en "Conocimiento IA" tiene prioridad: si un
+        # documento subido es claramente relevante para la pregunta, va primero
+        # (antes, la respuesta fija de la intención siempre le ganaba y el
+        # conocimiento cargado no se usaba nunca en modo extractivo).
+        doc = next((c for c in contexto if c.get("fuente")), None)
+        doc_manda = bool(doc) and doc["score"] >= 0.30 and doc["score"] >= 0.8 * contexto[0]["score"]
+        if doc_manda:
+            ctx.remove(doc)
+            ctx.insert(0, doc)
         if estatica and intent != "fallback":
-            ctx.insert(0, {"tema": intent, "texto": _limpiar(estatica), "score": 1.0})
+            ctx.insert(1 if doc_manda else 0, {"tema": intent, "texto": _limpiar(estatica), "score": 1.0})
         generada = llm.generar(texto, ctx, historial=historial)
         if generada:
             fuente = (llm.cargar_config().get("backend") or "off")
@@ -83,7 +92,7 @@ def responder():
         dudosa=d["dudosa"], alternativas=d["alternativas"],
         respuesta_estatica=estatica,
         es_dato=es_dato, generada=generada, fuente=fuente,
-        contexto=[{"id": c["id"], "score": c["score"]} for c in contexto],
+        contexto=[{"id": c["id"], "score": c["score"], "fuente": c.get("fuente")} for c in contexto],
     )
 
 

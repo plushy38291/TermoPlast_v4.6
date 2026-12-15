@@ -16,7 +16,7 @@
 #
 #  Se usa solo la librería estándar (urllib): no agrega dependencias.
 # ============================================================
-import os, json, urllib.request, urllib.error
+import os, re, json, unicodedata, urllib.request, urllib.error
 
 RUTA_CONFIG = os.path.join(os.path.dirname(__file__), "llm_config.json")
 
@@ -121,7 +121,32 @@ def _generar_extractivo(pregunta, contexto):
     if not contexto:
         return None
     c0 = contexto[0]
-    return c0.get("texto") if isinstance(c0, dict) else str(c0)
+    texto = c0.get("texto") if isinstance(c0, dict) else str(c0)
+    # Los fragmentos de documentos subidos pueden traer varios temas juntos:
+    # nos quedamos con las 1–2 oraciones que más tienen que ver con la pregunta.
+    if isinstance(c0, dict) and c0.get("fuente"):
+        texto = _mejores_oraciones(pregunta, texto)
+    return texto
+
+
+def _norm(t):
+    t = unicodedata.normalize("NFD", (t or "").lower())
+    return "".join(ch for ch in t if unicodedata.category(ch) != "Mn")
+
+
+def _mejores_oraciones(pregunta, texto, n=2):
+    oraciones = [o.strip() for o in re.split(r"(?<=[.!?])\s+|\n+", texto or "") if o.strip()]
+    if len(oraciones) <= n:
+        return texto
+    claves = {w[:5] for w in re.findall(r"[a-z0-9]+", _norm(pregunta)) if len(w) > 3}
+    def puntaje(o):
+        palabras = {w[:5] for w in re.findall(r"[a-z0-9]+", _norm(o)) if len(w) > 3}
+        return len(claves & palabras)
+    mejores = sorted(range(len(oraciones)), key=lambda i: -puntaje(oraciones[i]))[:n]
+    if puntaje(oraciones[mejores[0]]) == 0:
+        return texto
+    mejores = [i for i in mejores if puntaje(oraciones[i]) > 0]
+    return " ".join(oraciones[i] for i in sorted(mejores))
 
 
 def generar(pregunta, contexto, cfg=None, historial=None):
