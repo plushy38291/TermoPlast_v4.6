@@ -121,12 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['cambiar_password'])) 
     if (!password_verify($actual, $hash_actual)) {
         $mensaje = "La contraseña actual no es correcta.";
         $tipo_alerta = "error";
-    } elseif (strlen($nueva) < 8) {
-        $mensaje = "La nueva contraseña debe tener al menos 8 caracteres.";
-        $tipo_alerta = "error";
-    } elseif (fuerza_password($nueva) < 2) {
+    } elseif ($faltan = requisitos_password($nueva)) {
         // Mismo criterio que el registro y el reseteo (política única).
-        $mensaje = "La nueva contraseña es demasiado débil. Combiná mayúsculas, minúsculas, números o símbolos.";
+        $mensaje = mensaje_requisitos($faltan);
         $tipo_alerta = "error";
     } elseif ($nueva !== $repetir) {
         $mensaje = "La nueva contraseña y su repetición no coinciden.";

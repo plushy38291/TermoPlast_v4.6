@@ -39,10 +39,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $mensaje = "Completá y repetí la nueva contraseña.";
         } elseif ($pass !== $pass2) {
             $mensaje = "Las contraseñas no coinciden.";
-        } elseif (strlen($pass) < 8) {
-            $mensaje = "La contraseña debe tener al menos 8 caracteres.";
-        } elseif (fuerza_password($pass) < 2) {
-            $mensaje = "La contraseña es demasiado débil. Combiná mayúsculas, minúsculas, números o símbolos.";
+        } elseif ($faltan = requisitos_password($pass)) {
+            $mensaje = mensaje_requisitos($faltan);
         } else {
             try {
                 $pdo->beginTransaction();
@@ -107,7 +105,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
                     <div class="form-group">
                         <label>Nueva contraseña</label>
-                        <input type="password" name="password" class="pw-fuerza" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required>
+                        <input type="password" name="password" class="pw-fuerza" placeholder="Creá una contraseña segura" minlength="8" autocomplete="new-password" required>
                     </div>
                     <div class="form-group">
                         <label>Repetir contraseña</label>

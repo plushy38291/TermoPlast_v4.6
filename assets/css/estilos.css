@@ -1018,3 +1018,17 @@ input:focus,select:focus,textarea:focus{ border-color:var(--primary); box-shadow
 
 /* Textos largos (nombres de diseño, URLs, emails) no rompen el ancho. */
 .card h3, .card p, .summary-item, .retiro-item, .timeline-body { overflow-wrap:anywhere; }
+
+/* ---------- Requisitos de contraseña (se tildan en vivo) ---------- */
+.pw-box { margin-top:8px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md); }
+.pw-titulo { margin:0 0 6px; font-size:.8rem; font-weight:700; color:var(--text-muted); }
+.pw-reqs { list-style:none; margin:0 0 10px; padding:0; display:grid; gap:4px; }
+.pw-req { display:flex; align-items:center; gap:8px; font-size:.84rem; color:var(--text-muted); transition:color .2s ease; }
+.pw-ico { flex:0 0 18px; width:18px; height:18px; border-radius:50%; border:2px solid var(--border); display:inline-flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:800; color:#fff; transition:background-color .2s ease, border-color .2s ease, transform .2s ease; }
+.pw-req.ok { color:var(--success-text); }
+.pw-req.ok .pw-ico { background:var(--success); border-color:var(--success); transform:scale(1.05); }
+.pw-req.ok .pw-ico::before { content:"✓"; }
+.pw-track { height:6px; background:var(--border); border-radius:999px; overflow:hidden; }
+.pw-bar { height:100%; width:0; border-radius:999px; transition:width .25s ease, background-color .25s ease; }
+.pw-nivel { display:block; margin-top:4px; color:var(--text-muted); font-size:.78rem; }
+@media (min-width:700px) { .card .pw-reqs { grid-template-columns:1fr 1fr; } }

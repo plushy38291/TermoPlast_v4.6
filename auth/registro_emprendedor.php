@@ -40,10 +40,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         // Chequeo de que el email tenga formato válido
         $mensaje = "El email no tiene un formato válido.";
-    } elseif (strlen($pass) < 8) {
-        $mensaje = "La contraseña debe tener al menos 8 caracteres.";
-    } elseif (fuerza_password($pass) < 2) {
-        $mensaje = "La contraseña es demasiado débil. Combiná mayúsculas, minúsculas, números o símbolos.";
+    } elseif ($faltan = requisitos_password($pass)) {
+        $mensaje = mensaje_requisitos($faltan);
     } else {
         // 3) Encriptamos la contraseña (nunca se guarda en texto plano)
         $pass_segura = password_hash($pass, PASSWORD_DEFAULT);
@@ -114,7 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
                 <div class="form-group">
                     <label>Contraseña</label>
-                    <input type="password" name="password" class="pw-fuerza" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required>
+                    <input type="password" name="password" class="pw-fuerza" placeholder="Creá una contraseña segura" minlength="8" autocomplete="new-password" required>
                 </div>
                 <button type="submit" class="btn btn-block">Crear cuenta →</button>
             </form>

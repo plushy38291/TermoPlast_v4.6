@@ -67,6 +67,22 @@ function fuerza_password(string $p): int {
     return min(4, $score);
 }
 
+// REQUISITOS MÍNIMOS de contraseña (política única: registro, reseteo y perfil).
+// Devuelve la lista de lo que FALTA (vacía = cumple). Son los mismos que la
+// lista que se va tildando en pantalla (assets/js/password_fuerza.js).
+function requisitos_password(string $p): array {
+    $faltan = [];
+    if (mb_strlen($p) < 8)                    $faltan[] = 'al menos 8 caracteres';
+    if (!preg_match('/\p{Lu}/u', $p))        $faltan[] = 'una mayúscula';
+    if (!preg_match('/\p{Ll}/u', $p))        $faltan[] = 'una minúscula';
+    if (!preg_match('/\p{N}/u', $p))         $faltan[] = 'un número';
+    if (!preg_match('/[^\p{L}\p{N}]/u', $p)) $faltan[] = 'un símbolo';
+    return $faltan;
+}
+function mensaje_requisitos(array $faltan): string {
+    return 'A la contraseña le falta: ' . implode(', ', $faltan) . '.';
+}
+
 // Hash señuelo (bcrypt válido) para IGUALAR TIEMPOS de respuesta cuando el
 // usuario no existe. Evita el "ataque de enumeración por tiempo": la respuesta
 // tarda lo mismo exista o no la cuenta.
