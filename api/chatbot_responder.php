@@ -131,6 +131,10 @@ $INTENT_LABEL = [
     'visor_3d'          => 'ver tu diseño en 3D',
     'calculo_impacto'   => 'cómo se calcula el impacto',
     'recuperar_2fa'     => 'un problema con el código 2FA',
+    'certificado'       => 'el certificado de impacto',
+    'verificar_certificado' => 'cómo verificar un certificado',
+    'calculadora_tapitas'   => 'qué se puede hacer con tus tapitas',
+    'avisos'            => 'los avisos de la campanita',
 ];
 
 // Acciones (botones de navegación) que el bot ofrece según la intención.
@@ -160,6 +164,10 @@ $ACCIONES = [
     'visor_3d'          => ['Ver Mis Diseños',    '/pages/mis_disenos.php'],
     'calculo_impacto'   => ['Ver cómo se calcula', '/pages/impacto.php#como-calcula'],
     'recuperar_2fa'     => ['Ir a Mi Perfil',     '/pages/perfil.php#dosfa'],
+    'certificado'       => ['Ir a Impacto (certificado)', '/pages/impacto.php'],
+    'verificar_certificado' => ['Verificar un certificado', '/pages/verificar.php'],
+    'calculadora_tapitas'   => ['Abrir la calculadora', '/index.php#calculadora'],
+    'avisos'            => ['Ver Seguimiento',    '/pages/seguimiento.php'],
 ];
 
 // --- RAZONAMIENTO 1: entidad "número de pedido" ---
@@ -377,6 +385,35 @@ if ($intencion === "estado_pedido") {
                    . "<strong>{$kg} kg</strong> de plástico · "
                    . "<strong>~{$co2} kg</strong> de CO₂ evitado{$tiempo}. "
                    . "El CO₂ final depende del material que elijas al pedir.";
+    }
+}
+
+// --- Intenciones nuevas con DATOS reales (V4.7) ---
+if ($respuesta === null && $intencion === 'calculadora_tapitas' && $cant_msg !== null && $cant_msg > 0 && $PESO_TAPITA_G > 0) {
+    // "tengo 300 tapitas": cuántas piezas de cada tipo salen.
+    $t = (int)$cant_msg;
+    $partes = [];
+    foreach (['llavero' => 'llaveros', 'portavasos' => 'portavasos', 'maceta' => 'macetas'] as $tp => $pl) {
+        if (empty($GRAMOS_POR_TIPO[$tp])) continue;
+        $porPieza = (int)ceil($GRAMOS_POR_TIPO[$tp] / $PESO_TAPITA_G);
+        $partes[] = '<strong>' . intdiv($t, max(1, $porPieza)) . " {$pl}</strong>";
+    }
+    $g = $t * $PESO_TAPITA_G;
+    $co2g = (float)($pdo->query("SELECT co2_por_gramo FROM materiales WHERE nombre = 'HDPE' LIMIT 1")->fetchColumn() ?: 0.0027);
+    $respuesta = "Con <strong>" . number_format($t, 0, ',', '.') . " tapitas</strong> (≈ " . number_format($g / 1000, 2, ',', '.') . " kg de plástico) podés hacer "
+               . implode(', ', array_slice($partes, 0, -1)) . (count($partes) > 1 ? ' o ' : '') . end($partes)
+               . ". Eso evita unos <strong>" . number_format($g * $co2g, 2, ',', '.') . " kg de CO₂</strong>.";
+} elseif ($respuesta === null && $intencion === 'avisos') {
+    require_once __DIR__ . '/../includes/avisos.php';
+    $av = avisos_recientes($pdo, (int)$eid, 1);
+    $base = "Arriba tenés la <strong>campanita</strong> 🔔: te avisa cuando el taller mueve tu pedido o revisa un diseño.";
+    if ($av['sin_leer'] > 0) {
+        $respuesta = $base . " Ahora tenés <strong>{$av['sin_leer']}</strong> aviso" . ($av['sin_leer'] === 1 ? '' : 's') . " sin leer"
+                   . (!empty($av['lista'][0]) ? "; el último: «" . htmlspecialchars($av['lista'][0]['texto']) . "»." : ".");
+    } elseif (!empty($av['lista'][0])) {
+        $respuesta = $base . " No tenés avisos nuevos; el último fue: «" . htmlspecialchars($av['lista'][0]['texto']) . "».";
+    } else {
+        $respuesta = $base . " Todavía no tenés avisos: te va a llegar uno apenas tu pedido avance.";
     }
 }
 

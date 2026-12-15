@@ -1,173 +1,203 @@
 {
-  "descripcion": "Base de conocimiento de TermoPlast para fundamentar (grounding) las respuestas del chatbot. Son los HECHOS del sistema; el asistente debe responder SOLO con esta información y nunca inventar datos. El campo 'claves' suma sinónimos para mejorar la recuperación.",
-  "entradas": [
-    {
-      "id": "que_es",
-      "tema": "Qué es TermoPlast",
-      "claves": "que es, de que se trata, para que sirve, plataforma, sistema, objetivo, diferenciales",
-      "texto": "TermoPlast es una plataforma web que transforma tapitas plásticas recicladas (HDPE y PP) en piezas para emprendedores. Tiene tres diferenciales: impacto ambiental medible por pieza, carga del diseño propio del emprendedor, y trazabilidad de la producción. El flujo es: subís un diseño, pedís tus piezas y seguís cada etapa de fabricación."
-    },
-    {
-      "id": "materiales",
-      "tema": "Materiales",
-      "claves": "material, materiales, plastico, de que estan hechas, composicion, hdpe, pp, polimero, tapitas",
-      "texto": "Se trabaja con dos plásticos reciclados post-consumo provenientes de tapitas: HDPE y PP. Cada material tiene un factor de CO₂ distinto, que se usa para calcular el impacto real por pieza."
-    },
-    {
-      "id": "tipos_piezas",
-      "tema": "Tipos de piezas",
-      "claves": "que fabrican, que puedo pedir, productos, piezas, maceta, portavasos, llavero, objetos",
-      "texto": "Por ahora se fabrican macetas, portavasos y llaveros en plástico reciclado. El emprendedor sube su diseño en SVG y se moldea dentro de los límites de la máquina."
-    },
-    {
-      "id": "proceso",
-      "tema": "Proceso y etapas de producción",
-      "claves": "etapas, estados, proceso, produccion, en que anda, trazabilidad, registrado, calentamiento, moldeado, finalizado",
-      "texto": "La producción tiene cuatro estados que se ven en Seguimiento: Registrado, En calentamiento, Moldeado y Finalizado. Cuando el pedido está Finalizado queda listo para retirar. Cada pedido tiene trazabilidad etapa por etapa y un código QR."
-    },
-    {
-      "id": "como_pedir",
-      "tema": "Cómo hacer un pedido",
-      "claves": "como pedir, hacer pedido, encargar, solicitar, comprar, cantidad, cuantas unidades, minimo",
-      "texto": "Para pedir hace falta un diseño aprobado. Se entra a Hacer Pedido, se elige el diseño, el material y la cantidad; al instante se ve el plástico y el CO₂ estimados. No hay cantidad mínima: se puede pedir desde 1 unidad."
-    },
-    {
-      "id": "como_subir",
-      "tema": "Cómo subir un diseño",
-      "claves": "subir diseño, cargar, como mando mi diseño, vector, idea, previsualizacion, aprobacion",
-      "texto": "Para subir un diseño se entra a ¿Tenés una idea?, se carga el archivo SVG y se indica el tipo de pieza y las medidas. El taller lo revisa y lo aprueba o sugiere ajustes. Hay previsualización 2D/3D al subirlo."
-    },
-    {
-      "id": "formato",
-      "tema": "Formato de archivo",
-      "claves": "formato, archivo, extension, svg, vector, illustrator, inkscape, figura, png, jpg, que formato",
-      "texto": "El diseño debe ser un archivo SVG (vectorial). Se puede exportar desde Illustrator, Inkscape (gratis) o Figma. Solo se admite SVG."
-    },
-    {
-      "id": "limites",
-      "tema": "Límites de la máquina",
-      "claves": "tamaño, medida maxima, que tan grande, dimensiones, limite, cuanto mide, cabe, grande, alto, ancho",
-      "texto": "La máquina trabaja piezas de hasta 80 × 50 cm y aproximadamente 20 cm de alto. Los diseños que superen esas medidas se rechazan automáticamente al cargarlos."
-    },
-    {
-      "id": "tiempos",
-      "tema": "Tiempos de fabricación",
-      "claves": "cuanto tarda, demora, tiempo, plazo, cuando esta listo, demora dias, rapido",
-      "texto": "No hay un plazo fijo: el tiempo depende del tipo de pieza y de la cola del taller. El avance se sigue en Seguimiento, que se actualiza etapa por etapa."
-    },
-    {
-      "id": "costos",
-      "tema": "Costos y pago",
-      "claves": "costo, precio, cuanto sale, pagar, pago, plata, dinero, tarjeta, efectivo, cuesta, gratis",
-      "texto": "TermoPlast no cobra en dinero. El costo es el plástico que se aporta (tapitas recicladas). El sistema calcula cuántas tapitas lleva el pedido y cuánto CO₂ se evita."
-    },
-    {
-      "id": "tapitas",
-      "tema": "Aporte de tapitas",
-      "claves": "tapitas, aportar, llevar material, cuantas tapitas, peso, gramos, juntar",
-      "texto": "El sistema calcula cuántas tapitas necesita cada pedido. Cómo se aporta el material (si lo lleva el emprendedor o lo pone el taller) se coordina en el punto de retiro. El peso de referencia es de aproximadamente 2,15 gramos por tapita (tapa de gaseosa de 28 mm, como las de Manaos). Piezas estándar: llavero 6 g (3 tapitas), portavasos 38 g (18 tapitas) y maceta 88 g (41 tapitas)."
-    },
-    {
-      "id": "impacto",
-      "tema": "Impacto ambiental y cómo se mide",
-      "claves": "impacto, co2, ambiental, ecologico, cuanto reciclo, huella, kg reciclados, medir",
-      "texto": "Cada pieza desvía plástico de la basura y lo convierte en un producto útil (economía circular). Se mide kg de plástico reciclado y CO₂ evitado por pedido, visibles en la sección Impacto. El CO₂ evitado se calcula con el factor de cada material por los gramos reciclados."
-    },
-    {
-      "id": "retiro",
-      "tema": "Punto de retiro",
-      "claves": "retiro, retirar, donde busco, donde las retiro, punto, ubicacion, direccion, escuela, lugar",
-      "texto": "El punto de retiro es la Escuela Técnica N° 3 Roberto Arlt (Las Araucarias 1450, Tortuguitas). Cuando el pedido está Finalizado, aparece en Seguimiento listo para retirar. El retiro es presencial; los días y horarios exactos se coordinan en ese punto."
-    },
-    {
-      "id": "envio",
-      "tema": "Envíos",
-      "claves": "envio, envian, mandan a domicilio, delivery, correo, me lo mandan, despacho",
-      "texto": "Por ahora no hay envío a domicilio: el retiro es presencial en el punto de retiro. Cuando el pedido está listo, se avisa por el estado del pedido."
-    },
-    {
-      "id": "calidad",
-      "tema": "Calidad y resistencia",
-      "claves": "calidad, resistencia, aguanta, agua caliente, lavar, lavavajillas, se rompe, durabilidad, fuerte, uso",
-      "texto": "Las piezas son de HDPE o PP reciclado, resistentes para uso cotidiano. La resistencia exacta varía según el material y el espesor elegido. El HDPE y el PP toleran bien el contacto con agua."
-    },
-    {
-      "id": "colores",
-      "tema": "Colores",
-      "claves": "color, colores, de que color, pintar, matiz, tono",
-      "texto": "El color depende del plástico reciclado con el que se moldea (según las tapitas disponibles), así que no se garantiza un color exacto. Se coordina al momento de fabricar."
-    },
-    {
-      "id": "sustentabilidad",
-      "tema": "Sustentabilidad y economía circular",
-      "claves": "sustentable, sustentabilidad, economia circular, medio ambiente, por que, reciclar, verde",
-      "texto": "El diferencial ambiental es medir el impacto por pieza: cada pedido muestra los kg reciclados y el CO₂ evitado. La idea es cerrar el ciclo del plástico (economía circular) dándole valor a las tapitas."
-    },
-    {
-      "id": "cuenta_registro",
-      "tema": "Registro y cuenta",
-      "claves": "registrarme, registro, crear cuenta, darme de alta, inscribirme, cuenta nueva, email",
-      "texto": "El alta se hace desde Registrarme en la pantalla de acceso, cargando nombre, email y una contraseña. Después se inicia sesión y ya se puede subir diseños y pedir."
-    },
-    {
-      "id": "seguridad",
-      "tema": "Seguridad de la cuenta",
-      "claves": "contraseña, cambiar clave, 2fa, dos pasos, seguridad, verificacion, olvide la contraseña, app de autenticacion, google authenticator, codigo de 6 digitos, qr, perdi el celular, resetear 2fa, requisitos de contraseña, ojo",
-      "texto": "La verificación en dos pasos (2FA) funciona con una app de autenticación (Google Authenticator, Microsoft Authenticator, Authy u otra): en Mi Perfil se escanea un QR, se confirma con el código de 6 dígitos y queda activa. Al iniciar sesión, después de la contraseña se pide el código de la app, que cambia cada 30 segundos y no se puede reutilizar. Para desactivarla hay que ingresar un código válido. Si se pierde el celular, el administrador puede resetear el 2FA desde el panel. La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo; el formulario los va tildando a medida que se cumplen y tiene un ícono de ojo para ver lo que se escribe."
-    },
-    {
-      "id": "cancelar",
-      "tema": "Cancelar o modificar un pedido",
-      "claves": "cancelar, anular, modificar, cambiar pedido, dar de baja, arrepenti",
-      "texto": "Un pedido se puede cancelar mientras no esté en una etapa avanzada de producción. El estado de cada pedido se ve en Seguimiento."
-    },
-    {
-      "id": "roles",
-      "tema": "Roles del sistema",
-      "claves": "roles, quien usa, admin, administrador, operador, emprendedor, permisos",
-      "texto": "Hay tres roles: emprendedor (sube diseños, hace pedidos y ve su impacto), y en el panel de administración el administrador y el operador (gestionan pedidos, diseños, materiales y puntos de retiro)."
-    },
-    {
-      "id": "qr",
-      "tema": "Código QR y trazabilidad",
-      "claves": "qr, codigo, escanear, celular, ficha publica, seguir desde el telefono",
-      "texto": "Cada pedido tiene un código QR que lleva a una ficha pública con el estado de producción, para seguir la trazabilidad desde el celular sin iniciar sesión."
-    },
-    {
-      "id": "simulador",
-      "tema": "Simulador de la máquina",
-      "claves": "simulador, simulacion, prensa, maquina, moldeo por compresion, ver como funciona, ciclo, calentamiento, prensado, enfriado",
-      "texto": "El menú tiene un Simulador de la prensa de moldeo por compresión. Se elige la pieza (maceta, portavasos o llavero) y el material (HDPE a unos 180 °C o PP a unos 200 °C), se cargan tapitas de colores y se inicia el ciclo: carga registrada, calentamiento, prensado, enfriado y desmolde. Muestra temperatura, presión y tiempo de ciclo, y al final la pieza con los colores mezclados, el CO₂ evitado, un lote simulado y un QR para pedirla de verdad. No guarda nada en la base; usa los mismos pesos y factores de CO₂ del sistema. El calentamiento está calibrado con la máquina real, que llega a 200 °C en 3 a 4 minutos; los tiempos de prensado y enfriado son estimados. También se puede simular una moneda, la pieza de la prueba real."
-    },
-    {
-      "id": "visor",
-      "tema": "Visor de diseños 2D y 3D",
-      "claves": "visor, ver diseño, 3d, tres dimensiones, girar, rotar, modelo, vista previa, 2d",
-      "texto": "Cada diseño se abre desde Mis Diseños con «Ver diseño en grande». El visor tiene dos modos: 2D (el SVG saneado) y 3D (la pieza extruida con sus medidas reales de ancho, largo y espesor). En 3D se gira arrastrando, se acerca con la rueda o pellizcando, y hay botones para pausar el giro y centrar. La vista 3D también está al subir un diseño en ¿Tenés una idea?, y se ajusta en vivo al cambiar las medidas."
-    },
-    {
-      "id": "calculo_impacto",
-      "tema": "Cómo se calcula el impacto",
-      "claves": "formula, como se calcula, co2, tapitas, kilos, arboles, led, petroleo, meta, horas, peso, densidad, gramos por pieza, como se calcula",
-      "texto": "Solo cuentan los pedidos finalizados. Los gramos de cada pedido son gramos por pieza × cantidad. El peso de cada pieza sale de su volumen por la densidad del HDPE (0,95 g/cm³): llavero de 50×30×4 mm con agujero = 6 g; portavasos de Ø100×5 mm = 38 g; maceta cónica Ø100/75 mm × 90 mm con pared de 3 mm = 88 g. Tapitas = gramos ÷ 2,15 g (tapa de gaseosa de 28 mm, rosca PCO 1881, como las de Manaos). CO₂ evitado = gramos × factor del material (HDPE 2,7 kg y PP 2,5 kg por kg). Meta Semilla Eco = kg ÷ 50 kg. Equivalencias: árboles = CO₂ ÷ 21 kg por año; energía = kg × 5,2 kWh, expresada en horas de una lamparita LED de 10 W (kWh ÷ 0,01); petróleo = kg × 2 litros. En Impacto, el desplegable «¿Cómo se calcula?» muestra cada fórmula con los números del usuario. Son estimaciones de referencia, no una medición certificada."
-    },
-    {
-      "id": "pesos_piezas",
-      "tema": "Peso y tapitas por pieza",
-      "claves": "cuanto pesa, peso, gramos, cuantas tapitas, llavero, portavasos, maceta, tapita, manaos, 28 mm",
-      "texto": "Piezas estándar: un llavero pesa 6 g (3 tapitas), un portavasos 38 g (18 tapitas) y una maceta 88 g (41 tapitas). La tapita de referencia es la de gaseosa de 28 mm (como Manaos), de HDPE, de unos 2,15 g y Ø 31,5 × 15,4 mm."
-    },
-    {
-      "id": "asistente_memoria",
-      "tema": "Memoria del asistente",
-      "claves": "chat, se borra, historial, conversacion, se reinicia, asistente",
-      "texto": "La conversación con el asistente se mantiene al cambiar de página (por ejemplo al tocar un botón como «Ver mis diseños»): se guarda en la pestaña del navegador, hasta 60 mensajes, y se borra al cerrar sesión o cerrar la pestaña."
-    },
-    {
-      "id": "prueba_real",
-      "tema": "Prueba real de la máquina (Ideart)",
-      "claves": "prueba, ideart, feria, moneda, monedas, maquina real, temperatura, cuanto tarda en calentar, 200 grados, minutos",
-      "texto": "En la feria Ideart el equipo probó la máquina real fabricando monedas: cada moneda usaba una sola tapita (unos 2,15 g de HDPE). La máquina llega a 200 °C en aproximadamente 3 a 4 minutos. Ese dato se usa para calibrar el tiempo de calentamiento del Simulador."
-    }
-  ]
+ "descripcion": "Base de conocimiento de TermoPlast para fundamentar (grounding) las respuestas del chatbot. Son los HECHOS del sistema; el asistente debe responder SOLO con esta información y nunca inventar datos. El campo 'claves' suma sinónimos para mejorar la recuperación.",
+ "entradas": [
+  {
+   "id": "que_es",
+   "tema": "Qué es TermoPlast",
+   "claves": "que es, de que se trata, para que sirve, plataforma, sistema, objetivo, diferenciales",
+   "texto": "TermoPlast es una plataforma web que transforma tapitas plásticas recicladas (HDPE y PP) en piezas para emprendedores. Tiene tres diferenciales: impacto ambiental medible por pieza, carga del diseño propio del emprendedor, y trazabilidad de la producción. El flujo es: subís un diseño, pedís tus piezas y seguís cada etapa de fabricación."
+  },
+  {
+   "id": "materiales",
+   "tema": "Materiales",
+   "claves": "material, materiales, plastico, de que estan hechas, composicion, hdpe, pp, polimero, tapitas",
+   "texto": "Se trabaja con dos plásticos reciclados post-consumo provenientes de tapitas: HDPE y PP. Cada material tiene un factor de CO₂ distinto, que se usa para calcular el impacto real por pieza."
+  },
+  {
+   "id": "tipos_piezas",
+   "tema": "Tipos de piezas",
+   "claves": "que fabrican, que puedo pedir, productos, piezas, maceta, portavasos, llavero, objetos",
+   "texto": "Por ahora se fabrican macetas, portavasos y llaveros en plástico reciclado. El emprendedor sube su diseño en SVG y se moldea dentro de los límites de la máquina."
+  },
+  {
+   "id": "proceso",
+   "tema": "Proceso y etapas de producción",
+   "claves": "etapas, estados, proceso, produccion, en que anda, trazabilidad, registrado, calentamiento, moldeado, finalizado",
+   "texto": "La producción tiene cuatro estados que se ven en Seguimiento: Registrado, En calentamiento, Moldeado y Finalizado. Cuando el pedido está Finalizado queda listo para retirar. Cada pedido tiene trazabilidad etapa por etapa y un código QR."
+  },
+  {
+   "id": "como_pedir",
+   "tema": "Cómo hacer un pedido",
+   "claves": "como pedir, hacer pedido, encargar, solicitar, comprar, cantidad, cuantas unidades, minimo",
+   "texto": "Para pedir hace falta un diseño aprobado. Se entra a Hacer Pedido, se elige el diseño, el material y la cantidad; al instante se ve el plástico y el CO₂ estimados. No hay cantidad mínima: se puede pedir desde 1 unidad."
+  },
+  {
+   "id": "como_subir",
+   "tema": "Cómo subir un diseño",
+   "claves": "subir diseño, cargar, como mando mi diseño, vector, idea, previsualizacion, aprobacion",
+   "texto": "Para subir un diseño se entra a ¿Tenés una idea?, se carga el archivo SVG y se indica el tipo de pieza y las medidas. El taller lo revisa y lo aprueba o sugiere ajustes. Hay previsualización 2D/3D al subirlo."
+  },
+  {
+   "id": "formato",
+   "tema": "Formato de archivo",
+   "claves": "formato, archivo, extension, svg, vector, illustrator, inkscape, figura, png, jpg, que formato",
+   "texto": "El diseño debe ser un archivo SVG (vectorial). Se puede exportar desde Illustrator, Inkscape (gratis) o Figma. Solo se admite SVG."
+  },
+  {
+   "id": "limites",
+   "tema": "Límites de la máquina",
+   "claves": "tamaño, medida maxima, que tan grande, dimensiones, limite, cuanto mide, cabe, grande, alto, ancho",
+   "texto": "La máquina trabaja piezas de hasta 80 × 50 cm y aproximadamente 20 cm de alto. Los diseños que superen esas medidas se rechazan automáticamente al cargarlos."
+  },
+  {
+   "id": "tiempos",
+   "tema": "Tiempos de fabricación",
+   "claves": "cuanto tarda, demora, tiempo, plazo, cuando esta listo, demora dias, rapido",
+   "texto": "No hay un plazo fijo: el tiempo depende del tipo de pieza y de la cola del taller. El avance se sigue en Seguimiento, que se actualiza etapa por etapa."
+  },
+  {
+   "id": "costos",
+   "tema": "Costos y pago",
+   "claves": "costo, precio, cuanto sale, pagar, pago, plata, dinero, tarjeta, efectivo, cuesta, gratis",
+   "texto": "TermoPlast no cobra en dinero. El costo es el plástico que se aporta (tapitas recicladas). El sistema calcula cuántas tapitas lleva el pedido y cuánto CO₂ se evita."
+  },
+  {
+   "id": "tapitas",
+   "tema": "Aporte de tapitas",
+   "claves": "tapitas, aportar, llevar material, cuantas tapitas, peso, gramos, juntar",
+   "texto": "El sistema calcula cuántas tapitas necesita cada pedido. Cómo se aporta el material (si lo lleva el emprendedor o lo pone el taller) se coordina en el punto de retiro. El peso de referencia es de aproximadamente 2,15 gramos por tapita (tapa de gaseosa de 28 mm, como las de Manaos). Piezas estándar: llavero 6 g (3 tapitas), portavasos 38 g (18 tapitas) y maceta 88 g (41 tapitas)."
+  },
+  {
+   "id": "impacto",
+   "tema": "Impacto ambiental y cómo se mide",
+   "claves": "impacto, co2, ambiental, ecologico, cuanto reciclo, huella, kg reciclados, medir",
+   "texto": "Cada pieza desvía plástico de la basura y lo convierte en un producto útil (economía circular). Se mide kg de plástico reciclado y CO₂ evitado por pedido, visibles en la sección Impacto. El CO₂ evitado se calcula con el factor de cada material por los gramos reciclados."
+  },
+  {
+   "id": "retiro",
+   "tema": "Punto de retiro",
+   "claves": "retiro, retirar, donde busco, donde las retiro, punto, ubicacion, direccion, escuela, lugar",
+   "texto": "El punto de retiro es la Escuela Técnica N° 3 Roberto Arlt (Las Araucarias 1450, Tortuguitas). Cuando el pedido está Finalizado, aparece en Seguimiento listo para retirar. El retiro es presencial; los días y horarios exactos se coordinan en ese punto."
+  },
+  {
+   "id": "envio",
+   "tema": "Envíos",
+   "claves": "envio, envian, mandan a domicilio, delivery, correo, me lo mandan, despacho",
+   "texto": "Por ahora no hay envío a domicilio: el retiro es presencial en el punto de retiro. Cuando el pedido está listo, se avisa por el estado del pedido."
+  },
+  {
+   "id": "calidad",
+   "tema": "Calidad y resistencia",
+   "claves": "calidad, resistencia, aguanta, agua caliente, lavar, lavavajillas, se rompe, durabilidad, fuerte, uso",
+   "texto": "Las piezas son de HDPE o PP reciclado, resistentes para uso cotidiano. La resistencia exacta varía según el material y el espesor elegido. El HDPE y el PP toleran bien el contacto con agua."
+  },
+  {
+   "id": "colores",
+   "tema": "Colores",
+   "claves": "color, colores, de que color, pintar, matiz, tono",
+   "texto": "El color depende del plástico reciclado con el que se moldea (según las tapitas disponibles), así que no se garantiza un color exacto. Se coordina al momento de fabricar."
+  },
+  {
+   "id": "sustentabilidad",
+   "tema": "Sustentabilidad y economía circular",
+   "claves": "sustentable, sustentabilidad, economia circular, medio ambiente, por que, reciclar, verde",
+   "texto": "El diferencial ambiental es medir el impacto por pieza: cada pedido muestra los kg reciclados y el CO₂ evitado. La idea es cerrar el ciclo del plástico (economía circular) dándole valor a las tapitas."
+  },
+  {
+   "id": "cuenta_registro",
+   "tema": "Registro y cuenta",
+   "claves": "registrarme, registro, crear cuenta, darme de alta, inscribirme, cuenta nueva, email",
+   "texto": "El alta se hace desde Registrarme en la pantalla de acceso, cargando nombre, email y una contraseña. Después se inicia sesión y ya se puede subir diseños y pedir."
+  },
+  {
+   "id": "seguridad",
+   "tema": "Seguridad de la cuenta",
+   "claves": "contraseña, cambiar clave, 2fa, dos pasos, seguridad, verificacion, olvide la contraseña, app de autenticacion, google authenticator, codigo de 6 digitos, qr, perdi el celular, resetear 2fa, requisitos de contraseña, ojo",
+   "texto": "La verificación en dos pasos (2FA) funciona con una app de autenticación (Google Authenticator, Microsoft Authenticator, Authy u otra): en Mi Perfil se escanea un QR, se confirma con el código de 6 dígitos y queda activa. Al iniciar sesión, después de la contraseña se pide el código de la app, que cambia cada 30 segundos y no se puede reutilizar. Para desactivarla hay que ingresar un código válido. Si se pierde el celular, el administrador puede resetear el 2FA desde el panel. La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo; el formulario los va tildando a medida que se cumplen y tiene un ícono de ojo para ver lo que se escribe."
+  },
+  {
+   "id": "cancelar",
+   "tema": "Cancelar o modificar un pedido",
+   "claves": "cancelar, anular, modificar, cambiar pedido, dar de baja, arrepenti",
+   "texto": "Un pedido se puede cancelar mientras no esté en una etapa avanzada de producción. El estado de cada pedido se ve en Seguimiento."
+  },
+  {
+   "id": "roles",
+   "tema": "Roles del sistema",
+   "claves": "roles, quien usa, admin, administrador, operador, emprendedor, permisos",
+   "texto": "Hay tres roles: emprendedor (sube diseños, hace pedidos y ve su impacto), y en el panel de administración el administrador y el operador (gestionan pedidos, diseños, materiales y puntos de retiro)."
+  },
+  {
+   "id": "qr",
+   "tema": "Código QR y trazabilidad",
+   "claves": "qr, codigo, escanear, celular, ficha publica, seguir desde el telefono",
+   "texto": "Cada pedido tiene un código QR que lleva a una ficha pública con el estado de producción, para seguir la trazabilidad desde el celular sin iniciar sesión."
+  },
+  {
+   "id": "simulador",
+   "tema": "Simulador de la máquina",
+   "claves": "simulador, simulacion, prensa, maquina, moldeo por compresion, ver como funciona, ciclo, calentamiento, prensado, enfriado",
+   "texto": "El menú tiene un Simulador de la prensa de moldeo por compresión. Se elige la pieza (maceta, portavasos o llavero) y el material (HDPE a unos 180 °C o PP a unos 200 °C), se cargan tapitas de colores y se inicia el ciclo: carga registrada, calentamiento, prensado, enfriado y desmolde. Muestra temperatura, presión y tiempo de ciclo, y al final la pieza con los colores mezclados, el CO₂ evitado, un lote simulado y un QR para pedirla de verdad. No guarda nada en la base; usa los mismos pesos y factores de CO₂ del sistema. El calentamiento está calibrado con la máquina real, que llega a 200 °C en 3 a 4 minutos; los tiempos de prensado y enfriado son estimados. También se puede simular una moneda, la pieza de la prueba real."
+  },
+  {
+   "id": "visor",
+   "tema": "Visor de diseños 2D y 3D",
+   "claves": "visor, ver diseño, 3d, tres dimensiones, girar, rotar, modelo, vista previa, 2d",
+   "texto": "Cada diseño se abre desde Mis Diseños con «Ver diseño en grande». El visor tiene dos modos: 2D (el SVG saneado) y 3D (la pieza extruida con sus medidas reales de ancho, largo y espesor). En 3D se gira arrastrando, se acerca con la rueda o pellizcando, y hay botones para pausar el giro y centrar. La vista 3D también está al subir un diseño en ¿Tenés una idea?, y se ajusta en vivo al cambiar las medidas."
+  },
+  {
+   "id": "calculo_impacto",
+   "tema": "Cómo se calcula el impacto",
+   "claves": "formula, como se calcula, co2, tapitas, kilos, arboles, led, petroleo, meta, horas, peso, densidad, gramos por pieza, como se calcula",
+   "texto": "Solo cuentan los pedidos finalizados. Los gramos de cada pedido son gramos por pieza × cantidad. El peso de cada pieza sale de su volumen por la densidad del HDPE (0,95 g/cm³): llavero de 50×30×4 mm con agujero = 6 g; portavasos de Ø100×5 mm = 38 g; maceta cónica Ø100/75 mm × 90 mm con pared de 3 mm = 88 g. Tapitas = gramos ÷ 2,15 g (tapa de gaseosa de 28 mm, rosca PCO 1881, como las de Manaos). CO₂ evitado = gramos × factor del material (HDPE 2,7 kg y PP 2,5 kg por kg). Meta Semilla Eco = kg ÷ 50 kg. Equivalencias: árboles = CO₂ ÷ 21 kg por año; energía = kg × 5,2 kWh, expresada en horas de una lamparita LED de 10 W (kWh ÷ 0,01); petróleo = kg × 2 litros. En Impacto, el desplegable «¿Cómo se calcula?» muestra cada fórmula con los números del usuario. Son estimaciones de referencia, no una medición certificada."
+  },
+  {
+   "id": "pesos_piezas",
+   "tema": "Peso y tapitas por pieza",
+   "claves": "cuanto pesa, peso, gramos, cuantas tapitas, llavero, portavasos, maceta, tapita, manaos, 28 mm",
+   "texto": "Piezas estándar: un llavero pesa 6 g (3 tapitas), un portavasos 38 g (18 tapitas) y una maceta 88 g (41 tapitas). La tapita de referencia es la de gaseosa de 28 mm (como Manaos), de HDPE, de unos 2,15 g y Ø 31,5 × 15,4 mm."
+  },
+  {
+   "id": "asistente_memoria",
+   "tema": "Memoria del asistente",
+   "claves": "chat, se borra, historial, conversacion, se reinicia, asistente",
+   "texto": "La conversación con el asistente se mantiene al cambiar de página (por ejemplo al tocar un botón como «Ver mis diseños»): se guarda en la pestaña del navegador, hasta 60 mensajes, y se borra al cerrar sesión o cerrar la pestaña."
+  },
+  {
+   "id": "prueba_real",
+   "tema": "Prueba real de la máquina (Ideart)",
+   "claves": "prueba, ideart, feria, moneda, monedas, maquina real, temperatura, cuanto tarda en calentar, 200 grados, minutos",
+   "texto": "En la feria Ideart el equipo probó la máquina real fabricando monedas: cada moneda usaba una sola tapita (unos 2,15 g de HDPE). La máquina llega a 200 °C en aproximadamente 3 a 4 minutos. Ese dato se usa para calibrar el tiempo de calentamiento del Simulador."
+  },
+  {
+   "id": "certificado",
+   "tema": "Certificado de impacto en PDF",
+   "claves": "certificado, constancia, diploma, pdf, comprobante, impacto, descargar, clientes, qr, codigo",
+   "texto": "En la sección Impacto el emprendedor descarga su certificado de impacto en PDF. Incluye su nombre, los kg de plástico recuperado, las tapitas, el CO2 evitado y las piezas fabricadas (solo pedidos finalizados), el período, la fecha de emisión y un código único TP-XXXX-XXXX con un QR de verificación. El botón se habilita con el primer pedido finalizado. Si los números no cambiaron, se reutiliza el mismo código."
+  },
+  {
+   "id": "verificar_certificado",
+   "tema": "Verificación pública de certificados",
+   "claves": "verificar, validar, comprobar, autenticidad, real, falso, qr, codigo tp, jurado, cliente",
+   "texto": "Cualquier persona, sin cuenta, puede comprobar un certificado escaneando su QR o escribiendo el código en la página Verificar certificado (enlace al pie de la página de inicio). Si el código existe, muestra «Certificado válido» con el nombre, la fecha y los mismos números del PDF; si no, avisa que no se encontró."
+  },
+  {
+   "id": "calculadora",
+   "tema": "Calculadora pública de tapitas",
+   "claves": "calculadora, tengo tapitas, cuanto rinden, que puedo hacer, cuantas piezas salen, junte tapitas",
+   "texto": "La página de inicio tiene una calculadora pública, sin registrarse: se ingresa la cantidad de tapitas y muestra cuántos llaveros (3 tapitas c/u), portavasos (18) o macetas (41) se pueden fabricar, los gramos de plástico y el CO2 evitado. Usa la tapita de referencia de 2,15 g y los mismos pesos del sistema. Tiene un botón para registrarse y pedir las piezas."
+  },
+  {
+   "id": "avisos",
+   "tema": "Avisos con campanita",
+   "claves": "avisos, notificaciones, campanita, campana, me avisan, numero rojo, leidos",
+   "texto": "La barra del emprendedor tiene una campanita de avisos. Aparece un aviso cuando el taller cambia el estado de un pedido (en calentamiento, moldeado, listo para retirar, cancelado) o cuando aprueba o rechaza un diseño (con el motivo). El número indica los avisos sin leer; al abrir la campanita quedan como leídos. Los avisos son dentro de la app, no por mail."
+  },
+  {
+   "id": "tablero_taller",
+   "tema": "Tablero de producción del taller",
+   "claves": "tablero, kanban, taller, produccion, etapas, columnas, arrastrar",
+   "texto": "El taller organiza los pedidos en un tablero de producción con cuatro columnas: Registrado, En calentamiento, Moldeado y Finalizado. El personal arrastra cada pedido a la etapa en la que está (en el celular usa flechas). Cada cambio queda en el historial del pedido y le envía un aviso al emprendedor."
+  }
+ ]
 }
