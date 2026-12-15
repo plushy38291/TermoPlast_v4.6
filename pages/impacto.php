@@ -75,7 +75,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
             <p>Métricas consolidadas del material desviado de basurales a través de tus pedidos finalizados.</p>
         </div>
 
-        <div class="dash12">
+        <div class="dash12 dash-eq">
             <!-- Stat-tiles con íconos (forma mockup) -->
             <div class="card reveal" style="grid-column:span 8;">
                 <div class="card-h">Tus números de impacto</div>
@@ -123,7 +123,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
             <!-- Doughnut: piezas por tipo + leyenda vertical -->
             <div class="card reveal d2" style="grid-column:span 5;">
                 <div class="card-h">Piezas fabricadas por tipo</div>
-                <div class="rowh" style="flex:1;align-items:center;">
+                <div class="rowh" style="flex:1;align-items:center;justify-content:space-around;">
                     <div style="width:160px;height:160px;"><canvas id="chTipos" height="160"></canvas></div>
                     <div class="legv">
                         <?php foreach ($GRAF['tipos']['labels'] as $i => $lb): ?>
@@ -136,7 +136,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
             <!-- Área: kg por mes -->
             <div class="card reveal d3" style="grid-column:span 7;">
                 <div class="rowh"><div class="card-h">Plástico reciclado por mes (kg)</div><span style="font-size:12px;color:var(--text-muted)">últimos 12 meses</span></div>
-                <div class="ch-sm"><canvas id="chMeses" height="170"></canvas></div>
+                <div class="ch-sm ch-meses"><canvas id="chMeses"></canvas></div>
             </div>
             <?php else: ?>
             <div class="card reveal d2" style="grid-column:span 12;">
@@ -198,7 +198,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
             data: { labels: G.meses.labels, datasets: [{ data: G.meses.data,
                 borderColor: VERDE, borderWidth:2.5, tension:.4, pointRadius:4, pointBackgroundColor:TEAL, fill: true,
                 backgroundColor:function(c){return grad(c,'rgba(21,179,166,.28)','rgba(21,179,166,0)');} }] },
-            options: { plugins: { legend: { display: false } }, scales: { x:{grid:{display:false},border:{display:false}}, y: { beginAtZero: true, grid:{color:gridc}, border:{display:false}, ticks:{maxTicksLimit:5} } } }
+            options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false } }, scales: { x:{grid:{display:false},border:{display:false}}, y: { beginAtZero: true, grid:{color:gridc}, border:{display:false}, ticks:{maxTicksLimit:5} } } }
         });
 
         mk('gMeta',{type:'doughnut',

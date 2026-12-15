@@ -1068,3 +1068,10 @@ input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito
   .dash12 > .dash-side { grid-column:1 / -1 !important; }
   .dash-main .ch-fill { min-height:200px; }
 }
+
+/* ===== Impacto: tarjetas de cada fila con el mismo alto ===== */
+.dash12.dash-eq { align-items:stretch; }
+.dash12.dash-eq > .card { display:flex; flex-direction:column; }
+.dash12.dash-eq .gauges { flex:1 1 auto; }
+.dash12.dash-eq .ch-meses { flex:1 1 auto; height:260px; min-height:220px; }
+@media (max-width: 880px){ .dash12.dash-eq .ch-meses { height:220px; } }
