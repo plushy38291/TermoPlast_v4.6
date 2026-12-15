@@ -30,3 +30,6 @@ chatbot/venv/
 # Capturas generadas por la auditoría visual
 tools/_capturas/
 !disenos_svg/demo_semilla.svg
+
+# Variables locales con claves (CARTO, Groq, base de datos) — nunca al repo
+.env
