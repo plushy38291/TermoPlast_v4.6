@@ -30,7 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // 1) Recibimos y limpiamos
     $nombre = trim($_POST["nombre"]);
     $email  = trim($_POST["email"]);
-    $pass   = trim($_POST["password"]);
+    $pass   = trim($_POST["password"] ?? "");
+    $pass2  = trim($_POST["password2"] ?? "");
 
     // 2) Validaciones
     if ($bloqueado_reg) {
@@ -40,6 +41,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         // Chequeo de que el email tenga formato válido
         $mensaje = "El email no tiene un formato válido.";
+    } elseif ($pass !== $pass2) {
+        $mensaje = "Las contraseñas no coinciden. Escribila igual en los dos campos.";
     } elseif ($faltan = requisitos_password($pass)) {
         $mensaje = mensaje_requisitos($faltan);
     } else {
@@ -111,8 +114,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                            value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" autocomplete="username" required>
                 </div>
                 <div class="form-group">
-                    <label>Contraseña</label>
-                    <input type="password" name="password" class="pw-fuerza" placeholder="Creá una contraseña segura" minlength="8" autocomplete="new-password" required>
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" name="password" id="regPassword" class="pw-fuerza" placeholder="Creá una contraseña segura" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword2">Repetí la contraseña</label>
+                    <input type="password" name="password2" id="regPassword2" placeholder="Escribila de nuevo" minlength="8" autocomplete="new-password" required>
                 </div>
                 <button type="submit" class="btn btn-block">Crear cuenta →</button>
             </form>
