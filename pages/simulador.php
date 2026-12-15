@@ -48,7 +48,7 @@ $CONFIG_SIM = [
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador de la máquina - TermoPlast</title>
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css?v=<?php echo ASSET_V; ?>">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
     <meta name="theme-color" content="#15b3a6">
 </head>
@@ -215,7 +215,7 @@ $CONFIG_SIM = [
     </main>
 
     <script src="<?php echo BASE_URL; ?>/assets/js/vendor/qrcode.js"></script>
-    <script src="<?php echo BASE_URL; ?>/assets/js/simulador.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/simulador.js?v=<?php echo ASSET_V; ?>"></script>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

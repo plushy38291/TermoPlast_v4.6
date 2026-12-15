@@ -32,7 +32,7 @@ $logueado = isset($_SESSION["emprendedor_id"]);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TermoPlast — Plástico reciclado con impacto medible</title>
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css?v=<?php echo ASSET_V; ?>">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
     <meta name="theme-color" content="#15b3a6">
 </head>
@@ -115,7 +115,7 @@ $logueado = isset($_SESSION["emprendedor_id"]);
         <a href="<?php echo BASE_URL; ?>/admin/admin_login.php" class="footer-staff">Acceso del taller</a>
     </footer>
 
-    <script src="<?php echo BASE_URL; ?>/assets/js/tema.js"></script>
-    <script src="<?php echo BASE_URL; ?>/assets/js/anim.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/tema.js?v=<?php echo ASSET_V; ?>"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/anim.js?v=<?php echo ASSET_V; ?>"></script>
 </body>
 </html>

@@ -28,4 +28,4 @@ if (is_array($cb_cfg) && !empty($cb_cfg['nombre_asistente'])) { $cb_nombre = $cb
         <button type="submit" class="btn" aria-label="Enviar">→</button>
     </form>
 </section>
-<script src="<?php echo BASE_URL; ?>/assets/js/chatbot.js"></script>
+<script src="<?php echo BASE_URL; ?>/assets/js/chatbot.js?v=<?php echo ASSET_V; ?>"></script>

@@ -26,11 +26,26 @@
       espesor: parseFloat(v3.getAttribute('data-espesor')) || 0
     };
   }
+  function listo() { return !!(window.TP3D && window.TP3D.render); }
   function pintar3D() {
-    if (!window.TP3D) return false;
+    if (!listo()) return false;
     window.TP3D.render(svgTexto(), v3, dims());
-    window.TP3D.setGiro(girando);
+    if (window.TP3D.setGiro) window.TP3D.setGiro(girando);
     return true;
+  }
+  // Espera a que cargue el módulo 3D (sin depender de un evento).
+  var esperando = null;
+  function esperarYPintar() {
+    if (esperando) return;
+    var intentos = 0;
+    esperando = setInterval(function () {
+      intentos++;
+      if (modo !== '3d') { clearInterval(esperando); esperando = null; return; }
+      if (pintar3D() || intentos > 50) {
+        clearInterval(esperando); esperando = null;
+        if (intentos > 50 && !listo()) v3.innerHTML = '<p class="visor-3d-cargando">No se pudo cargar la vista 3D. Recargá la página.</p>';
+      }
+    }, 200);
   }
   function ver(m) {
     modo = m;
@@ -41,7 +56,7 @@
     if (es3) {
       if (!pintar3D()) {
         v3.innerHTML = '<p class="visor-3d-cargando">Cargando vista 3D…</p>';
-        window.addEventListener('tp3d-listo', function () { if (modo === '3d') pintar3D(); }, { once: true });
+        esperarYPintar();
       }
     } else if (window.TP3D) {
       window.TP3D.limpiar();
@@ -51,9 +66,9 @@
   b3.addEventListener('click', function () { if (modo !== '3d') ver('3d'); });
   giro.addEventListener('click', function () {
     girando = !girando;
-    if (window.TP3D) window.TP3D.setGiro(girando);
+    if (window.TP3D && window.TP3D.setGiro) window.TP3D.setGiro(girando);
     giro.textContent = girando ? '⏸ Pausar giro' : '▶ Girar';
     giro.setAttribute('aria-pressed', String(girando));
   });
-  reset.addEventListener('click', function () { if (window.TP3D) window.TP3D.reset(); });
+  reset.addEventListener('click', function () { if (window.TP3D && window.TP3D.reset) window.TP3D.reset(); });
 })();

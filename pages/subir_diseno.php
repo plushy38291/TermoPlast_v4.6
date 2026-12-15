@@ -93,7 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subir Diseño SVG - TermoPlast</title>
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css?v=<?php echo ASSET_V; ?>">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
     <meta name="theme-color" content="#15b3a6">
 </head>
@@ -317,8 +317,8 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
         document.getElementById(id).addEventListener('input', onCambioDim);
     });
     </script>
-    <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js"></script>
-    <script type="module" src="<?php echo BASE_URL; ?>/assets/js/preview3d.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js?v=<?php echo ASSET_V; ?>"></script>
+    <script type="module" src="<?php echo BASE_URL; ?>/assets/js/preview3d.js?v=<?php echo ASSET_V; ?>"></script>
 
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>

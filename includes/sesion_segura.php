@@ -16,6 +16,16 @@ if (!defined('BASE_URL')) {
     $s = preg_replace('#/[^/]+\.php$#', '', $s);
     define('BASE_URL', $s);
 }
+// ASSET_V: "versión" de los CSS/JS propios (la fecha del archivo más nuevo).
+// Se agrega como ?v=… a cada <script>/<link>, así después de un git pull el
+// navegador baja los archivos nuevos en vez de usar los viejos guardados.
+if (!defined('ASSET_V')) {
+    $v = 0;
+    foreach (array_merge(glob(RAIZ . '/assets/js/*.js') ?: [], glob(RAIZ . '/assets/css/*.css') ?: []) as $f) {
+        $v = max($v, (int)@filemtime($f));
+    }
+    define('ASSET_V', (string)$v);
+}
 
 // --- NONCE de CSP: valor aleatorio ÚNICO por cada carga de página.
 // Cada <script> en línea debe llevar este nonce para poder ejecutarse.

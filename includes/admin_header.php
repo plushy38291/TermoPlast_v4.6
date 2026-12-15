@@ -40,5 +40,5 @@ $rol = admin_rol();
         </form>
     </div>
 </header>
-<script src="<?php echo BASE_URL; ?>/assets/js/tema.js"></script>
-<script src="<?php echo BASE_URL; ?>/assets/js/anim.js"></script>
+<script src="<?php echo BASE_URL; ?>/assets/js/tema.js?v=<?php echo ASSET_V; ?>"></script>
+<script src="<?php echo BASE_URL; ?>/assets/js/anim.js?v=<?php echo ASSET_V; ?>"></script>

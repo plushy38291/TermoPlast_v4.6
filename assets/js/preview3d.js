@@ -139,7 +139,14 @@ function render3D(svgText, mount, dims) {
 }
 
 // Controles extra para el visor: giro automático y volver a la vista inicial.
-function setGiro(v) { if (controls) controls.autoRotate = !!v; }
+function setGiro(v) {
+  if (!controls) return;
+  controls.autoRotate = !!v;
+  if (!v) {
+    // Frena en seco: sin esto la inercia (damping) la sigue girando un rato.
+    controls.enableDamping = false; controls.update(); controls.enableDamping = true;
+  }
+}
 function reset() {
   if (!controls || !camera) return;
   camera.position.set(45, 35, 200);

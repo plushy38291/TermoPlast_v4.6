@@ -93,10 +93,10 @@ if (isset($_GET['miniatura'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $dis ? 'Diseño: ' . htmlspecialchars($dis['nombre']) : 'Diseño no encontrado'; ?> — TermoPlast</title>
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css?v=<?php echo ASSET_V; ?>">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
     <meta name="theme-color" content="#15b3a6">
-    <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js" defer></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js?v=<?php echo ASSET_V; ?>" defer></script>
 </head>
 <body>
     <?php
@@ -178,8 +178,8 @@ if (isset($_GET['miniatura'])) {
       </div>
     </main>
     <?php if ($dis && $svg_inline !== null): ?>
-    <script src="<?php echo BASE_URL; ?>/assets/js/visor_modos.js" defer></script>
-    <script type="module" src="<?php echo BASE_URL; ?>/assets/js/preview3d.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/visor_modos.js?v=<?php echo ASSET_V; ?>" defer></script>
+    <script type="module" src="<?php echo BASE_URL; ?>/assets/js/preview3d.js?v=<?php echo ASSET_V; ?>"></script>
     <?php endif; ?>
     <?php if (!$es_admin) include __DIR__ . '/../includes/footer.php'; ?>
 </body>

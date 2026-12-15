@@ -246,7 +246,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Perfil - TermoPlast</title>
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css?v=<?php echo ASSET_V; ?>">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
     <meta name="theme-color" content="#15b3a6">
 </head>
@@ -442,8 +442,8 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
     </main>
 
     <?php include __DIR__ . '/../includes/footer.php'; ?>
-    <script src="<?php echo BASE_URL; ?>/assets/js/password_fuerza.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/password_fuerza.js?v=<?php echo ASSET_V; ?>"></script>
     <script src="<?php echo BASE_URL; ?>/assets/js/vendor/qrcode.js"></script>
-    <script src="<?php echo BASE_URL; ?>/assets/js/qr.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/qr.js?v=<?php echo ASSET_V; ?>"></script>
 </body>
 </html>
