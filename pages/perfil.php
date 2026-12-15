@@ -208,6 +208,8 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Perfil - TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
+    <meta name="theme-color" content="#15b3a6">
 </head>
 <body>
 
@@ -225,7 +227,8 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
             </div>
         <?php endif; ?>
 
-        <div class="order-grid">
+        <div class="order-grid perfil-grid">
+            <div class="perfil-col">
             <!-- Resumen de actividad e impacto (solo lectura) -->
             <div class="card">
                 <h3 style="margin-top:0;">Tu actividad e impacto 🌱</h3>
@@ -234,25 +237,63 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                 </p>
                 <div class="perfil-stats">
                     <div class="perfil-stat">
-                        <div class="ps-num"><?php echo number_format($mi_kg, 1); ?><small> kg</small></div>
+                        <div class="ps-num"><?php echo number_format($mi_kg, 1, ',', '.'); ?><small> kg</small></div>
                         <div class="ps-lbl">Plástico recuperado</div>
                     </div>
                     <div class="perfil-stat">
-                        <div class="ps-num"><?php echo number_format($mi_co2, 1); ?><small> kg</small></div>
+                        <div class="ps-num"><?php echo number_format($mi_co2, 1, ',', '.'); ?><small> kg</small></div>
                         <div class="ps-lbl">CO₂ evitado</div>
                     </div>
                     <div class="perfil-stat">
-                        <div class="ps-num"><?php echo number_format($mi_piezas); ?></div>
+                        <div class="ps-num"><?php echo number_format($mi_piezas, 0, ',', '.'); ?></div>
                         <div class="ps-lbl">Piezas fabricadas</div>
                     </div>
                     <div class="perfil-stat">
-                        <div class="ps-num"><?php echo number_format($mi_pedidos); ?></div>
+                        <div class="ps-num"><?php echo number_format($mi_pedidos, 0, ',', '.'); ?></div>
                         <div class="ps-lbl">Pedidos en total</div>
                     </div>
                 </div>
                 <a href="<?php echo BASE_URL; ?>/pages/impacto.php" class="btn btn-secondary btn-block" style="margin-top:1rem;">Ver mi impacto en detalle →</a>
             </div>
 
+            <!-- B) Cambiar contraseña -->
+            <form method="post" action="" class="card">
+                <h3 style="margin-top:0;">Cambiar contraseña</h3>
+                <?php csrf_campo(); ?>
+                <div class="form-group">
+                    <label>Contraseña actual</label>
+                    <input type="password" name="password_actual" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Nueva contraseña (mínimo 8 caracteres)</label>
+                    <input type="password" name="password_nueva" class="pw-fuerza" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Repetir nueva contraseña</label>
+                    <input type="password" name="password_repetir" minlength="8" autocomplete="new-password" required>
+                </div>
+                <button type="submit" name="cambiar_password" class="btn btn-block">Actualizar contraseña</button>
+            </form>
+
+            <div class="card">
+                <h3 style="margin-top:0;">Verificación en dos pasos (2FA)</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted);">
+                    Suma un código de un solo uso al iniciar sesión. Estado actual:
+                    <strong style="color:<?php echo ((int)$yo['dosfa'] === 1) ? 'var(--success-text)' : 'var(--warning-text)'; ?>;">
+                        <?php echo ((int)$yo['dosfa'] === 1) ? 'ACTIVADA' : 'Desactivada'; ?>
+                    </strong>.
+                </p>
+                <form method="post" action="">
+                    <?php csrf_campo(); ?>
+                    <?php if ((int)$yo['dosfa'] === 1): ?>
+                        <button type="submit" name="toggle_2fa" value="desactivar" class="btn btn-secondary btn-block">Desactivar 2FA</button>
+                    <?php else: ?>
+                        <button type="submit" name="toggle_2fa" value="activar" class="btn btn-block">Activar 2FA</button>
+                    <?php endif; ?>
+                </form>
+            </div>
+            </div>
+            <div class="perfil-col">
             <!-- A) Datos de la cuenta y del emprendimiento -->
             <form method="post" action="" class="card">
                 <h3 style="margin-top:0;">Datos de la cuenta<?php echo $perfil_ampliado ? ' y emprendimiento' : ''; ?></h3>
@@ -312,41 +353,6 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                 <button type="submit" name="guardar_datos" class="btn btn-block">Guardar cambios</button>
             </form>
 
-            <!-- B) Cambiar contraseña -->
-            <form method="post" action="" class="card">
-                <h3 style="margin-top:0;">Cambiar contraseña</h3>
-                <?php csrf_campo(); ?>
-                <div class="form-group">
-                    <label>Contraseña actual</label>
-                    <input type="password" name="password_actual" autocomplete="current-password" required>
-                </div>
-                <div class="form-group">
-                    <label>Nueva contraseña (mínimo 8 caracteres)</label>
-                    <input type="password" name="password_nueva" class="pw-fuerza" minlength="8" autocomplete="new-password" required>
-                </div>
-                <div class="form-group">
-                    <label>Repetir nueva contraseña</label>
-                    <input type="password" name="password_repetir" minlength="8" autocomplete="new-password" required>
-                </div>
-                <button type="submit" name="cambiar_password" class="btn btn-block">Actualizar contraseña</button>
-            </form>
-
-            <div class="card">
-                <h3 style="margin-top:0;">Verificación en dos pasos (2FA)</h3>
-                <p style="font-size:0.9rem; color:var(--text-muted);">
-                    Suma un código de un solo uso al iniciar sesión. Estado actual:
-                    <strong style="color:<?php echo ((int)$yo['dosfa'] === 1) ? 'var(--success-text)' : 'var(--warning-text)'; ?>;">
-                        <?php echo ((int)$yo['dosfa'] === 1) ? 'ACTIVADA' : 'Desactivada'; ?>
-                    </strong>.
-                </p>
-                <form method="post" action="">
-                    <?php csrf_campo(); ?>
-                    <?php if ((int)$yo['dosfa'] === 1): ?>
-                        <button type="submit" name="toggle_2fa" value="desactivar" class="btn btn-secondary btn-block">Desactivar 2FA</button>
-                    <?php else: ?>
-                        <button type="submit" name="toggle_2fa" value="activar" class="btn btn-block">Activar 2FA</button>
-                    <?php endif; ?>
-                </form>
             </div>
         </div>
     </main>

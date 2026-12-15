@@ -1041,3 +1041,18 @@ input:focus,select:focus,textarea:focus{ border-color:var(--primary); box-shadow
 .pw-ojo:focus-visible { outline:2px solid var(--primary); outline-offset:1px; }
 .pw-ojo[aria-pressed="true"] { color:var(--primary); }
 input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito */
+
+/* ---------- Mi perfil: dos columnas que se apilan sin dejar huecos ---------- */
+.perfil-grid { grid-template-columns:1fr 1fr; }
+.perfil-col { display:flex; flex-direction:column; gap:16px; min-width:0; }
+.perfil-col > .card, .perfil-col > form.card { margin-bottom:0; }
+@media (max-width:860px) { .perfil-grid { grid-template-columns:1fr; } }
+
+/* Mensaje de éxito que se retira solo */
+.alert { transition:opacity .4s ease, transform .4s ease, max-height .4s ease, margin .4s ease, padding .4s ease; max-height:400px; overflow:hidden; }
+.alert.alert-saliendo { opacity:0; transform:translateY(-6px); max-height:0; margin:0; padding-top:0; padding-bottom:0; border-width:0; }
+
+/* ---------- Miniatura del diseño en "Mis diseños" ---------- */
+.diseno-thumb { display:flex; align-items:center; justify-content:center; height:140px; margin:-6px -6px 12px; padding:10px; background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; transition:transform .2s ease, box-shadow .2s ease; }
+.diseno-thumb:hover { transform:translateY(-2px); box-shadow:var(--shadow-card); text-decoration:none; }
+.diseno-thumb img { max-width:100%; max-height:100%; object-fit:contain; }

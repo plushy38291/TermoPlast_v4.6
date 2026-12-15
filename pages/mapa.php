@@ -44,6 +44,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Puntos de retiro — TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
+    <meta name="theme-color" content="#15b3a6">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/leaflet/leaflet.css">
 </head>
 <body>

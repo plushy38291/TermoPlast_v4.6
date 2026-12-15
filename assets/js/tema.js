@@ -97,6 +97,17 @@
     });
   });
 
+  // --- Los mensajes de ÉXITO se van solos a los 6 segundos (los de error quedan) ---
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".alert-success").forEach(function (al) {
+      if (al.closest("form") || al.querySelector("a, button")) return;   // si tiene un link, lo dejamos
+      setTimeout(function () {
+        al.classList.add("alert-saliendo");
+        setTimeout(function () { if (al.parentNode) al.parentNode.removeChild(al); }, 450);
+      }, 6000);
+    });
+  });
+
   // --- Confirmaciones de formularios (reemplaza onsubmit en línea, compatible con CSP) ---
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("form[data-confirm]").forEach(function (f) {

@@ -62,6 +62,8 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impacto Ambiental - TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
+    <meta name="theme-color" content="#15b3a6">
 </head>
 <body>
 
@@ -80,24 +82,24 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
                 <div class="stat3">
                     <div class="stat">
                         <div class="ico">♻</div>
-                        <div class="big-num"><span class="count" data-to="<?php echo $kg_reciclados; ?>" data-dec="1"><?php echo number_format($kg_reciclados,1); ?></span><small> kg</small></div>
+                        <div class="big-num"><span class="count" data-to="<?php echo $kg_reciclados; ?>" data-dec="1"><?php echo number_format($kg_reciclados, 1, ',', '.'); ?></span><small> kg</small></div>
                         <div class="l">Plástico recuperado</div>
                     </div>
                     <div class="stat">
                         <div class="ico">🧴</div>
-                        <div class="big-num"><span class="count" data-to="<?php echo $tapitas_recuperadas; ?>"><?php echo number_format($tapitas_recuperadas); ?></span></div>
+                        <div class="big-num"><span class="count" data-to="<?php echo $tapitas_recuperadas; ?>"><?php echo number_format($tapitas_recuperadas, 0, ',', '.'); ?></span></div>
                         <div class="l">Tapitas desviadas</div>
                     </div>
                     <div class="stat">
                         <div class="ico">🌱</div>
-                        <div class="big-num"><span class="count" data-to="<?php echo $co2_evitado; ?>" data-dec="1"><?php echo $co2_evitado; ?></span><small> kg</small></div>
+                        <div class="big-num"><span class="count" data-to="<?php echo $co2_evitado; ?>" data-dec="1"><?php echo number_format((float)$co2_evitado, 1, ',', '.'); ?></span><small> kg</small></div>
                         <div class="l">CO₂ evitado</div>
                     </div>
                 </div>
                 <div class="rowh" style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
                     <div class="stat" style="flex:1;">
                         <div class="ico">⏱️</div>
-                        <div class="big-num" style="font-size:1.5rem;"><span class="count" data-to="<?php echo $horas_trabajo; ?>" data-dec="1"><?php echo $horas_trabajo; ?></span><small> hs</small></div>
+                        <div class="big-num" style="font-size:1.5rem;"><span class="count" data-to="<?php echo $horas_trabajo; ?>" data-dec="1"><?php echo number_format((float)$horas_trabajo, 1, ',', '.'); ?></span><small> hs</small></div>
                         <div class="l">Horas de trabajo inclusivo generadas</div>
                     </div>
                 </div>
@@ -113,7 +115,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
                     </div></div>
                 </div>
                 <p style="text-align:center;color:var(--text-muted);font-size:.8rem;margin:6px 0 0;">
-                    <?php echo number_format($kg_reciclados,1); ?> kg de 50 kg para el sello circular.
+                    <?php echo number_format($kg_reciclados, 1, ',', '.'); ?> kg de 50 kg para el sello circular.
                 </p>
             </div>
 

@@ -11,7 +11,7 @@ function delta_e(float $cur, float $prev): array {
     if ($prev <= 0) return $cur > 0 ? ['+nuevo', 'pos'] : ['—', 'mut'];
     $p = ($cur - $prev) / $prev * 100;
     $cls = $p > 0.05 ? 'pos' : ($p < -0.05 ? 'neg' : 'mut');
-    return [($p >= 0 ? '+' : '') . number_format($p, 1) . '%', $cls];
+    return [($p >= 0 ? '+' : '') . number_format($p, 1, ',', '.') . '%', $cls];
 }
 
 $stmt = $pdo->prepare("SELECT COALESCE(SUM(gramos_totales),0)/1000 FROM pedidos WHERE emprendedor_id = ? AND estado = 'finalizado'");
@@ -65,6 +65,8 @@ $hay_serie = $nk > 0;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio - TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
+    <meta name="theme-color" content="#15b3a6">
 </head>
 <body>
 
@@ -91,7 +93,7 @@ $hay_serie = $nk > 0;
                 <div class="stat3">
                     <div class="stat">
                         <div class="ico">♻</div>
-                        <div class="big-num"><span class="count" data-to="<?php echo $kg_reciclados; ?>" data-dec="1"><?php echo number_format($kg_reciclados,1); ?></span><small> kg</small></div>
+                        <div class="big-num"><span class="count" data-to="<?php echo $kg_reciclados; ?>" data-dec="1"><?php echo number_format($kg_reciclados, 1, ',', '.'); ?></span><small> kg</small></div>
                         <div class="l">Plástico reciclado</div>
                         <span class="delta <?php echo $dKgCls; ?>"><?php echo $dKg; ?> este mes</span>
                     </div>
@@ -103,9 +105,9 @@ $hay_serie = $nk > 0;
                     </div>
                     <div class="stat">
                         <div class="ico">🌱</div>
-                        <div class="big-num"><span class="count" data-to="<?php echo $co2_evitado; ?>" data-dec="1"><?php echo $co2_evitado; ?></span><small> kg</small></div>
+                        <div class="big-num"><span class="count" data-to="<?php echo $co2_evitado; ?>" data-dec="1"><?php echo number_format((float)$co2_evitado, 1, ',', '.'); ?></span><small> kg</small></div>
                         <div class="l">CO₂ evitado</div>
-                        <span class="delta mut">~<?php echo number_format($tapitas); ?> tapitas</span>
+                        <span class="delta mut">~<?php echo number_format($tapitas, 0, ',', '.'); ?> tapitas</span>
                     </div>
                 </div>
                 <div class="ch-sm" style="margin-top:14px;"><canvas id="chKg" height="90"></canvas></div>
@@ -138,7 +140,7 @@ $hay_serie = $nk > 0;
             </div>
             <div class="card reveal" style="grid-column:span 4;">
                 <div class="rowh"><div class="card-h">Tapitas desviadas</div></div>
-                <div class="big-num"><span class="count" data-to="<?php echo $tapitas; ?>"><?php echo number_format($tapitas); ?></span></div>
+                <div class="big-num"><span class="count" data-to="<?php echo $tapitas; ?>"><?php echo number_format($tapitas, 0, ',', '.'); ?></span></div>
                 <p style="color:var(--text-muted);font-size:.82rem;margin:4px 0 0;">Unidades post-consumo</p>
             </div>
         </div>

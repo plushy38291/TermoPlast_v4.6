@@ -65,6 +65,27 @@ if ($dis) {
         }
     }
 }
+
+// --- MODO MINIATURA (?miniatura=1): devuelve SOLO la imagen SVG saneada ---
+// La usan las tarjetas de "Mis diseños" como <img>. Como imagen no ejecuta
+// scripts, y además la CSP de esta respuesta no permite nada externo.
+// Forzamos trazos de 1,5 px en pantalla para que los contornos finos de los
+// archivos de corte (hairline) se vean también en tamaño chico.
+if (isset($_GET['miniatura'])) {
+    header('Content-Type: image/svg+xml; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'");
+    header('Cache-Control: private, max-age=300');
+    if ($svg_inline !== null) {
+        $estilo = '<style>*{vector-effect:non-scaling-stroke;stroke-width:1.5px !important}</style>';
+        echo preg_replace('/(<svg\b[^>]*>)/i', '$1' . $estilo, $svg_inline, 1);
+    } else {
+        // Sin archivo: ícono gris genérico.
+        echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#eef2f1"/>'
+           . '<path d="M20 16h18l8 8v24H20z" fill="none" stroke="#9db0a3" stroke-width="3" stroke-linejoin="round"/></svg>';
+    }
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -73,11 +94,24 @@ if ($dis) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $dis ? 'Diseño: ' . htmlspecialchars($dis['nombre']) : 'Diseño no encontrado'; ?> — TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
-    <script src="<?php echo BASE_URL; ?>/assets/js/tema.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
+    <meta name="theme-color" content="#15b3a6">
     <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js" defer></script>
 </head>
 <body>
-    <main class="main-content" style="max-width:760px;margin-inline:auto;">
+    <?php
+    // Menú normal del sitio (antes el visor se abría "suelto", sin navegación).
+    if ($es_admin) {
+        require_once __DIR__ . '/../includes/roles.php';
+        $pagina_activa = 'panel';
+        include __DIR__ . '/../includes/admin_header.php';
+    } else {
+        $pagina_activa = 'disenos';
+        include __DIR__ . '/../includes/header.php';
+    }
+    ?>
+    <main class="main-content">
+      <div style="max-width:760px;margin-inline:auto;">
         <div class="page-header">
             <h1>Visor de diseño 🔍</h1>
             <p><a href="<?php echo $volver; ?>">← Volver</a></p>
@@ -124,6 +158,8 @@ if ($dis) {
                 <?php endif; ?>
             </div>
         <?php endif; ?>
+      </div>
     </main>
+    <?php if (!$es_admin) include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

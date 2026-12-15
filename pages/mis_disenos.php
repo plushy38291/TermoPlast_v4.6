@@ -79,6 +79,8 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Diseños - TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
+    <meta name="theme-color" content="#15b3a6">
 </head>
 <body>
 
@@ -108,6 +110,11 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
             <div class="modules-grid">
                 <?php foreach ($disenos as $d): ?>
                     <div class="card module-card fade-in">
+                        <?php if (!empty($d['archivo_svg'])): ?>
+                            <a class="diseno-thumb" href="<?php echo BASE_URL . "/pages/ver_diseno.php?id=" . (int)$d['id']; ?>" title="Ver el diseño">
+                                <img src="<?php echo BASE_URL . "/pages/ver_diseno.php?id=" . (int)$d['id'] . "&amp;miniatura=1"; ?>" alt="Vista del diseño <?php echo htmlspecialchars($d['nombre']); ?>" loading="lazy">
+                            </a>
+                        <?php endif; ?>
                         <div style="display:flex; justify-content:space-between; align-items:start; gap:8px; margin-bottom:8px;">
                             <h3 style="margin:0;"><?php echo htmlspecialchars($d['nombre']); ?></h3>
                             <span class="badge <?php echo claseBadgeDiseno($d['estado']); ?>"><?php echo $ESTADOS_DISENO[$d['estado']] ?? $d['estado']; ?></span>
@@ -138,7 +145,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                         <?php endif; ?>
 
                         <?php if (!empty($d['archivo_svg'])): ?>
-                            <p style="margin-top:10px;"><a href="<?php echo BASE_URL . "/pages/ver_diseno.php?id=" . (int)$d['id']; ?>" target="_blank" rel="noopener" style="font-size:0.82rem;">🔍 Ver archivo SVG</a></p>
+                            <p style="margin-top:10px;"><a href="<?php echo BASE_URL . "/pages/ver_diseno.php?id=" . (int)$d['id']; ?>" style="font-size:0.82rem;">🔍 Ver diseño en grande</a></p>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
