@@ -157,6 +157,21 @@ function url_publica_base(): string {
         return rtrim(URL_PUBLICA, '/');
     }
     $esHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    $base    = defined('BASE_URL') ? BASE_URL : '';
+
+    // Detrás de un proxy (GitHub Codespaces, Render, ngrok…) el pedido llega
+    // a Apache con Host: localhost:8080 y la dirección REAL viene en
+    // X-Forwarded-Host (ej.: xxxx-8080.app.github.dev). Si no la usamos, el
+    // QR terminaba apuntando a la IP interna de Docker (172.18.x.x), que el
+    // celular no puede abrir. Solo aceptamos un nombre de host bien formado.
+    $fwdHost = trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_HOST'] ?? ''))[0]);
+    if ($fwdHost !== '' && preg_match('/^[A-Za-z0-9.-]+(:\d{1,5})?$/', $fwdHost)
+        && !preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/i', $fwdHost)) {
+        $fwdProto = strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+        $https = $fwdProto !== '' ? ($fwdProto === 'https') : $esHttps;
+        return ($https ? 'https' : 'http') . '://' . $fwdHost . $base;
+    }
+
     $host    = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $soloHost = preg_replace('/:\d+$/', '', $host);
 
@@ -168,7 +183,6 @@ function url_publica_base(): string {
             $host = $ip . $puerto;
         }
     }
-    $base = defined('BASE_URL') ? BASE_URL : '';
     return ($esHttps ? 'https' : 'http') . '://' . $host . $base;
 }
 
