@@ -19,6 +19,7 @@ $MENU = [
     'idea'        => ['¿Tenés una idea?', 'subir_diseno.php'],
     'disenos'     => ['Mis Diseños',     'mis_disenos.php'],
     'impacto'     => ['Impacto',         'impacto.php'],
+    'simulador'   => ['Simulador',       'simulador.php'],
     'mapa'        => ['Puntos de retiro', 'mapa.php'],
 ];
 ?>
