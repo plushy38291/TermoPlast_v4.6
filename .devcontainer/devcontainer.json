@@ -1,7 +1,7 @@
 {
   "name": "TermoPlast (Docker full stack)",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false } },
   "forwardPorts": [8080],
   "portsAttributes": { "8080": { "label": "TermoPlast (web)", "onAutoForward": "openBrowser" } },
   "postCreateCommand": "cp -n .env.example .env || true; docker compose up --build -d",
