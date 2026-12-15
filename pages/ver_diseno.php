@@ -141,7 +141,24 @@ if (isset($_GET['miniatura'])) {
                     <?php if ($es_admin && !empty($dis['emp_nombre'])): ?> · <?php echo htmlspecialchars($dis['emp_nombre']); ?><?php endif; ?>
                 </p>
 
-                <div class="svg-visor">
+                <?php if ($svg_inline !== null): ?>
+                <div class="visor-modos" role="group" aria-label="Modo de vista">
+                    <div class="preview-toggle">
+                        <button type="button" id="visorBtn2D" class="btn-toggle activo" aria-pressed="true">2D</button>
+                        <button type="button" id="visorBtn3D" class="btn-toggle" aria-pressed="false">3D ✨</button>
+                    </div>
+                    <div class="visor-3d-ctrl preview-toggle" id="visor3dCtrl" hidden>
+                        <button type="button" class="btn-toggle" id="visorGiro" aria-pressed="true">⏸ Pausar giro</button>
+                        <button type="button" class="btn-toggle" id="visorReset">⟲ Centrar</button>
+                    </div>
+                </div>
+                <div class="visor-3d" id="visor3d" hidden
+                     data-ancho="<?php echo (float)$dis['ancho_mm']; ?>"
+                     data-largo="<?php echo (float)$dis['largo_mm']; ?>"
+                     data-espesor="<?php echo (float)$dis['espesor_mm']; ?>"></div>
+                <p class="visor-3d-hint" id="visor3dHint" hidden>Arrastrá para girar la pieza · rueda o pellizco para acercar · medidas reales <?php echo $dis['ancho_mm']; ?> × <?php echo $dis['largo_mm']; ?> × <?php echo $dis['espesor_mm']; ?> mm</p>
+                <?php endif; ?>
+                <div class="svg-visor" id="visor2d">
                     <?php if ($svg_inline !== null): ?>
                         <?php echo $svg_inline; /* ya saneado por svg_validar_y_limpiar() */ ?>
                     <?php else: ?>
@@ -160,6 +177,10 @@ if (isset($_GET['miniatura'])) {
         <?php endif; ?>
       </div>
     </main>
+    <?php if ($dis && $svg_inline !== null): ?>
+    <script src="<?php echo BASE_URL; ?>/assets/js/visor_modos.js" defer></script>
+    <script type="module" src="<?php echo BASE_URL; ?>/assets/js/preview3d.js"></script>
+    <?php endif; ?>
     <?php if (!$es_admin) include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

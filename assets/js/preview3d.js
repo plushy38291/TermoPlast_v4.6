@@ -18,10 +18,12 @@ import { SVGLoader } from './three/SVGLoader.js';
 import { OrbitControls } from './three/OrbitControls.js';
 
 let renderer, scene, camera, controls, animId, grupo, pivot;
-let W0 = 1, H0 = 1, D0 = 1;   // tamaño natural del modelo (espesor unitario)
+let W0 = 1, H0 = 1, D0 = 1;
+let onResizeRef = null;   // tamaño natural del modelo (espesor unitario)
 
 function limpiar() {
   if (animId) { cancelAnimationFrame(animId); animId = null; }
+  if (onResizeRef) { window.removeEventListener('resize', onResizeRef); onResizeRef = null; }
   if (controls) { controls.dispose(); controls = null; }
   if (renderer) {
     renderer.dispose();
@@ -127,6 +129,7 @@ function render3D(svgText, mount, dims) {
     camera.aspect = nw / nh; camera.updateProjectionMatrix();
     renderer.setSize(nw, nh);
   }
+  onResizeRef = onResize;
   window.addEventListener('resize', onResize);
 
   update(dims);   // aplica las medidas actuales
@@ -135,4 +138,14 @@ function render3D(svgText, mount, dims) {
   loop();
 }
 
-window.TP3D = { render: render3D, update: update, limpiar: limpiar };
+// Controles extra para el visor: giro automático y volver a la vista inicial.
+function setGiro(v) { if (controls) controls.autoRotate = !!v; }
+function reset() {
+  if (!controls || !camera) return;
+  camera.position.set(45, 35, 200);
+  controls.target.set(0, 0, 0);
+  controls.update();
+}
+
+window.TP3D = { render: render3D, update: update, limpiar: limpiar, setGiro: setGiro, reset: reset };
+window.dispatchEvent(new Event('tp3d-listo'));

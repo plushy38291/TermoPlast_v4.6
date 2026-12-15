@@ -1172,3 +1172,17 @@ input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito
 .cc-fila strong { color:var(--text-main); }
 .cc-nota { font-size:.78rem; color:var(--text-muted); margin:10px 0 0; }
 @media (max-width:560px) { .cc-fila { grid-template-columns:1fr; gap:2px; } }
+
+/* ===== Visor de diseño: 2D / 3D ===== */
+.visor-modos { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:16px; }
+.visor-3d-ctrl { display:flex; gap:6px; flex-wrap:wrap; }
+.visor-3d-ctrl[hidden] { display:none; }
+.visor-3d { margin-top:12px; height:420px; border:1px solid var(--border); border-radius:var(--radius-md);
+  background:radial-gradient(circle at 50% 40%, var(--surface) 0%, var(--surface-2) 100%); cursor:grab; touch-action:none; overflow:hidden; }
+.visor-3d:active { cursor:grabbing; }
+.visor-3d[hidden], .visor-3d-hint[hidden] { display:none; }
+.visor-3d canvas { display:block; }
+.visor-3d-cargando { padding:16px; color:var(--text-muted); margin:0; }
+.visor-3d-hint { font-size:.8rem; color:var(--text-muted); margin:8px 0 0; }
+@media (max-width:560px) { .visor-3d { height:320px; } }
+.svg-visor[hidden] { display:none !important; }
