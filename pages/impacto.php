@@ -81,6 +81,15 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
         <div class="page-header">
             <h1>Panel de Impacto Ecológico ♻️</h1>
             <p>Métricas consolidadas del material desviado de basurales a través de tus pedidos finalizados.</p>
+            <div class="cert-acciones">
+                <?php if ($kg_reciclados > 0): ?>
+                    <a class="btn" href="<?php echo BASE_URL; ?>/pages/certificado.php" target="_blank" rel="noopener">📄 Descargar certificado de impacto (PDF)</a>
+                    <span class="cert-nota">Incluye un QR para que cualquiera pueda verificarlo.</span>
+                <?php else: ?>
+                    <button type="button" class="btn" disabled>📄 Certificado de impacto (PDF)</button>
+                    <span class="cert-nota">Se habilita cuando tengas tu primer pedido finalizado.</span>
+                <?php endif; ?>
+            </div>
         </div>
 
         <div class="dash12 dash-eq">

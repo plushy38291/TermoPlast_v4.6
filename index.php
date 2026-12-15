@@ -6,6 +6,7 @@
 require_once __DIR__ . '/includes/sesion_segura.php';   // cabeceras de seguridad + nonce CSP
 require __DIR__ . '/config/conexion.php';
 require __DIR__ . '/includes/funciones.php';
+require __DIR__ . '/config/catalogo.php';   // pesos por pieza y tapita de referencia (calculadora)
 
 // --- Estadísticas globales reales (con fallback a 0 si algo falla) ---
 $kg_total = 0; $co2_total = 0; $piezas_total = 0; $emprendedores_total = 0;
@@ -25,6 +26,23 @@ try {
 } catch (PDOException $e) { /* dejamos los ceros */ }
 
 $logueado = isset($_SESSION["emprendedor_id"]);
+
+// --- Datos de la calculadora pública (mismos pesos que usa el sistema) ---
+$co2_hdpe = 0.0027;
+try {
+    $f = $pdo->query("SELECT co2_por_gramo FROM materiales WHERE nombre = 'HDPE' LIMIT 1")->fetchColumn();
+    if ($f !== false && (float)$f > 0) { $co2_hdpe = (float)$f; }
+} catch (PDOException $e) { /* usamos el valor por defecto */ }
+$CALC = [
+    'tapita' => (float)$PESO_TAPITA_G,
+    'co2g'   => $co2_hdpe,
+    'piezas' => [],
+];
+foreach (['llavero' => ['🔑', 'Llaveros'], 'portavasos' => ['🥤', 'Portavasos'], 'maceta' => ['🪴', 'Macetas']] as $tipo => [$ico, $plural]) {
+    if (!isset($GRAMOS_POR_TIPO[$tipo])) continue;
+    $CALC['piezas'][] = ['tipo' => $tipo, 'nombre' => $plural, 'ico' => $ico,
+                         'gramos' => $GRAMOS_POR_TIPO[$tipo]];
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -63,7 +81,7 @@ $logueado = isset($_SESSION["emprendedor_id"]);
             <p class="lead">TermoPlast transforma tapitas de HDPE y PP en objetos para tu emprendimiento, y mide el impacto ambiental de cada pieza que fabricás. Subís tu diseño, nosotros lo moldeamos.</p>
             <div class="lp-cta-row">
                 <a href="<?php echo BASE_URL; ?>/auth/registro_emprendedor.php" class="btn">Empezar gratis →</a>
-                <a href="#como" class="btn btn-secondary">Cómo funciona</a>
+                <a href="#calculadora" class="btn btn-secondary">Calculá tus tapitas</a>
             </div>
         </div>
         <div class="lp-hero-visual fade-in" aria-hidden="true">
@@ -76,6 +94,45 @@ $logueado = isset($_SESSION["emprendedor_id"]);
         <div class="lp-stat"><div class="num"><?php echo number_format($co2_total, 1); ?> kg</div><div class="lbl">CO₂ evitado</div></div>
         <div class="lp-stat"><div class="num"><?php echo number_format($piezas_total); ?></div><div class="lbl">Piezas fabricadas</div></div>
         <div class="lp-stat"><div class="num"><?php echo number_format($emprendedores_total); ?></div><div class="lbl">Emprendedores</div></div>
+    </section>
+
+    <section class="lp-section" id="calculadora">
+        <div class="lp-section-head">
+            <h2>¿Cuánto podés hacer con tus tapitas?</h2>
+            <p>Contá las tapitas que juntaste y mirá qué se puede fabricar con ellas. No hace falta registrarse.</p>
+        </div>
+        <div class="calc card" data-conf="<?php echo htmlspecialchars(json_encode($CALC), ENT_QUOTES); ?>">
+            <div class="calc-entrada">
+                <label for="calcTapitas" class="calc-label">Tapitas que juntaste</label>
+                <div class="calc-num">
+                    <button type="button" class="calc-paso" data-paso="-10" aria-label="Diez menos">−</button>
+                    <input type="number" id="calcTapitas" min="1" max="100000" step="1" value="200" inputmode="numeric">
+                    <button type="button" class="calc-paso" data-paso="10" aria-label="Diez más">+</button>
+                </div>
+                <input type="range" id="calcRango" min="10" max="2000" step="10" value="200" aria-label="Tapitas (deslizar)">
+                <div class="calc-chips" role="group" aria-label="Cantidades rápidas">
+                    <button type="button" data-v="50">50</button>
+                    <button type="button" data-v="200">200</button>
+                    <button type="button" data-v="500">500</button>
+                    <button type="button" data-v="1000">1.000</button>
+                </div>
+                <p class="calc-ref">Tomamos una tapita de gaseosa común: <?php echo number_format($PESO_TAPITA_G, 2, ',', '.'); ?> g de plástico.</p>
+            </div>
+            <div class="calc-salida">
+                <div class="calc-piezas" id="calcPiezas">
+                    <?php foreach ($CALC['piezas'] as $pz): ?>
+                        <div class="calc-pieza" data-tipo="<?php echo $pz['tipo']; ?>">
+                            <span class="calc-ico" aria-hidden="true"><?php echo $pz['ico']; ?></span>
+                            <span class="calc-cant">0</span>
+                            <span class="calc-nom"><?php echo htmlspecialchars($pz['nombre']); ?></span>
+                            <small>usa <?php echo (int)ceil($pz['gramos'] / $PESO_TAPITA_G); ?> tapitas c/u</small>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+                <p class="calc-resumen" id="calcResumen" aria-live="polite"></p>
+                <a href="<?php echo BASE_URL; ?>/<?php echo $logueado ? 'pages/hacer_pedido.php' : 'auth/registro_emprendedor.php'; ?>" class="btn"><?php echo $logueado ? 'Hacer un pedido →' : 'Registrarme y pedir mis piezas →'; ?></a>
+            </div>
+        </div>
     </section>
 
     <section class="lp-section">
@@ -112,10 +169,13 @@ $logueado = isset($_SESSION["emprendedor_id"]);
     <footer class="footer-bottom">
         © 2026 TermoPlast — Tesis de 7° año, E.E.S.T. N° 3 Roberto Arlt.
         <span class="footer-sep">·</span>
+        <a href="<?php echo BASE_URL; ?>/pages/verificar.php" class="footer-staff">Verificar certificado</a>
+        <span class="footer-sep">·</span>
         <a href="<?php echo BASE_URL; ?>/admin/admin_login.php" class="footer-staff">Acceso del taller</a>
     </footer>
 
     <script src="<?php echo BASE_URL; ?>/assets/js/tema.js?v=<?php echo ASSET_V; ?>"></script>
     <script src="<?php echo BASE_URL; ?>/assets/js/anim.js?v=<?php echo ASSET_V; ?>"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/calculadora.js?v=<?php echo ASSET_V; ?>"></script>
 </body>
 </html>

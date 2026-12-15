@@ -60,6 +60,7 @@ function admin_menu(): array {
     return [
         'panel'     => ['Panel',          'admin_panel.php',     ['administrador', 'operador']],
         'dashboard' => ['Dashboard',      'dashboard.php',       ['administrador', 'operador']],
+        'tablero'   => ['Tablero',        'tablero.php',         ['administrador', 'operador']],
         'materiales'=> ['Materiales',     'abm.php?e=materiales',['administrador', 'operador']],
         'etiquetas' => ['Etiquetas',      'abm.php?e=etiquetas', ['administrador', 'operador']],
         'puntos'    => ['Puntos de retiro','abm.php?e=puntos',   ['administrador', 'operador']],

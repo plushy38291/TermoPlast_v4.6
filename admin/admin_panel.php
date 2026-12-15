@@ -10,6 +10,7 @@ require_once __DIR__ . '/../includes/sesion_segura.php';   // deja las funciones
 require __DIR__ . '/../config/conexion.php';
 require __DIR__ . '/../config/catalogo.php';   // $ESTADOS_PEDIDO, $ESTADOS_DISENO, $NOMBRE_LINDO
 require __DIR__ . '/../includes/funciones.php';  // registrar_historial()
+require __DIR__ . '/../includes/avisos.php';     // pedido_cambiar_estado(), avisar()
 
 $mensaje = "";
 
@@ -36,9 +37,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["actualizar_diseno"]))
             // Si se aprueba, el motivo queda en NULL (por si venía de un rechazo previo).
             $motivo_guardar = ($estado_diseno === 'rechazado') ? $motivo : null;
             try {
+                $prev = $pdo->prepare("SELECT estado, emprendedor_id, nombre FROM disenos WHERE id = ?");
+                $prev->execute([$diseno_id]);
+                $dis = $prev->fetch(PDO::FETCH_ASSOC);
                 $stmt = $pdo->prepare("UPDATE disenos SET estado = ?, motivo_rechazo = ? WHERE id = ?");
                 $stmt->execute([$estado_diseno, $motivo_guardar, $diseno_id]);
                 $mensaje = "Diseño #{$diseno_id} actualizado a '{$ESTADOS_DISENO[$estado_diseno]}'.";
+                // Aviso en la campanita del emprendedor (solo si el estado cambió).
+                if ($dis && $dis['estado'] !== $estado_diseno) {
+                    $nd = trim((string)$dis['nombre']) ?: "#{$diseno_id}";
+                    if ($estado_diseno === 'aprobado') {
+                        avisar($pdo, (int)$dis['emprendedor_id'], "👍 Tu diseño «{$nd}» fue aprobado. Ya podés pedirlo.", null, 'pages/hacer_pedido.php');
+                    } elseif ($estado_diseno === 'rechazado') {
+                        avisar($pdo, (int)$dis['emprendedor_id'], "Tu diseño «{$nd}» necesita cambios: {$motivo}", null, 'pages/mis_disenos.php');
+                    }
+                }
             } catch (PDOException $e) {
                 $mensaje = "Error al actualizar el diseño.";
             }
@@ -56,35 +69,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["actualizar_estado"]))
     $pedido_id    = filter_input(INPUT_POST, "pedido_id", FILTER_VALIDATE_INT);
     $nuevo_estado = trim($_POST["nuevo_estado"] ?? "");
 
-    if ($pedido_id && array_key_exists($nuevo_estado, $ESTADOS_PEDIDO)) {
-        try {
-            // Primero miramos el estado actual: solo registramos en el
-            // historial si REALMENTE cambia (evita filas repetidas si el
-            // admin aprieta "Guardar" sin tocar el selector).
-            $chk = $pdo->prepare("SELECT estado FROM pedidos WHERE id = ?");
-            $chk->execute([$pedido_id]);
-            $estado_previo = $chk->fetchColumn();
-
-            if ($estado_previo === false) {
-                $mensaje = "El pedido #{$pedido_id} no existe.";
-            } elseif ($estado_previo === $nuevo_estado) {
-                $mensaje = "El pedido #{$pedido_id} ya estaba en '{$ESTADOS_PEDIDO[$nuevo_estado]}'.";
-            } else {
-                // UPDATE + registro de trazabilidad como una sola operación.
-                $pdo->beginTransaction();
-                $stmt = $pdo->prepare("UPDATE pedidos SET estado = ? WHERE id = ?");
-                $stmt->execute([$nuevo_estado, $pedido_id]);
-                registrar_historial(
-                    $pdo, $pedido_id, $nuevo_estado, null,
-                    $_SESSION["admin_usuario"] ?? 'Administrador'
-                );
-                $pdo->commit();
-                $mensaje = "¡Pedido #{$pedido_id} actualizado a '{$ESTADOS_PEDIDO[$nuevo_estado]}'!";
-            }
-        } catch (PDOException $e) {
-            if ($pdo->inTransaction()) { $pdo->rollBack(); }
-            $mensaje = "Error al actualizar el estado del pedido.";
-        }
+    if ($pedido_id) {
+        // Misma función que usa el tablero: actualiza, deja el historial
+        // (trazabilidad) y le avisa al emprendedor en su campanita.
+        $res = pedido_cambiar_estado($pdo, $pedido_id, $nuevo_estado, $ESTADOS_PEDIDO,
+                                     $_SESSION["admin_usuario"] ?? 'Administrador');
+        $mensaje = $res['msg'];
     } else {
         $mensaje = "Estado de pedido no válido.";
     }
