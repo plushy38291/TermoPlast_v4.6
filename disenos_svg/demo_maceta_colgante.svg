@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="120mm" viewBox="0 0 120 120">
+  <title>Maceta colgante — TermoPlast</title>
+  <path fill="#15b3a6" fill-rule="evenodd" d="M53.00,8.00 A7,7 0 1,1 67.00,8.00 A7,7 0 1,1 53.00,8.00 Z M98.03,86.00 A7,7 0 1,1 112.03,86.00 A7,7 0 1,1 98.03,86.00 Z M7.97,86.00 A7,7 0 1,1 21.97,86.00 A7,7 0 1,1 7.97,86.00 Z M57.40,8.00 A2.6,2.6 0 1,0 62.60,8.00 A2.6,2.6 0 1,0 57.40,8.00 Z M102.43,86.00 A2.6,2.6 0 1,0 107.63,86.00 A2.6,2.6 0 1,0 102.43,86.00 Z M12.37,86.00 A2.6,2.6 0 1,0 17.57,86.00 A2.6,2.6 0 1,0 12.37,86.00 Z"/>
+  <path fill="#15b3a6" fill-rule="evenodd" d="M60.00,10.00 L103.30,35.00 L103.30,85.00 L60.00,110.00 L16.70,85.00 L16.70,35.00 Z M60.00,19.00 L95.51,39.50 L95.51,80.50 L60.00,101.00 L24.49,80.50 L24.49,39.50 Z"/>
+  <path fill="#0e8f86" fill-rule="evenodd" d="M60.00,19.00 L95.51,39.50 L95.51,80.50 L60.00,101.00 L24.49,80.50 L24.49,39.50 Z M55.00,60.00 A5,5 0 1,0 65.00,60.00 A5,5 0 1,0 55.00,60.00 Z"/>
+  <path transform="translate(60.0,38.0) rotate(0.0) scale(1.0)" fill="#7fd8cc" d="M0,-10 C6,-8 9,-2 8,4 C7,8 3,10 0,10 C-3,10 -7,8 -8,4 C-9,-2 -6,-8 0,-10 Z M0,-7 L0,8" fill-rule="evenodd"/>
+  <path transform="translate(79.05255888325766,49.0) rotate(60.0) scale(1.0)" fill="#7fd8cc" d="M0,-10 C6,-8 9,-2 8,4 C7,8 3,10 0,10 C-3,10 -7,8 -8,4 C-9,-2 -6,-8 0,-10 Z M0,-7 L0,8" fill-rule="evenodd"/>
+  <path transform="translate(79.05255888325766,71.0) rotate(120.0) scale(1.0)" fill="#7fd8cc" d="M0,-10 C6,-8 9,-2 8,4 C7,8 3,10 0,10 C-3,10 -7,8 -8,4 C-9,-2 -6,-8 0,-10 Z M0,-7 L0,8" fill-rule="evenodd"/>
+  <path transform="translate(60.0,82.0) rotate(180.0) scale(1.0)" fill="#7fd8cc" d="M0,-10 C6,-8 9,-2 8,4 C7,8 3,10 0,10 C-3,10 -7,8 -8,4 C-9,-2 -6,-8 0,-10 Z M0,-7 L0,8" fill-rule="evenodd"/>
+  <path transform="translate(40.94744111674235,71.0) rotate(240.0) scale(1.0)" fill="#7fd8cc" d="M0,-10 C6,-8 9,-2 8,4 C7,8 3,10 0,10 C-3,10 -7,8 -8,4 C-9,-2 -6,-8 0,-10 Z M0,-7 L0,8" fill-rule="evenodd"/>
+  <path transform="translate(40.947441116742354,49.0) rotate(300.0) scale(1.0)" fill="#7fd8cc" d="M0,-10 C6,-8 9,-2 8,4 C7,8 3,10 0,10 C-3,10 -7,8 -8,4 C-9,-2 -6,-8 0,-10 Z M0,-7 L0,8" fill-rule="evenodd"/>
+</svg>

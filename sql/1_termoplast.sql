@@ -66,10 +66,10 @@ CREATE TABLE `disenos` (
 --
 
 INSERT INTO `disenos` (`id`, `emprendedor_id`, `nombre`, `archivo_svg`, `tipo_objeto`, `ancho_mm`, `largo_mm`, `estado`, `motivo_rechazo`, `fecha_subida`, `espesor_mm`, `observaciones`) VALUES
-(1, 1, 'llavero', 'disenos_svg/diseno_1_1789704529.svg', 'llavero', 12.00, 23.00, 'rechazado', NULL, '2026-09-18 01:08:49', 2.00, 'awdwadad'),
-(2, 1, 'llavero', 'disenos_svg/diseno_1_1789704573.svg', 'portavasos', 232.00, 23.00, 'aprobado', NULL, '2026-09-18 01:09:33', 22.00, 'awdawdawd'),
-(3, 1, 'llavero', 'disenos_svg/diseno_1_1789707021.svg', 'llavero', 1.30, 22.00, 'rechazado', NULL, '2026-09-18 01:50:21', 3.00, 'awdasd'),
-(4, 1, 'llavero', 'disenos_svg/diseno_1_1790130190.svg', 'llavero', 1.40, 1.40, 'aprobado', NULL, '2026-09-22 23:23:10', 1.30, 'asda3wd');
+(1, 1, 'Llavero corazón (borrador)', 'disenos_svg/demo_llavero_corazon.svg', 'llavero', 40.00, 36.00, 'rechazado', 'El contorno exterior tiene trazos abiertos. Cerralos y volvé a subir el archivo.', '2026-09-18 01:08:49', 3.00, 'Primera versión del corazón'),
+(2, 1, 'Portavasos panal', 'disenos_svg/demo_portavasos_hexagonal.svg', 'portavasos', 95.00, 95.00, 'aprobado', NULL, '2026-09-18 01:09:33', 4.00, 'Acabado liso en la cara inferior'),
+(3, 1, 'Llavero tapita (borrador)', 'disenos_svg/demo_llavero_redondo.svg', 'llavero', 40.00, 40.00, 'rechazado', 'El agujero para la argolla queda muy cerca del borde. Alejalo al menos 3 mm.', '2026-09-18 01:50:21', 3.00, 'Estrías como una tapita'),
+(4, 1, 'Llavero institucional', 'disenos_svg/demo_llavero_logo.svg', 'llavero', 40.00, 20.00, 'aprobado', NULL, '2026-09-22 23:23:10', 3.00, 'Logo en relieve');
 
 -- --------------------------------------------------------
 

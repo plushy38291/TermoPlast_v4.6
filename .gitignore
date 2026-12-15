@@ -5,6 +5,7 @@ credenciales.txt
 # se conservan las carpetas, sus .gitkeep y los .htaccess de protección)
 disenos_svg/*.svg
 !disenos_svg/demo.svg
+!disenos_svg/demo_*.svg
 disenos/*.svg
 uploads/**/*.svg
 uploads/*.svg

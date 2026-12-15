@@ -10,8 +10,8 @@ SET NAMES utf8mb4;
 START TRANSACTION;
 
 -- Limpieza idempotente de datos demo previos.
-DELETE p FROM pedidos p JOIN disenos d ON p.diseno_id = d.id WHERE d.archivo_svg = 'disenos_svg/demo.svg';
-DELETE FROM disenos WHERE archivo_svg = 'disenos_svg/demo.svg';
+DELETE p FROM pedidos p JOIN disenos d ON p.diseno_id = d.id WHERE d.archivo_svg LIKE 'disenos_svg/demo%' AND d.id > 4;
+DELETE FROM disenos WHERE archivo_svg LIKE 'disenos_svg/demo%' AND id > 4;
 
 -- Nombres distintos para que el ranking de emprendedores se lea bien.
 -- (El login sigue siendo por email; el nombre es solo de presentación.)
@@ -21,25 +21,25 @@ UPDATE emprendedores SET nombre = 'Martín Díaz'   WHERE id = 4;
 
 -- Diseños aprobados de demostración.
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (1, 'Llavero logo', 'disenos_svg/demo.svg', 'llavero', 40.00, 20.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (1, 'Llavero logo', 'disenos_svg/demo_llavero_logo.svg', 'llavero', 40.00, 20.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d0 = LAST_INSERT_ID();
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (1, 'Portavasos hexagonal', 'disenos_svg/demo.svg', 'portavasos', 95.00, 95.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (1, 'Portavasos hexagonal', 'disenos_svg/demo_portavasos_hexagonal.svg', 'portavasos', 95.00, 95.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d1 = LAST_INSERT_ID();
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (1, 'Maceta chica', 'disenos_svg/demo.svg', 'maceta', 120.00, 120.00, 3, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (1, 'Maceta chica', 'disenos_svg/demo_maceta_chica.svg', 'maceta', 120.00, 120.00, 3, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d2 = LAST_INSERT_ID();
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (3, 'Llavero redondo', 'disenos_svg/demo.svg', 'llavero', 40.00, 20.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (3, 'Llavero redondo', 'disenos_svg/demo_llavero_redondo.svg', 'llavero', 40.00, 20.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d3 = LAST_INSERT_ID();
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (3, 'Portavasos liso', 'disenos_svg/demo.svg', 'portavasos', 95.00, 95.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (3, 'Portavasos liso', 'disenos_svg/demo_portavasos_liso.svg', 'portavasos', 95.00, 95.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d4 = LAST_INSERT_ID();
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (4, 'Maceta colgante', 'disenos_svg/demo.svg', 'maceta', 120.00, 120.00, 3, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (4, 'Maceta colgante', 'disenos_svg/demo_maceta_colgante.svg', 'maceta', 120.00, 120.00, 3, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d5 = LAST_INSERT_ID();
 INSERT INTO disenos (emprendedor_id, nombre, archivo_svg, tipo_objeto, ancho_mm, largo_mm, espesor_mm, estado, fecha_subida)
-  VALUES (4, 'Llavero corazón', 'disenos_svg/demo.svg', 'llavero', 40.00, 20.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
+  VALUES (4, 'Llavero corazón', 'disenos_svg/demo_llavero_corazon.svg', 'llavero', 40.00, 20.00, 2, 'aprobado', DATE_SUB(NOW(), INTERVAL 9 MONTH));
 SET @d6 = LAST_INSERT_ID();
 
 -- Pedidos repartidos en los últimos 8 meses (fechas relativas = siempre vigentes).
