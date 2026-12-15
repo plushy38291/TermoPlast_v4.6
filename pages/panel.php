@@ -88,7 +88,7 @@ $hay_serie = $nk > 0;
         <h2 class="section-title">Tu actividad de un vistazo</h2>
         <div class="dash12">
             <!-- Resumen con íconos + deltas reales (forma mockup) -->
-            <div class="card reveal" style="grid-column:span 8;">
+            <div class="card reveal dash-main" style="grid-column:span 8;">
                 <div class="card-h">Resumen de tu impacto</div>
                 <div class="stat3">
                     <div class="stat">
@@ -110,11 +110,13 @@ $hay_serie = $nk > 0;
                         <span class="delta mut">~<?php echo number_format($tapitas, 0, ',', '.'); ?> tapitas</span>
                     </div>
                 </div>
-                <div class="ch-sm" style="margin-top:14px;"><canvas id="chKg" height="90"></canvas></div>
+                <div class="ch-sm ch-fill"><canvas id="chKg"></canvas></div>
             </div>
 
+            <!-- Columna lateral: meta + indicadores (ocupa el alto del gráfico) -->
+            <div class="dash-side" style="grid-column:span 4;">
             <!-- Anillo de progreso hacia la meta (gauge) -->
-            <div class="card reveal d1" style="grid-column:span 4;">
+            <div class="card reveal d1">
                 <div class="card-h">Meta de reciclaje</div>
                 <div class="gauges" style="justify-content:center;">
                     <div class="gauge"><div class="gwrap" style="width:140px;height:140px;">
@@ -128,21 +130,22 @@ $hay_serie = $nk > 0;
             </div>
 
             <!-- Diseños aprobados + pedidos -->
-            <div class="card reveal d2" style="grid-column:span 4;">
+            <div class="card reveal dash-tile d2">
                 <div class="rowh"><div class="card-h">Diseños aprobados</div></div>
                 <div class="big-num"><span class="count" data-to="<?php echo $disenos_aprobados; ?>"><?php echo $disenos_aprobados; ?></span></div>
                 <p style="color:var(--text-muted);font-size:.82rem;margin:4px 0 0;">Listos para pedir</p>
             </div>
-            <div class="card reveal d3" style="grid-column:span 4;">
+            <div class="card reveal dash-tile d3">
                 <div class="rowh"><div class="card-h">Pedidos entregados</div></div>
                 <div class="big-num"><span class="count" data-to="<?php echo $pedidos_finalizados; ?>"><?php echo $pedidos_finalizados; ?></span></div>
                 <p style="color:var(--text-muted);font-size:.82rem;margin:4px 0 0;"><?php echo $pedidos_en_proceso; ?> en proceso</p>
             </div>
-            <div class="card reveal" style="grid-column:span 4;">
+            <div class="card reveal dash-tile">
                 <div class="rowh"><div class="card-h">Tapitas desviadas</div></div>
                 <div class="big-num"><span class="count" data-to="<?php echo $tapitas; ?>"><?php echo number_format($tapitas, 0, ',', '.'); ?></span></div>
                 <p style="color:var(--text-muted);font-size:.82rem;margin:4px 0 0;">Unidades post-consumo</p>
             </div>
+            </div><!-- /dash-side -->
         </div>
 
         <h2 class="section-title">¿Qué querés hacer hoy?</h2>
@@ -194,7 +197,7 @@ $hay_serie = $nk > 0;
         if (D.kg && D.kg.data && D.kg.data.length) mk('chKg',{type:'line',
             data:{labels:D.kg.labels,datasets:[{data:D.kg.data,borderColor:TEAL,borderWidth:2.5,tension:.4,pointRadius:3,pointBackgroundColor:DEEP,fill:true,
                 backgroundColor:function(c){return grad(c,'rgba(21,179,166,.28)','rgba(21,179,166,0)');}}]},
-            options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false}},y:{beginAtZero:true,grid:{color:gridc},border:{display:false},ticks:{maxTicksLimit:4}}}}});
+            options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false}},y:{beginAtZero:true,grid:{color:gridc},border:{display:false},ticks:{maxTicksLimit:4}}}}});
 
         mk('gMeta',{type:'doughnut',
             data:{datasets:[{data:[<?php echo $gMeta; ?>, <?php echo 100 - $gMeta; ?>],backgroundColor:[TEAL, gridc],borderWidth:0}]},
