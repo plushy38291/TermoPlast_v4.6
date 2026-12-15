@@ -74,6 +74,7 @@ if ($dis) {
     <title><?php echo $dis ? 'Diseño: ' . htmlspecialchars($dis['nombre']) : 'Diseño no encontrado'; ?> — TermoPlast</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css">
     <script src="<?php echo BASE_URL; ?>/assets/js/tema.js" defer></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js" defer></script>
 </head>
 <body>
     <main class="main-content" style="max-width:760px;margin-inline:auto;">

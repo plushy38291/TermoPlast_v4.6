@@ -269,6 +269,25 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
         const reader = new FileReader();
         reader.onload = function (e) {
             const svgText = e.target.result;
+            ultimoSVG = svgText;     // disponible para la vista 3D
+            // 1º intento: mostrarlo como SVG limpio dentro de la página, así se
+            // pueden engrosar los trazos finos (archivos de corte "hairline"
+            // que como imagen quedaban casi invisibles).
+            const nodo = window.TPTrazos ? window.TPTrazos.nodoSeguro(svgText) : null;
+            if (nodo) {
+                if (!nodo.getAttribute('viewBox')) {   // sin viewBox: lo armamos con su ancho/alto
+                    const w = parseFloat(nodo.getAttribute('width')), h = parseFloat(nodo.getAttribute('height'));
+                    if (w > 0 && h > 0) nodo.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+                }
+                if (nodo.getAttribute('viewBox')) { nodo.removeAttribute('width'); nodo.removeAttribute('height'); }
+                nodo.style.maxWidth = '100%'; nodo.style.width = '100%'; nodo.style.maxHeight = '180px';
+                preview.appendChild(nodo);
+                container.style.display = 'block';
+                verModo('2d');
+                window.TPTrazos.engrosar(nodo, 1.4);
+                return;
+            }
+            // Si no se pudo (SVG raro), seguimos mostrándolo como imagen.
             const img = document.createElement('img');
             img.alt = 'Vista previa de ' + file.name;
             img.style.maxWidth = '100%';
@@ -296,6 +315,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
         document.getElementById(id).addEventListener('input', onCambioDim);
     });
     </script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/svg_trazos.js"></script>
     <script type="module" src="<?php echo BASE_URL; ?>/assets/js/preview3d.js"></script>
 
     <?php include __DIR__ . '/../includes/footer.php'; ?>

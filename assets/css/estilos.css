@@ -261,9 +261,12 @@ html { scroll-behavior:smooth; }
 @media (max-width:992px) {
   /* Menú hamburguesa en celular y tablet (antes era ≤860px y entre 861 y 992
      no había ni lateral ni hamburguesa: el menú se amontonaba arriba). */
-  .nav-toggle { display:inline-flex; order:1; }
-  .user-menu { order:2; margin-left:auto; }
-  .nav-links { order:4; display:none; width:100%; flex-direction:column; gap:2px; padding-top:8px; }
+  /* Orden: logo · (íconos de usuario a la derecha) · ☰ al final. */
+  .user-menu { order:1; margin-left:auto; }
+  .nav-toggle { display:inline-flex; order:2; }
+  /* flex-basis 100%: el menú abierto SIEMPRE ocupa su propia fila completa
+     (con flex:1 a secas quedaba encajado al costado de los íconos). */
+  .nav-links { order:4; display:none; width:100%; flex:1 1 100%; flex-direction:column; gap:2px; padding-top:8px; }
   .topbar.nav-open .nav-links { display:flex; }
   .nav-item { padding:11px 12px; font-size:.95rem; }
 }
@@ -993,6 +996,13 @@ input:focus,select:focus,textarea:focus{ border-color:var(--primary); box-shadow
   .topbar .user-name { display:none; }
   .topbar .user-menu { gap:8px; }
   .topbar .tema-toggle { width:36px; height:36px; }
+  .topbar-brand { font-size:1.05rem; }
+}
+@media (max-width:420px) {
+  /* Celular angosto: el ojo "ver como emprendedor" del admin se oculta para que
+     logo + íconos + ☰ entren en una sola fila. */
+  .topbar .user-menu a.nav-item { display:none; }
+  .topbar-brand { font-size:.98rem; gap:7px; }
 }
 
 /* Portada pública: la barra no entraba en ~360px y generaba scroll lateral. */
