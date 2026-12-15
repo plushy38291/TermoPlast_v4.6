@@ -69,7 +69,8 @@
       var items = REQUISITOS.map(function (r) { return { r: r, li: crearItem(lista, r.txt) }; });
       var liCoincide = repetir ? crearItem(lista, "Las dos contraseñas coinciden") : null;
 
-      inp.insertAdjacentElement("afterend", cont);
+      // Si el campo tiene el "ojito" (tema.js lo envuelve en .pw-wrap), la lista va debajo del envoltorio.
+      (inp.closest(".pw-wrap") || inp).insertAdjacentElement("afterend", cont);
 
       function actualizar() {
         var p = inp.value, faltan = [];

@@ -1032,3 +1032,12 @@ input:focus,select:focus,textarea:focus{ border-color:var(--primary); box-shadow
 .pw-bar { height:100%; width:0; border-radius:999px; transition:width .25s ease, background-color .25s ease; }
 .pw-nivel { display:block; margin-top:4px; color:var(--text-muted); font-size:.78rem; }
 @media (min-width:700px) { .card .pw-reqs { grid-template-columns:1fr 1fr; } }
+
+/* ---------- Ojito para ver/ocultar contraseña ---------- */
+.pw-wrap { position:relative; display:block; }
+.pw-wrap > input { padding-right:46px; }
+.pw-ojo { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border:none; border-radius:var(--radius-sm); background:transparent; color:var(--text-muted); cursor:pointer; transition:color .2s ease, background-color .2s ease; }
+.pw-ojo:hover { color:var(--primary); background:var(--primary-soft); }
+.pw-ojo:focus-visible { outline:2px solid var(--primary); outline-offset:1px; }
+.pw-ojo[aria-pressed="true"] { color:var(--primary); }
+input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito */
