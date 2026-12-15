@@ -12,6 +12,8 @@
 require __DIR__ . '/../includes/proteger_admin.php';   // sesión admin + roles
 require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../includes/seguridad.php';
+require_once __DIR__ . '/../includes/totp.php';
 
 // ------------------------------------------------------------
 //  CONFIG de las entidades administrables.
@@ -103,6 +105,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_validar();
     $accion = $_POST['accion'] ?? '';
     $id     = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT) ?: 0;
+
+    // ---- RESETEAR 2FA (emprendedor que perdió el celular) ----
+    // Solo el administrador pleno. Apaga la verificación en dos pasos y
+    // borra el secreto: la persona entra con su contraseña y, si quiere,
+    // la vuelve a configurar desde Mi perfil.
+    if ($accion === 'reset_2fa') {
+        if ($tabla !== 'emprendedores' || !es_administrador()) {
+            header("Location: $self&msg=" . urlencode('No tenés permiso para resetear el 2FA.') . "&t=error");
+            exit;
+        }
+        try {
+            if (totp_columnas_ok($pdo)) {
+                $pdo->prepare("UPDATE emprendedores SET dosfa = 0, totp_secreto = NULL, totp_ultimo_paso = NULL WHERE id = ?")->execute([$id]);
+            } else {
+                $pdo->prepare("UPDATE emprendedores SET dosfa = 0 WHERE id = ?")->execute([$id]);
+            }
+            registrar_evento($pdo, '2fa_config', "Admin reseteó el 2FA del emprendedor #$id", (string)($_SESSION['admin_usuario'] ?? $_SESSION['admin_id'] ?? 'admin'));
+            header("Location: $self&msg=" . urlencode("2FA del emprendedor #$id reseteado. Ya puede entrar solo con su contraseña.") . "&t=success");
+        } catch (PDOException $ex) {
+            header("Location: $self&msg=" . urlencode('No se pudo resetear el 2FA.') . "&t=error");
+        }
+        exit;
+    }
 
     // ---- BAJA LÓGICA / REACTIVAR ----
     if ($accion === 'baja' || $accion === 'reactivar') {
@@ -226,7 +251,8 @@ $sqlWhere = $where ? (' WHERE ' . implode(' AND ', $where)) : '';
 
 // Columnas a traer: id + campos (sin password) + activo
 $colsLista = array_keys(array_filter($campos, fn($d) => $d['tipo'] !== 'password'));
-$selCols = '`id`, ' . implode(', ', array_map(fn($c) => "`$c`", $colsLista)) . ', `activo`';
+$selCols = '`id`, ' . implode(', ', array_map(fn($c) => "`$c`", $colsLista)) . ', `activo`'
+         . ($tabla === 'emprendedores' ? ', `dosfa`' : '');
 try {
     $st = $pdo->prepare("SELECT $selCols FROM `$tabla`" . $sqlWhere . " ORDER BY {$cfg['orden']}");
     $st->execute($params);
@@ -393,9 +419,19 @@ $flash_t = ($_GET['t'] ?? 'success') === 'error' ? 'error' : 'success';
                         <td data-label="Acciones">
                             <div style="display:flex; gap:6px; flex-wrap:wrap;">
                                 <a class="btn btn-secondary" style="padding:5px 12px; font-size:0.82rem;" href="<?php echo $self; ?>&edit=<?php echo (int)$fila['id']; ?>">Editar</a>
+                                <?php if ($tabla === 'emprendedores' && (int)($fila['dosfa'] ?? 0) === 1 && es_administrador()): ?>
+                                    <form method="post" action="<?php echo $self; ?>" style="margin:0; padding:0; background:none; border:none; box-shadow:none; max-width:none;"
+                                          data-confirmar="¿Resetear la verificación en dos pasos de este emprendedor? Va a poder entrar solo con su contraseña.">
+                                        <?php csrf_campo(); ?>
+                                        <input type="hidden" name="e" value="<?php echo htmlspecialchars($e); ?>">
+                                        <input type="hidden" name="accion" value="reset_2fa">
+                                        <input type="hidden" name="id" value="<?php echo (int)$fila['id']; ?>">
+                                        <button type="submit" class="btn btn-secondary" style="padding:5px 12px; font-size:0.82rem; width:auto;" title="Para quien perdió el celular">Resetear 2FA</button>
+                                    </form>
+                                <?php endif; ?>
                                 <?php if ((int)$fila['activo'] === 1): ?>
                                     <form method="post" action="<?php echo $self; ?>" style="margin:0; padding:0; background:none; border:none; box-shadow:none; max-width:none;"
-                                          onsubmit="return confirm('¿Dar de baja este registro? (baja lógica, se puede reactivar)');">
+                                          data-confirmar="¿Dar de baja este registro? (baja lógica, se puede reactivar)">
                                         <?php csrf_campo(); ?>
                                         <input type="hidden" name="e" value="<?php echo htmlspecialchars($e); ?>">
                                         <input type="hidden" name="accion" value="baja">
@@ -421,6 +457,7 @@ $flash_t = ($_GET['t'] ?? 'success') === 'error' ? 'error' : 'success';
         <?php endif; ?>
     </main>
 
+    <script src="<?php echo BASE_URL; ?>/assets/js/confirmar.js?v=<?php echo ASSET_V; ?>"></script>
     <?php if ($flash !== ''): ?>
     <script nonce="<?php echo csp_nonce(); ?>">
         document.addEventListener('DOMContentLoaded', function () {

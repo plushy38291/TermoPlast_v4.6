@@ -149,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                         </div>
                     </div>
                 </div>
-                <div id="svgPreviewContainer" class="card" style="display: none; background: #ffffff; text-align: center; border: 1px dashed var(--primary);">
+                <div id="svgPreviewContainer" class="card" style="display: none; text-align: center; border: 1px dashed var(--primary);">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
                         <label style="margin:0; color: var(--primary);">Vista previa del vector</label>
                         <div class="preview-toggle" role="group" aria-label="Modo de vista previa">
@@ -157,7 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                             <button type="button" id="btnPrev3D" class="btn-toggle">3D ✨</button>
                         </div>
                     </div>
-                    <div id="svgPreview" style="max-height: 200px; display: flex; justify-content: center; align-items: center;"></div>
+                    <div id="svgPreview" class="svg-lienzo" style="max-height: 200px; display: flex; justify-content: center; align-items: center;"></div>
                     <div id="svg3dMount" style="display:none; height:240px; cursor:grab;"></div>
                     <div id="dim3dLabel" style="display:none; font-weight:700; color:var(--primary); font-size:.9rem; margin-top:4px;"></div>
                     <small id="prev3dHint" style="display:none; color:var(--text-muted);">Arrastrá para rotar · rueda para acercar · cambiá las medidas abajo y la pieza se ajusta en vivo</small>

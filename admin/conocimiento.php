@@ -216,7 +216,7 @@ if (function_exists('curl_init')) {
                             <td><?php echo htmlspecialchars($fu['fuente']); ?></td>
                             <td><?php echo (int)$fu['fragmentos']; ?></td>
                             <td style="text-align:right;">
-                                <form method="post" action="" onsubmit="return confirm('¿Quitar este documento del conocimiento del asistente?');" style="display:inline; margin:0; padding:0; background:none; border:none; box-shadow:none;">
+                                <form method="post" action="" data-confirmar="¿Quitar este documento del conocimiento del asistente?" style="display:inline; margin:0; padding:0; background:none; border:none; box-shadow:none;">
                                     <?php csrf_campo(); ?>
                                     <input type="hidden" name="fuente" value="<?php echo htmlspecialchars($fu['fuente']); ?>">
                                     <button type="submit" name="eliminar" class="btn btn-secondary" style="padding:6px 12px;">Quitar</button>
@@ -229,5 +229,6 @@ if (function_exists('curl_init')) {
             <?php endif; ?>
         </div>
     </main>
+    <script src="<?php echo BASE_URL; ?>/assets/js/confirmar.js?v=<?php echo ASSET_V; ?>"></script>
 </body>
 </html>

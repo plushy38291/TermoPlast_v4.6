@@ -44,73 +44,73 @@ SET @d6 = LAST_INSERT_ID();
 
 -- Pedidos repartidos en los últimos 8 meses (fechas relativas = siempre vigentes).
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 5, 75.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 8 MONTH) + INTERVAL 5 DAY);
+  VALUES (1, @d0, 1, 5, 75.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 8 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d1, 2, 2, 170.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 8 MONTH) + INTERVAL 11 DAY);
+  VALUES (1, @d1, 2, 2, 170.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 8 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d3, 1, 6, 90.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 8 MONTH) + INTERVAL 17 DAY);
+  VALUES (3, @d3, 1, 6, 90.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 8 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d2, 1, 1, 320.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 7 MONTH) + INTERVAL 5 DAY);
+  VALUES (1, @d2, 1, 1, 320.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 7 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d4, 2, 3, 255.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 7 MONTH) + INTERVAL 11 DAY);
+  VALUES (3, @d4, 2, 3, 255.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 7 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 8, 120.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 7 MONTH) + INTERVAL 17 DAY);
+  VALUES (1, @d0, 1, 8, 120.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 7 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d5, 1, 1, 320.00, 'cancelado', DATE_SUB(NOW(), INTERVAL 7 MONTH) + INTERVAL 23 DAY);
+  VALUES (4, @d5, 1, 1, 320.00, 'cancelado', DATE_SUB(NOW(), INTERVAL 7 MONTH) - INTERVAL 23 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d1, 2, 4, 340.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 6 MONTH) + INTERVAL 5 DAY);
+  VALUES (1, @d1, 2, 4, 340.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 6 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d3, 1, 5, 75.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 6 MONTH) + INTERVAL 11 DAY);
+  VALUES (3, @d3, 1, 5, 75.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 6 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d6, 1, 7, 105.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 6 MONTH) + INTERVAL 17 DAY);
+  VALUES (4, @d6, 1, 7, 105.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 6 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 6, 90.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) + INTERVAL 5 DAY);
+  VALUES (1, @d0, 1, 6, 90.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d2, 1, 2, 640.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) + INTERVAL 11 DAY);
+  VALUES (1, @d2, 1, 2, 640.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d4, 2, 4, 340.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) + INTERVAL 17 DAY);
+  VALUES (3, @d4, 2, 4, 340.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d1, 2, 3, 255.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) + INTERVAL 23 DAY);
+  VALUES (1, @d1, 2, 3, 255.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 5 MONTH) - INTERVAL 23 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d5, 1, 2, 640.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 4 MONTH) + INTERVAL 5 DAY);
+  VALUES (4, @d5, 1, 2, 640.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 4 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d3, 1, 8, 120.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 4 MONTH) + INTERVAL 11 DAY);
+  VALUES (3, @d3, 1, 8, 120.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 4 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d6, 1, 5, 75.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 4 MONTH) + INTERVAL 17 DAY);
+  VALUES (4, @d6, 1, 5, 75.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 4 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 7, 105.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) + INTERVAL 5 DAY);
+  VALUES (1, @d0, 1, 7, 105.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d1, 2, 5, 425.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) + INTERVAL 11 DAY);
+  VALUES (1, @d1, 2, 5, 425.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d2, 1, 1, 320.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) + INTERVAL 17 DAY);
+  VALUES (1, @d2, 1, 1, 320.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d4, 2, 6, 510.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) + INTERVAL 23 DAY);
+  VALUES (3, @d4, 2, 6, 510.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 3 MONTH) - INTERVAL 23 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d3, 1, 4, 60.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 2 MONTH) + INTERVAL 5 DAY);
+  VALUES (3, @d3, 1, 4, 60.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 2 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d5, 1, 1, 320.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 2 MONTH) + INTERVAL 11 DAY);
+  VALUES (4, @d5, 1, 1, 320.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 2 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 9, 135.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 2 MONTH) + INTERVAL 17 DAY);
+  VALUES (1, @d0, 1, 9, 135.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 2 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d6, 1, 3, 45.00, 'cancelado', DATE_SUB(NOW(), INTERVAL 2 MONTH) + INTERVAL 23 DAY);
+  VALUES (4, @d6, 1, 3, 45.00, 'cancelado', DATE_SUB(NOW(), INTERVAL 2 MONTH) - INTERVAL 23 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d1, 2, 6, 510.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 1 MONTH) + INTERVAL 5 DAY);
+  VALUES (1, @d1, 2, 6, 510.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 1 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d2, 1, 2, 640.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 1 MONTH) + INTERVAL 11 DAY);
+  VALUES (1, @d2, 1, 2, 640.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 1 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d4, 2, 5, 425.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 1 MONTH) + INTERVAL 17 DAY);
+  VALUES (3, @d4, 2, 5, 425.00, 'finalizado', DATE_SUB(NOW(), INTERVAL 1 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 4, 60.00, 'moldeado', DATE_SUB(NOW(), INTERVAL 1 MONTH) + INTERVAL 23 DAY);
+  VALUES (1, @d0, 1, 4, 60.00, 'moldeado', DATE_SUB(NOW(), INTERVAL 1 MONTH) - INTERVAL 23 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (3, @d3, 1, 3, 45.00, 'en_calentamiento', DATE_SUB(NOW(), INTERVAL 0 MONTH) + INTERVAL 5 DAY);
+  VALUES (3, @d3, 1, 3, 45.00, 'en_calentamiento', DATE_SUB(NOW(), INTERVAL 0 MONTH) - INTERVAL 5 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d0, 1, 5, 75.00, 'registrado', DATE_SUB(NOW(), INTERVAL 0 MONTH) + INTERVAL 11 DAY);
+  VALUES (1, @d0, 1, 5, 75.00, 'registrado', DATE_SUB(NOW(), INTERVAL 0 MONTH) - INTERVAL 11 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d6, 1, 4, 60.00, 'en_calentamiento', DATE_SUB(NOW(), INTERVAL 0 MONTH) + INTERVAL 17 DAY);
+  VALUES (4, @d6, 1, 4, 60.00, 'en_calentamiento', DATE_SUB(NOW(), INTERVAL 0 MONTH) - INTERVAL 17 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (1, @d1, 2, 2, 170.00, 'moldeado', DATE_SUB(NOW(), INTERVAL 0 MONTH) + INTERVAL 23 DAY);
+  VALUES (1, @d1, 2, 2, 170.00, 'moldeado', DATE_SUB(NOW(), INTERVAL 0 MONTH) - INTERVAL 23 DAY);
 INSERT INTO pedidos (emprendedor_id, diseno_id, material_id, cantidad, gramos_totales, estado, fecha)
-  VALUES (4, @d5, 1, 1, 320.00, 'registrado', DATE_SUB(NOW(), INTERVAL 0 MONTH) + INTERVAL 29 DAY);
+  VALUES (4, @d5, 1, 1, 320.00, 'registrado', DATE_SUB(NOW(), INTERVAL 0 MONTH) - INTERVAL 29 DAY);
 
 COMMIT;
 -- Fin de datos demo.
