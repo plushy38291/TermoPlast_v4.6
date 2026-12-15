@@ -1,0 +1,6 @@
+.git
+*.zip
+credenciales.txt
+**/__pycache__
+*.pyc
+docs/prototipo

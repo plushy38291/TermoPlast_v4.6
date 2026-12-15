@@ -1,0 +1,52 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-rootpass}
+      MARIADB_DATABASE: ${DB_NAME:-termoplast}
+      MARIADB_USER: ${DB_USER:-termoplast}
+      MARIADB_PASSWORD: ${DB_PASS:-termoplast}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile.chatbot
+    restart: unless-stopped
+    environment:
+      TERMOPLAST_LLM_KEY: ${TERMOPLAST_LLM_KEY:-}
+    volumes:
+      - ./chatbot/conocimiento.json:/app/conocimiento.json
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-termoplast}
+      DB_USER: ${DB_USER:-termoplast}
+      DB_PASS: ${DB_PASS:-termoplast}
+      CHATBOT_URL: http://chatbot:5001
+      URL_PUBLICA: ${URL_PUBLICA:-}
+      CARTO_KEY: ${CARTO_KEY:-}
+    volumes:
+      - disenos_svg:/var/www/html/disenos_svg
+    ports:
+      - "8080:80"
+    depends_on:
+      db: { condition: service_healthy }
+      chatbot: { condition: service_started }
+
+volumes:
+  db_data:
+  disenos_svg:

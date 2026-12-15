@@ -1,0 +1,11 @@
+{
+  "name": "TermoPlast (Docker full stack)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "forwardPorts": [8080],
+  "portsAttributes": { "8080": { "label": "TermoPlast (web)", "onAutoForward": "openBrowser" } },
+  "postCreateCommand": "cp -n .env.example .env || true; docker compose up --build -d",
+  "postStartCommand": "docker compose up -d",
+  "postAttachCommand": { "ayuda": "bash -lc \"echo '==> TermoPlast levantando (~1-2 min la primera vez). Puerto 8080 en la pestana PORTS. Para el link publico: click derecho en 8080 -> Port Visibility -> Public. Admin: docker compose exec web php admin/crear_admin.php'\"" },
+  "remoteUser": "vscode"
+}

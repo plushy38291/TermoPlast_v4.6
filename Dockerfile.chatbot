@@ -1,0 +1,8 @@
+# Microservicio del chatbot (Python/Flask) servido con gunicorn
+FROM python:3.12-slim
+WORKDIR /app
+COPY chatbot/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt gunicorn
+COPY chatbot/ .
+EXPOSE 5001
+CMD ["gunicorn", "-b", "0.0.0.0:5001", "-w", "1", "-t", "180", "app:app"]
