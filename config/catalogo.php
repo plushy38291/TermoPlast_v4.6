@@ -9,12 +9,54 @@
 // Tipos oficiales. Claves SIEMPRE en minúscula.
 $TIPOS_OBJETO = ['maceta', 'portavasos', 'llavero'];
 
-// Gramos de plástico por UNIDAD (⚠️ ajustar con datos reales de tu máquina).
-$GRAMOS_POR_TIPO = [
-    'maceta'     => 460,
-    'portavasos' => 320,
-    'llavero'    => 85,
+// ------------------------------------------------------------
+// PESO DE CADA PIEZA, calculado desde sus MEDIDAS de referencia.
+//   gramos = volumen (cm³) × densidad del HDPE (0,95 g/cm³)
+// Las medidas son las de la pieza estándar de cada tipo; si cambia el
+// molde, se tocan acá y todo el sistema (pedidos, impacto, simulador,
+// chatbot) se recalcula solo.
+// ------------------------------------------------------------
+$DENSIDAD_HDPE = 0.95;   // g/cm³ (polietileno de alta densidad, el de las tapitas)
+
+$MEDIDAS_REF = [
+    // Llavero rectangular de 50 × 30 mm, 4 mm de espesor, con agujero de Ø 5 mm.
+    'llavero'    => ['ancho' => 50, 'largo' => 30, 'espesor' => 4, 'agujero' => 5],
+    // Portavasos redondo de Ø 100 mm y 5 mm de espesor.
+    'portavasos' => ['diametro' => 100, 'espesor' => 5],
+    // Maceta cónica: boca Ø 100 mm, base Ø 75 mm, 90 mm de alto,
+    // pared de 3 mm y fondo de 4 mm.
+    'maceta'     => ['diam_boca' => 100, 'diam_base' => 75, 'alto' => 90, 'pared' => 3, 'fondo' => 4],
 ];
+
+/** Volumen en cm³ de la pieza estándar de cada tipo (medidas en mm). */
+if (!function_exists('volumen_pieza_cm3')) {
+function volumen_pieza_cm3(string $tipo, array $m): float {
+    switch ($tipo) {
+        case 'llavero':
+            $mm3 = $m['ancho'] * $m['largo'] * $m['espesor']
+                 - M_PI * ($m['agujero'] / 2) ** 2 * $m['espesor'];
+            break;
+        case 'portavasos':
+            $mm3 = M_PI * ($m['diametro'] / 2) ** 2 * $m['espesor'];
+            break;
+        case 'maceta':
+            $r1 = $m['diam_boca'] / 2; $r2 = $m['diam_base'] / 2;
+            $generatriz = sqrt($m['alto'] ** 2 + ($r1 - $r2) ** 2);
+            $mm3 = M_PI * ($r1 + $r2) * $generatriz * $m['pared']   // pared lateral
+                 + M_PI * $r2 ** 2 * $m['fondo'];                    // fondo
+            break;
+        default:
+            $mm3 = 0;
+    }
+    return $mm3 / 1000;
+}
+}
+
+// Gramos de plástico por UNIDAD (se calculan desde las medidas de arriba).
+$GRAMOS_POR_TIPO = [];
+foreach ($MEDIDAS_REF as $tipo => $m) {
+    $GRAMOS_POR_TIPO[$tipo] = (int)ceil(volumen_pieza_cm3($tipo, $m) * $DENSIDAD_HDPE);
+}
 
 // Horas de taller por UNIDAD (para el KPI de trabajo inclusivo).
 $HORAS_POR_TIPO = [
@@ -58,8 +100,11 @@ $LIMITES = [
     'altura_mm' => 200,   // 20 cm (espesor/alto)
 ];
 
-// Peso promedio de una tapita (para estimar cuántas se necesitan).
-$PESO_TAPITA_G = 2.5;
+// Peso de una tapita de referencia: tapa de gaseosa 28 mm (rosca PCO 1881,
+// la de las botellas de Manaos y la mayoría de las gaseosas), de HDPE,
+// Ø 31,5 mm × 15,4 mm de alto, ≈ 2,15 g. Conviene confirmarlo pesando
+// 10 tapitas reales en una balanza de cocina y dividiendo por 10.
+$PESO_TAPITA_G = 2.15;
 
 // Puntos de retiro disponibles (por ahora, uno solo).
 $PUNTOS_RETIRO = [

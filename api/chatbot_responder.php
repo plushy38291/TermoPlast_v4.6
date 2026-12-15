@@ -356,7 +356,7 @@ if ($intencion === "estado_pedido") {
         $handoff = ['tipo' => $tipo, 'cant' => (int)$cant];
         $g_unit  = $GRAMOS_POR_TIPO[$tipo] ?? 0;
         $g_total = $g_unit * $cant;
-        $tapitas = $PESO_TAPITA_G > 0 ? (int)round($g_total / $PESO_TAPITA_G) : 0;
+        $tapitas = $PESO_TAPITA_G > 0 ? (int)ceil($g_total / $PESO_TAPITA_G) : 0;
         $kg      = round($g_total / 1000, 2);
         $co2g    = (float)$pdo->query("SELECT AVG(co2_por_gramo) FROM materiales")->fetchColumn();
         $co2     = round($g_total * $co2g, 2);

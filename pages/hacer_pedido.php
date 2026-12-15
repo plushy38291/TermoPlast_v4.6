@@ -210,7 +210,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                 <div class="summary-item"><span>Tapitas necesarias:</span><strong id="resTapitas" style="color: var(--primary); font-size: 1.2rem;">0 tapitas</strong></div>
                 <div class="summary-item"><span>CO₂ evitado:</span><strong id="resCO2">0 kg</strong></div>
                 <div class="info-box">
-                    💡 <strong>Cálculo estimado:</strong> cada tapita equivale en promedio a <?php echo $PESO_TAPITA_G; ?> g de plástico recuperado.
+                    💡 <strong>Cálculo estimado:</strong> cada tapita de gaseosa (28 mm) equivale en promedio a <?php echo number_format($PESO_TAPITA_G, 2, ',', '.'); ?> g de plástico recuperado.
                 </div>
             </div>
         </div>
@@ -226,7 +226,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
             const gramosUnit = optD ? parseFloat(optD.getAttribute('data-gramos') || 0) : 0;
             const co2PorG    = optM ? parseFloat(optM.getAttribute('data-co2') || 0) : 0;
             const pesoTotal = gramosUnit * cantidad;
-            const tapitas   = Math.round(pesoTotal / PESO_TAPITA);
+            const tapitas   = Math.ceil(pesoTotal / PESO_TAPITA);
             const co2Kg     = (pesoTotal * co2PorG).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.getElementById('resPeso').innerText    = pesoTotal.toLocaleString('es-AR') + ' g';
             document.getElementById('resTapitas').innerText = tapitas.toLocaleString('es-AR') + ' tapitas';

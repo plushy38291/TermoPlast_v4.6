@@ -43,7 +43,7 @@
 
     {"id": "tapitas", "tema": "Aporte de tapitas",
      "claves": "tapitas, aportar, llevar material, cuantas tapitas, peso, gramos, juntar",
-     "texto": "El sistema calcula cuántas tapitas necesita cada pedido. Cómo se aporta el material (si lo lleva el emprendedor o lo pone el taller) se coordina en el punto de retiro. El peso de referencia es de aproximadamente 2,5 gramos por tapita."},
+     "texto": "El sistema calcula cuántas tapitas necesita cada pedido. Cómo se aporta el material (si lo lleva el emprendedor o lo pone el taller) se coordina en el punto de retiro. El peso de referencia es de aproximadamente 2,15 gramos por tapita (tapa de gaseosa de 28 mm, como las de Manaos). Piezas estándar: llavero 6 g (3 tapitas), portavasos 38 g (18 tapitas) y maceta 88 g (41 tapitas)."},
 
     {"id": "impacto", "tema": "Impacto ambiental y cómo se mide",
      "claves": "impacto, co2, ambiental, ecologico, cuanto reciclo, huella, kg reciclados, medir",

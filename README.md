@@ -294,7 +294,7 @@ accionar** dentro de la app. Tres mejoras concretas, todas defendibles:
   y el **CO₂ evitado**. Si le falta un dato (la pieza o el número) lo pide. Es
   robusto: no confunde el "2" de *"co₂"* con una cantidad.
 
-  > Ej.: *"20 llaveros"* → 85 g × 20 = **1.700 g** → **680 tapitas** · **1,7 kg**.
+  > Ej.: *"20 llaveros"* → 6 g × 20 = **120 g** → **56 tapitas** (2,15 g c/u) · **0,12 kg**.
 
 - **Acciona dentro de la app (botones de acceso directo)**: cuando la respuesta
   tiene un siguiente paso natural, el asistente ofrece un **botón** que te lleva
