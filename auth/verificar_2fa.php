@@ -8,6 +8,7 @@
 require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
 require __DIR__ . '/../includes/seguridad.php';
+require __DIR__ . '/../includes/totp.php';
 
 // Si ya está logueado, no hay nada que verificar.
 if (isset($_SESSION["emprendedor_id"])) {
@@ -48,7 +49,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     $codigo = trim($_POST["codigo"] ?? "");
-    if (password_verify($codigo, $p["hash"])) {
+    $valido = false;
+    if (($p["modo"] ?? "") === "totp") {
+        // Código de la app: lo verificamos contra el secreto guardado y
+        // anotamos el paso usado para que el mismo código no sirva dos veces.
+        $st = $pdo->prepare("SELECT totp_secreto, totp_ultimo_paso FROM emprendedores WHERE id = ?");
+        $st->execute([$p["id"]]);
+        $fila = $st->fetch();
+        $paso = $fila ? totp_verificar((string)$fila["totp_secreto"], $codigo,
+                                       $fila["totp_ultimo_paso"] !== null ? (int)$fila["totp_ultimo_paso"] : null) : null;
+        if ($paso !== null) {
+            $pdo->prepare("UPDATE emprendedores SET totp_ultimo_paso = ? WHERE id = ?")->execute([$paso, $p["id"]]);
+            $valido = true;
+        }
+    } else {
+        $valido = password_verify($codigo, $p["hash"]);
+    }
+    if ($valido) {
         // ¡Código correcto! Completamos el login.
         registrar_evento($pdo, '2fa_ok', "Verificación 2FA correcta", $p["email"]);
         registrar_evento($pdo, 'login_ok', "Emprendedor #{$p['id']} (2FA)", $p["email"]);
@@ -94,7 +111,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <span>TermoPlast</span>
             </div>
             <h1 class="auth-title">Verificación en dos pasos 🔐</h1>
+            <?php if (($p["modo"] ?? "") === "totp"): ?>
+            <p class="auth-subtitle">Abrí tu app de autenticación (Google Authenticator, Microsoft Authenticator…) e ingresá el código de 6 dígitos de <strong>TermoPlast</strong>.</p>
+            <?php else: ?>
             <p class="auth-subtitle">Ingresá el código de 6 dígitos para completar tu acceso.</p>
+            <?php endif; ?>
 
             <?php if (isset($_SESSION["2fa_demo"])): ?>
                 <div class="info-box" style="margin-bottom:16px;">
@@ -113,7 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="form-group">
                     <label>Código de verificación</label>
                     <input type="text" name="codigo" inputmode="numeric" pattern="\d{6}" maxlength="6"
-                           placeholder="______" autocomplete="one-time-code" required
+                           placeholder="______" autocomplete="one-time-code" autofocus required
                            style="letter-spacing:6px; text-align:center; font-size:1.3rem;">
                 </div>
                 <button type="submit" class="btn btn-block">Verificar y entrar →</button>

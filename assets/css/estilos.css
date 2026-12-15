@@ -1186,3 +1186,12 @@ input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito
 .visor-3d-hint { font-size:.8rem; color:var(--text-muted); margin:8px 0 0; }
 @media (max-width:560px) { .visor-3d { height:320px; } }
 .svg-visor[hidden] { display:none !important; }
+
+/* ===== Perfil: 2FA con app ===== */
+.dosfa-pasos { margin:0 0 12px; padding-left:20px; font-size:.88rem; }
+.dosfa-pasos li { margin-bottom:4px; }
+.dosfa-qr { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--surface-2); border-radius:var(--radius-md); padding:12px; margin-bottom:12px; }
+.dosfa-qr .qr-box { background:#fff; border-radius:8px; line-height:0; }
+.dosfa-qr > div:last-child { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.dosfa-clave { font-size:.95rem; font-weight:700; letter-spacing:.06em; word-break:break-all; user-select:all; }
+.dosfa-input { letter-spacing:6px; text-align:center; font-size:1.2rem; margin-bottom:10px; }

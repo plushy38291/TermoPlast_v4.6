@@ -12,6 +12,7 @@ require __DIR__ . '/../includes/proteger.php';
 require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
 require __DIR__ . '/../includes/seguridad.php';
+require __DIR__ . '/../includes/totp.php';
 
 $mensaje = "";
 $tipo_alerta = "";
@@ -142,26 +143,64 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['cambiar_password'])) 
 }
 
 // ------------------------------------------------------------
-// C) ACTIVAR / DESACTIVAR verificación en dos pasos (2FA)
+// C) VERIFICACIÓN EN DOS PASOS (2FA) con app de autenticación (TOTP)
+//    1) "Configurar" genera un secreto (queda en la sesión, no en la base).
+//    2) El usuario escanea el QR y confirma con un código: recién ahí se
+//       guarda el secreto y se activa. Así nadie queda bloqueado por un
+//       QR mal escaneado.
+//    3) Para desactivar hay que ingresar un código válido de la app.
 // ------------------------------------------------------------
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['toggle_2fa'])) {
+$totp_ok = totp_columnas_ok($pdo);
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['accion_2fa']) && $totp_ok) {
     csrf_validar();
-    $activar = ($_POST['toggle_2fa'] === 'activar') ? 1 : 0;
-    $upd = $pdo->prepare("UPDATE emprendedores SET dosfa = ? WHERE id = ?");
-    $upd->execute([$activar, $_SESSION['emprendedor_id']]);
-    registrar_evento($pdo, '2fa_config',
-        $activar ? "Activó verificación en dos pasos" : "Desactivó verificación en dos pasos",
-        (string)$_SESSION['emprendedor_id']);
-    $mensaje = $activar
-        ? "Verificación en dos pasos ACTIVADA. La próxima vez que entres te pediremos un código."
-        : "Verificación en dos pasos desactivada.";
-    $tipo_alerta = "success";
+    $eid2 = (int)$_SESSION['emprendedor_id'];
+    $acc  = $_POST['accion_2fa'];
+    if ($acc === 'iniciar') {
+        $_SESSION['totp_nuevo'] = totp_generar_secreto();
+        $mensaje = "Escaneá el código QR con tu app y confirmá con el código que te muestra.";
+        $tipo_alerta = "success";
+    } elseif ($acc === 'cancelar') {
+        unset($_SESSION['totp_nuevo']);
+        $mensaje = "Configuración del 2FA cancelada.";
+        $tipo_alerta = "success";
+    } elseif ($acc === 'confirmar' && !empty($_SESSION['totp_nuevo'])) {
+        $paso = totp_verificar($_SESSION['totp_nuevo'], (string)($_POST['codigo_2fa'] ?? ''));
+        if ($paso !== null) {
+            $pdo->prepare("UPDATE emprendedores SET dosfa = 1, totp_secreto = ?, totp_ultimo_paso = ? WHERE id = ?")
+                ->execute([$_SESSION['totp_nuevo'], $paso, $eid2]);
+            unset($_SESSION['totp_nuevo']);
+            registrar_evento($pdo, '2fa_config', "Activó 2FA con app de autenticación", (string)$eid2);
+            $mensaje = "Verificación en dos pasos ACTIVADA. La próxima vez que entres te vamos a pedir el código de tu app.";
+            $tipo_alerta = "success";
+        } else {
+            $mensaje = "El código no coincide. Revisá que la hora del teléfono sea automática y probá con el código nuevo.";
+            $tipo_alerta = "error";
+        }
+    } elseif ($acc === 'desactivar') {
+        $st = $pdo->prepare("SELECT totp_secreto, totp_ultimo_paso FROM emprendedores WHERE id = ?");
+        $st->execute([$eid2]);
+        $f = $st->fetch();
+        $tiene_app = $f && !empty($f['totp_secreto']);
+        $paso = $tiene_app ? totp_verificar($f['totp_secreto'], (string)($_POST['codigo_2fa'] ?? ''),
+                                            $f['totp_ultimo_paso'] !== null ? (int)$f['totp_ultimo_paso'] : null) : 0;
+        if (!$tiene_app || $paso !== null) {
+            $pdo->prepare("UPDATE emprendedores SET dosfa = 0, totp_secreto = NULL, totp_ultimo_paso = NULL WHERE id = ?")
+                ->execute([$eid2]);
+            registrar_evento($pdo, '2fa_config', "Desactivó verificación en dos pasos", (string)$eid2);
+            $mensaje = "Verificación en dos pasos desactivada.";
+            $tipo_alerta = "success";
+        } else {
+            $mensaje = "Para desactivar el 2FA ingresá un código válido de tu app.";
+            $tipo_alerta = "error";
+        }
+    }
 }
 
 // Traemos los datos actuales para mostrarlos en el formulario.
 $cols = $perfil_ampliado
     ? "nombre, email, dosfa, marca, rubro, descripcion, telefono, web, localidad"
     : "nombre, email, dosfa";
+if ($totp_ok) { $cols .= ", totp_secreto"; }
 $stmt = $pdo->prepare("SELECT $cols FROM emprendedores WHERE id = ?");
 $stmt->execute([$_SESSION['emprendedor_id']]);
 $yo = $stmt->fetch();
@@ -275,22 +314,67 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                 <button type="submit" name="cambiar_password" class="btn btn-block">Actualizar contraseña</button>
             </form>
 
-            <div class="card">
+            <?php
+              $con_app   = !empty($yo['totp_secreto']);
+              $activo2fa = (int)$yo['dosfa'] === 1;
+              $nuevo     = $_SESSION['totp_nuevo'] ?? null;
+            ?>
+            <div class="card" id="dosfa">
                 <h3 style="margin-top:0;">Verificación en dos pasos (2FA)</h3>
                 <p style="font-size:0.9rem; color:var(--text-muted);">
-                    Suma un código de un solo uso al iniciar sesión. Estado actual:
-                    <strong style="color:<?php echo ((int)$yo['dosfa'] === 1) ? 'var(--success-text)' : 'var(--warning-text)'; ?>;">
-                        <?php echo ((int)$yo['dosfa'] === 1) ? 'ACTIVADA' : 'Desactivada'; ?>
+                    Además de la contraseña, al entrar te pedimos un código de 6 dígitos que genera una app en tu celular
+                    (Google Authenticator, Microsoft Authenticator, Authy…). Estado:
+                    <strong style="color:<?php echo $activo2fa ? 'var(--success-text)' : 'var(--warning-text)'; ?>;">
+                        <?php echo $activo2fa ? ($con_app ? 'ACTIVADA con app' : 'ACTIVADA (modo demostración)') : 'Desactivada'; ?>
                     </strong>.
                 </p>
-                <form method="post" action="">
-                    <?php csrf_campo(); ?>
-                    <?php if ((int)$yo['dosfa'] === 1): ?>
-                        <button type="submit" name="toggle_2fa" value="desactivar" class="btn btn-secondary btn-block">Desactivar 2FA</button>
-                    <?php else: ?>
-                        <button type="submit" name="toggle_2fa" value="activar" class="btn btn-block">Activar 2FA</button>
-                    <?php endif; ?>
-                </form>
+                <?php if (!$totp_ok): ?>
+                    <p class="alert alert-error" style="margin:0;">No se pudo preparar la base para el 2FA. Aplicá <code>sql/9d_totp.sql</code>.</p>
+                <?php elseif ($nuevo): ?>
+                    <ol class="dosfa-pasos">
+                        <li>Abrí tu app de autenticación y tocá <strong>+</strong> → <em>Escanear código QR</em>.</li>
+                        <li>Escaneá este código (o cargá la clave a mano).</li>
+                        <li>Escribí abajo el código de 6 dígitos que te muestra la app.</li>
+                    </ol>
+                    <div class="dosfa-qr">
+                        <div class="qr-box" data-qr="<?php echo htmlspecialchars(totp_uri($nuevo, $yo['email'])); ?>" aria-label="Código QR para la app de autenticación"></div>
+                        <div>
+                            <small style="color:var(--text-muted);">Clave para cargar a mano</small>
+                            <code class="dosfa-clave"><?php echo htmlspecialchars(totp_formatear($nuevo)); ?></code>
+                            <small style="color:var(--text-muted);">Tipo: basada en tiempo · 6 dígitos</small>
+                        </div>
+                    </div>
+                    <form method="post" action="#dosfa" class="dosfa-form">
+                        <?php csrf_campo(); ?>
+                        <label for="codigo_2fa">Código de la app</label>
+                        <input type="text" id="codigo_2fa" name="codigo_2fa" inputmode="numeric" pattern="\d{6}" maxlength="6"
+                               placeholder="______" autocomplete="one-time-code" required class="dosfa-input">
+                        <button type="submit" name="accion_2fa" value="confirmar" class="btn btn-block">Confirmar y activar</button>
+                    </form>
+                    <form method="post" action="#dosfa" style="margin-top:8px;">
+                        <?php csrf_campo(); ?>
+                        <button type="submit" name="accion_2fa" value="cancelar" class="btn btn-secondary btn-block">Cancelar</button>
+                    </form>
+                <?php elseif ($activo2fa && $con_app): ?>
+                    <form method="post" action="#dosfa" class="dosfa-form">
+                        <?php csrf_campo(); ?>
+                        <label for="codigo_2fa">Para desactivarla, ingresá un código de tu app</label>
+                        <input type="text" id="codigo_2fa" name="codigo_2fa" inputmode="numeric" pattern="\d{6}" maxlength="6"
+                               placeholder="______" autocomplete="one-time-code" required class="dosfa-input">
+                        <button type="submit" name="accion_2fa" value="desactivar" class="btn btn-secondary btn-block">Desactivar 2FA</button>
+                    </form>
+                <?php else: ?>
+                    <form method="post" action="#dosfa">
+                        <?php csrf_campo(); ?>
+                        <?php if ($activo2fa): ?>
+                            <p style="font-size:.85rem;">Tu 2FA está en modo demostración (el código se muestra en pantalla). Pasalo a una app para que sea seguro de verdad.</p>
+                        <?php endif; ?>
+                        <button type="submit" name="accion_2fa" value="iniciar" class="btn btn-block"><?php echo $activo2fa ? 'Configurar con app' : 'Activar 2FA'; ?></button>
+                        <?php if ($activo2fa): ?>
+                            <button type="submit" name="accion_2fa" value="desactivar" class="btn btn-secondary btn-block" style="margin-top:8px;">Desactivar 2FA</button>
+                        <?php endif; ?>
+                    </form>
+                <?php endif; ?>
             </div>
             </div>
             <div class="perfil-col">
@@ -359,5 +443,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
 
     <?php include __DIR__ . '/../includes/footer.php'; ?>
     <script src="<?php echo BASE_URL; ?>/assets/js/password_fuerza.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/vendor/qrcode.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/qr.js"></script>
 </body>
 </html>

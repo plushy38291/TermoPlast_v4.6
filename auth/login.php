@@ -7,6 +7,7 @@
 require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
 require __DIR__ . '/../includes/seguridad.php';
+require __DIR__ . '/../includes/totp.php';
 
 if (isset($_SESSION["emprendedor_id"])) {
     header("Location: " . BASE_URL . "/pages/panel.php");
@@ -54,7 +55,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             registrar_intento($pdo, $email, true);
 
             // ¿Tiene activada la verificación en dos pasos (2FA)?
+            if ((int)($emprendedor["dosfa"] ?? 0) === 1 && totp_columnas_ok($pdo)
+                && !empty($emprendedor["totp_secreto"])) {
+                // 2FA con APP DE AUTENTICACIÓN (TOTP): no se genera ni se muestra
+                // ningún código; lo da el teléfono del usuario.
+                $_SESSION["2fa_pendiente"] = [
+                    "id"     => $emprendedor["id"],
+                    "nombre" => $emprendedor["nombre"],
+                    "exp"    => time() + 300,
+                    "email"  => $email,
+                    "modo"   => "totp",
+                ];
+                unset($_SESSION["2fa_demo"]);
+                registrar_evento($pdo, '2fa_enviado', "Esperando código de la app de autenticación", $email);
+                header("Location: " . BASE_URL . "/auth/verificar_2fa.php");
+                exit;
+            }
             if ((int)($emprendedor["dosfa"] ?? 0) === 1) {
+                // (Cuentas que activaron el 2FA antes de la app: código de demostración.)
                 // Generamos un código de 6 dígitos, lo guardamos HASHEADO y con
                 // vencimiento (5 min). La sesión queda "pendiente" hasta verificar.
                 $codigo = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
