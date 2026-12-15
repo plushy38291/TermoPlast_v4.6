@@ -19,7 +19,7 @@ if (is_array($cb_cfg) && !empty($cb_cfg['nombre_asistente'])) { $cb_nombre = $cb
         <span><?php echo htmlspecialchars($cb_nombre); ?></span>
         <button type="button" id="cb-cerrar" class="cb-cerrar" aria-label="Cerrar">✕</button>
     </header>
-    <div id="cb-body" class="cb-body">
+    <div id="cb-body" class="cb-body" data-uid="<?php echo (int)$_SESSION["emprendedor_id"]; ?>">
         <div class="cb-msg bot">¡Hola! 👋 Preguntame por el estado de tus pedidos, cómo subir un diseño, materiales, punto de retiro o tu impacto.</div>
     </div>
     <form id="cb-form" class="cb-form" autocomplete="off" data-ajax="1" data-endpoint="<?php echo BASE_URL; ?>/api/chatbot_responder.php">
