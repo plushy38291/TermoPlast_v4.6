@@ -84,7 +84,8 @@
     });
   }
   function textoIngresar() {
-    $('simIngresar').textContent = '+ Ingresar 10 tapitas (' + COLORES[est.color].n.toLowerCase() + ')';
+    var n = Math.min(10, Math.max(1, pieza().tapitas - est.carga.length));
+    $('simIngresar').textContent = '+ Ingresar ' + n + (n === 1 ? ' tapita (' : ' tapitas (') + COLORES[est.color].n.toLowerCase() + ')';
   }
 
   // ---------- carga en el molde ----------
@@ -104,15 +105,17 @@
   function actualizarCuenta() {
     var p = pieza(), n = est.carga.length;
     var gramos = Math.min(p.gramos, n * CFG.pesoTapita);
-    $('simCuenta').textContent = fmtNum(n) + ' de ' + fmtNum(p.tapitas) + ' tapitas · ' + fmtNum(gramos) + ' de ' + fmtNum(p.gramos) + ' g';
+    var dg = p.gramos < 10 ? 2 : 0;   // piezas chicas (moneda): con decimales
+    $('simCuenta').textContent = fmtNum(n) + ' de ' + fmtNum(p.tapitas) + ' tapitas · ' + fmtNum(gramos, dg) + ' de ' + fmtNum(p.gramos, dg) + ' g';
     $('simBarra').style.width = Math.min(100, n / p.tapitas * 100) + '%';
-    $('simLecCarga').textContent = fmtNum(gramos) + ' g';
+    $('simLecCarga').textContent = fmtNum(gramos, dg) + ' g';
     var lleno = n >= p.tapitas;
     $('simIniciar').disabled = !lleno || est.corriendo;
     $('simIngresar').disabled = lleno || est.corriendo;
     $('simLlenar').disabled = lleno || est.corriendo;
     $('simVaciar').disabled = n === 0 || est.corriendo;
     if (!est.corriendo) estado(lleno ? 'Carga completa' : (n ? 'Cargando' : 'En espera'));
+    textoIngresar();
   }
   function caer(cant, color) {
     var g = $('simCaida');
@@ -191,28 +194,34 @@
     actualizarCuenta();
     var T = mat().temp;
     var carga = $('simCarga');
+    // Minutos simulados de cada etapa (vienen del PHP; el calentamiento
+    // se escala según la temperatura objetivo: 200 °C ≈ 3,5 min).
+    var C = CFG.ciclo || { calentar_a_200: 3.5, prensado: 3, enfriado: 5 };
+    var tCal = C.calentar_a_200 * (T - 25) / (200 - 25);
+    var tBaja = 0.3, tPren = C.prensado, tFrio = C.enfriado;
+    var t1 = tCal, t2 = t1 + tBaja, t3 = t2 + tPren, t4 = t3 + tFrio;
     etapas(0); estado('Carga registrada', 'act'); reloj(0);
 
     esperar(600).then(function () {
       etapas(1); estado('Calentando a ' + T + ' °C', 'cal'); led('ledCal', true);
       return anim(4200, function (e) {
-        temperatura(25 + e * (T - 25)); reloj(e * 12);
+        temperatura(25 + e * (T - 25)); reloj(e * t1);
         $('simBlur').setAttribute('stdDeviation', (e * 2.4).toFixed(2));
       });
     }).then(function () {
       etapas(2); estado('Prensando', 'pren'); led('ledPren', true);
-      return anim(1500, function (e) { platoSup(e * 76); reloj(12 + e * 1); });
+      return anim(1500, function (e) { platoSup(e * 76); reloj(t1 + e * tBaja); });
     }).then(function () {
       $('simVapor').setAttribute('opacity', '1');
       return anim(2200, function (e) {
         $('simPresion').setAttribute('width', (e * 40).toFixed(1));
         carga.setAttribute('transform', 'translate(0 ' + (274 * e * 0.3).toFixed(2) + ') scale(1 ' + (1 - e * 0.3).toFixed(3) + ')');
-        reloj(13 + e * 5);
+        reloj(t2 + e * tPren);
       });
     }).then(function () {
       etapas(3); estado('Enfriando', 'frio'); led('ledCal', false); led('ledFrio', true);
       $('simVapor').setAttribute('opacity', '0');
-      return anim(3200, function (e) { temperatura(T - e * (T - 45)); reloj(18 + e * 12); });
+      return anim(3200, function (e) { temperatura(T - e * (T - 45)); reloj(t3 + e * tFrio); });
     }).then(function () {
       etapas(4); estado('Desmoldando', 'act'); led('ledPren', false);
       return anim(1300, function (e) {
@@ -246,6 +255,11 @@
     function con(o) { o.fill = 'url(#simMarmol)'; o.stroke = 'rgba(0,0,0,.35)'; o['stroke-width'] = 2; return o; }
     if (tipo === 'llavero') {
       el('path', con({ d: 'M44 34 h72 a18 18 0 0 1 18 18 v56 a18 18 0 0 1 -18 18 h-72 a18 18 0 0 1 -18 -18 v-56 a18 18 0 0 1 18 -18 z M44 52 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 z', 'fill-rule': 'evenodd' }), svg);
+    } else if (tipo === 'moneda') {
+      el('circle', con({ cx: 80, cy: 80, r: 56 }), svg);
+      el('circle', { cx: 80, cy: 80, r: 44, fill: 'none', stroke: 'rgba(0,0,0,.3)', 'stroke-width': 3, 'stroke-dasharray': '4 5' }, svg);
+      var t = el('text', { x: 80, y: 92, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 800, fill: 'rgba(0,0,0,.35)' }, svg);
+      t.textContent = 'TP';
     } else if (tipo === 'portavasos') {
       el('circle', con({ cx: 80, cy: 80, r: 62 }), svg);
       el('circle', { cx: 80, cy: 80, r: 50, fill: 'none', stroke: 'rgba(0,0,0,.25)', 'stroke-width': 2 }, svg);
@@ -274,9 +288,9 @@
     var ul = $('simResDatos');
     ul.innerHTML = '';
     [['Tapitas usadas', fmtNum(est.carga.length)],
-     ['Plástico', fmtNum(p.gramos) + ' g'],
+     ['Plástico', fmtNum(p.gramos, p.gramos < 10 ? 2 : 0) + ' g'],
      ['Material', m.nombre + ' a ' + m.temp + ' °C'],
-     ['Tiempo de ciclo', '~' + Math.round(est.minutos) + ' min'],
+     ['Tiempo de ciclo', '~' + fmtNum(est.minutos, 1) + ' min'],
      ['Colores', nombres.join(', ')]].forEach(function (r) {
       var li = document.createElement('li');
       li.innerHTML = '<span></span><strong></strong>';

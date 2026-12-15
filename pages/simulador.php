@@ -13,8 +13,17 @@ require __DIR__ . '/../includes/funciones.php';
 
 $materiales = $pdo->query("SELECT id, nombre, co2_por_gramo FROM materiales ORDER BY id")->fetchAll();
 
-// Temperatura aproximada de moldeo por material (ilustrativa).
+// Temperatura aproximada de moldeo por material.
 $TEMP_MOLDEO = ['HDPE' => 180, 'PP' => 200];
+
+// Tiempos del ciclo (minutos). Calentamiento MEDIDO en la máquina real:
+// llega a 200 °C en 3 a 4 minutos (tomamos 3,5). Prensado y enfriado son
+// estimados hasta medirlos; se cambian solo acá.
+$CICLO_MIN = [
+    'calentar_a_200' => 3.5,
+    'prensado'       => 3,
+    'enfriado'       => 5,
+];
 
 $piezas = [];
 foreach ($TIPOS_OBJETO as $t) {
@@ -26,6 +35,13 @@ foreach ($TIPOS_OBJETO as $t) {
         'tapitas' => $PESO_TAPITA_G > 0 ? (int)ceil($g / $PESO_TAPITA_G) : 0,
     ];
 }
+// Pieza de la prueba real (feria Ideart): una moneda = UNA tapita.
+$piezas[] = [
+    'tipo'    => 'moneda',
+    'nombre'  => 'Moneda (prueba Ideart)',
+    'gramos'  => round((float)$PESO_TAPITA_G, 2),
+    'tapitas' => 1,
+];
 $mats = [];
 foreach ($materiales as $m) {
     $mats[] = [
@@ -38,6 +54,7 @@ $CONFIG_SIM = [
     'piezas'      => $piezas,
     'materiales'  => $mats,
     'pesoTapita'  => (float)$PESO_TAPITA_G,
+    'ciclo'       => $CICLO_MIN,
     'estados'     => array_values(array_intersect_key($ESTADOS_PEDIDO, array_flip(['registrado','en_calentamiento','moldeado','finalizado']))),
     'urlPedido'   => url_publica_base() . '/pages/hacer_pedido.php',
 ];

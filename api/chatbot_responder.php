@@ -127,6 +127,10 @@ $INTENT_LABEL = [
     'calidad_piezas'    => 'la calidad de las piezas',
     'sustentabilidad'   => 'el impacto ambiental',
     'colores'           => 'los colores de las piezas',
+    'simulador'         => 'el simulador de la máquina',
+    'visor_3d'          => 'ver tu diseño en 3D',
+    'calculo_impacto'   => 'cómo se calcula el impacto',
+    'recuperar_2fa'     => 'un problema con el código 2FA',
 ];
 
 // Acciones (botones de navegación) que el bot ofrece según la intención.
@@ -152,6 +156,10 @@ $ACCIONES = [
     'envio'             => ['Ver Puntos de retiro','/pages/mapa.php'],
     'aportar_tapitas'   => ['Ver Puntos de retiro','/pages/mapa.php'],
     'sustentabilidad'   => ['Ver Impacto',        '/pages/impacto.php'],
+    'simulador'         => ['Abrir el Simulador', '/pages/simulador.php'],
+    'visor_3d'          => ['Ver Mis Diseños',    '/pages/mis_disenos.php'],
+    'calculo_impacto'   => ['Ver cómo se calcula', '/pages/impacto.php#como-calcula'],
+    'recuperar_2fa'     => ['Ir a Mi Perfil',     '/pages/perfil.php#dosfa'],
 ];
 
 // --- RAZONAMIENTO 1: entidad "número de pedido" ---

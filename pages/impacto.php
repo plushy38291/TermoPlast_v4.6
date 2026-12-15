@@ -174,7 +174,7 @@ $paletaLeg = ['#0e8f86','#15b3a6','#2bc0b0','#57d6c6','#73e8cd'];
                 <p>De petróleo crudo sin extraer gracias al reciclaje mecánico.</p>
             </div>
         </div>
-        <details class="card como-calcula">
+        <details class="card como-calcula" id="como-calcula">
             <summary>¿Cómo se calcula?</summary>
             <p class="cc-intro">Solo cuentan tus pedidos <strong>finalizados</strong>. Todo parte de los gramos de plástico de cada pedido, que el sistema calcula al pedir: <em>gramos por pieza × cantidad</em>.</p>
             <div class="cc-tabla">
