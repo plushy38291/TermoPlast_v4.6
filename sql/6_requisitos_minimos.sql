@@ -187,7 +187,7 @@ INSERT IGNORE INTO `diseno_etiquetas` (`diseno_id`, `etiqueta_id`) VALUES
 -- escuela si hace falta); los otros quedan inactivos como "próximamente",
 -- para que el filtro de activos/inactivos tenga datos.
 INSERT INTO `puntos_retiro` (`nombre`, `direccion`, `lat`, `lng`, `activo`) VALUES
-('E.E.S.T. N°3 "Roberto Arlt"', 'Isidro Casanova, La Matanza, Buenos Aires', -34.7052000, -58.5880000, 1),
+('E.E.S.T. N°3 "Roberto Arlt"', 'Las Araucarias 1450, Tortuguitas, Malvinas Argentinas, Buenos Aires', -34.4666000, -58.7561000, 1),
 ('Punto Verde CABA (próximamente)', 'Ciudad Autónoma de Buenos Aires', -34.6037000, -58.3816000, 0),
 ('Punto Verde La Plata (próximamente)', 'La Plata, Buenos Aires', -34.9214000, -57.9544000, 0);
 

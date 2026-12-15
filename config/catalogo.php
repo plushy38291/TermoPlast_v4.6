@@ -63,7 +63,7 @@ $PESO_TAPITA_G = 2.5;
 
 // Puntos de retiro disponibles (por ahora, uno solo).
 $PUNTOS_RETIRO = [
-    'Escuela Técnica N° 3 Roberto Arlt',
+    'Escuela Técnica N° 3 Roberto Arlt — Las Araucarias 1450, Tortuguitas',
 ];
 
 // ------------------------------------------------------------
