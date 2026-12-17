@@ -3,7 +3,7 @@
 //  pdf_simple.php — Generador de PDF MÍNIMO y SIN DEPENDENCIAS.
 //  Arma un PDF válido (1.4) con un título y una tabla de texto en
 //  fuente Courier, paginando solo con PHP. Suficiente para exportar
-//  listados (requisito 5). No usa librerías externas ni internet.
+//  listados. No usa librerías externas ni internet.
 // ============================================================
 
 class PDFSimple

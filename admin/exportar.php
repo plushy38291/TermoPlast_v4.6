@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-//  exportar.php — Exportación de listados (requisito 5).
+//  exportar.php — Exportación de listados.
 //  Formatos: CSV (Excel-friendly, con BOM) y PDF (generador propio).
 //  Tipos:    pedidos | emprendedores
 //  Acceso:   administrador y operador.

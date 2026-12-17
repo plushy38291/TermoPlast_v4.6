@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-//  mapa.php — Mapa de puntos de retiro (requisito 8, Leaflet).
+//  mapa.php — Mapa de puntos de retiro.
 //  Leaflet está EMBEBIDO localmente (assets/leaflet/). Lo único
 //  externo son los "tiles" (fondo) de OpenStreetMap, así que SOLO
 //  en esta página ampliamos la CSP para permitir esas imágenes.
@@ -106,6 +106,7 @@ try {
         });
 
         var mapa = L.map('mapa');
+        mapa.attributionControl.setPrefix(false);   // solo el crédito obligatorio del mapa
 
         // Degradado elegante: si NINGÚN tile carga (sin internet), mostramos un
         // aviso sobre el mapa y nos apoyamos en la lista de puntos de abajo.

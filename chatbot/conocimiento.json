@@ -23,7 +23,7 @@
    "id": "proceso",
    "tema": "Proceso y etapas de producción",
    "claves": "etapas, estados, proceso, produccion, en que anda, trazabilidad, registrado, calentamiento, moldeado, finalizado",
-   "texto": "La producción tiene cuatro estados que se ven en Seguimiento: Registrado, En calentamiento, Moldeado y Finalizado. Cuando el pedido está Finalizado queda listo para retirar. Cada pedido tiene trazabilidad etapa por etapa y un código QR."
+   "texto": "La producción tiene cuatro estados que se ven en Seguimiento: Registrado, En calentamiento, Moldeado y Finalizado. Cuando el pedido está Finalizado queda listo para retirar. Cada pedido tiene trazabilidad etapa por etapa y, cuando está listo, un código QR para retirarlo."
   },
   {
    "id": "como_pedir",
@@ -129,9 +129,9 @@
   },
   {
    "id": "qr",
-   "tema": "Código QR y trazabilidad",
-   "claves": "qr, codigo, escanear, celular, ficha publica, seguir desde el telefono",
-   "texto": "Cada pedido tiene un código QR que lleva a una ficha pública con el estado de producción, para seguir la trazabilidad desde el celular sin iniciar sesión."
+   "tema": "Código QR de retiro",
+   "claves": "qr, codigo, escanear, celular, retirar, retiro, entrega, comprobante, punto de retiro, taller",
+   "texto": "Cuando un pedido está Finalizado, en Seguimiento aparece un código QR de retiro. El emprendedor lo muestra en el punto de retiro; el administrador u operador lo escanea con el celular, ve de quién es el pedido y qué piezas tiene que entregar, y con un botón registra la entrega. Al emprendedor le llega un aviso en la campanita y el pedido queda como Entregado. Si lo escanea alguien que no es del taller, solo ve el estado del pedido, sin datos personales."
   },
   {
    "id": "simulador",

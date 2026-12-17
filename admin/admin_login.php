@@ -8,8 +8,19 @@ require_once __DIR__ . '/../includes/sesion_segura.php';
 require __DIR__ . '/../config/conexion.php';
 require __DIR__ . '/../includes/seguridad.php';
 
+// Si viene de escanear el QR de un pedido (?volver=CODIGO), después de
+// entrar lo llevamos de nuevo a esa ficha para registrar el retiro.
+if (isset($_GET['volver']) && preg_match('/^[A-Za-z0-9]{6,16}$/', $_GET['volver'])) {
+    $_SESSION['admin_volver'] = $_GET['volver'];
+}
+function admin_destino(): string {
+    $c = $_SESSION['admin_volver'] ?? '';
+    unset($_SESSION['admin_volver']);
+    return $c !== '' ? BASE_URL . '/pages/ficha_pedido.php?c=' . urlencode($c) : BASE_URL . '/admin/admin_panel.php';
+}
+
 if (isset($_SESSION["admin_id"])) {
-    header("Location: " . BASE_URL . "/admin/admin_panel.php");
+    header("Location: " . admin_destino());
     exit;
 }
 
@@ -48,12 +59,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             session_regenerate_id(true);
             $_SESSION["admin_id"]         = $admin["id"];
             $_SESSION["admin_usuario"]    = $admin["usuario"];
-            // Rol para el control de acceso (req 3). Compatibilidad: si la
+            // Rol para el control de acceso. Compatibilidad: si la
             // columna no existiera aún, asumimos 'administrador'.
             $_SESSION["admin_rol"]        = $admin["rol"] ?? 'administrador';
             $_SESSION["ultima_actividad"] = time();
 
-            header("Location: " . BASE_URL . "/admin/admin_panel.php");
+            header("Location: " . admin_destino());
             exit;
         } elseif ($admin && !$cuenta_activa && password_verify($pass, $admin["password"])) {
             registrar_intento($pdo, $identidad, false);

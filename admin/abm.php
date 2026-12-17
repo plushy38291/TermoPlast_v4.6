@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-//  abm.php — MOTOR DE ABM genérico (requisito 2).
+//  abm.php — MOTOR DE ABM genérico.
 //  Un solo controlador maneja los 5 ABM a partir de una CONFIG
 //  declarativa ($ENTIDADES). Cada entidad obtiene:
 //    Alta · Modificación · Baja lógica · Listado · Búsqueda · Filtros
@@ -287,7 +287,7 @@ $flash_t = ($_GET['t'] ?? 'success') === 'error' ? 'error' : 'success';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($cfg['titulo']); ?> — ABM — TermoPlast</title>
+    <title><?php echo htmlspecialchars($cfg['titulo']); ?> — TermoPlast Admin</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/estilos.css?v=<?php echo ASSET_V; ?>">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>/assets/img/favicon.svg">
     <meta name="theme-color" content="#15b3a6">
@@ -296,7 +296,7 @@ $flash_t = ($_GET['t'] ?? 'success') === 'error' ? 'error' : 'success';
     <?php $pagina_activa = $e; include __DIR__ . '/../includes/admin_header.php'; ?>
 
     <main class="main-content">
-        <h1><?php echo htmlspecialchars($cfg['titulo']); ?> <small style="font-weight:400; color:var(--text-soft);">· ABM</small></h1>
+        <h1><?php echo htmlspecialchars($cfg['titulo']); ?></h1>
 
         <?php if ($errores): ?>
             <div class="alert alert-error fade-in">

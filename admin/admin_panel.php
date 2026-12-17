@@ -263,7 +263,7 @@ try {
     <!-- SECCIÓN B: COLA DE PEDIDOS -->
     <h1 style="margin-top: 36px;">Cola de Fabricación de Pedidos 🛠️</h1>
 
-    <!-- Exportación del listado (requisito 5) -->
+    <!-- Exportación del listado -->
     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
         <span style="align-self:center; color:var(--text-soft); font-size:0.9rem;">Exportar pedidos:</span>
         <a class="btn btn-secondary" style="width:auto; padding:7px 14px;" href="<?php echo BASE_URL; ?>/admin/exportar.php?tipo=pedidos&formato=csv">⬇️ CSV</a>

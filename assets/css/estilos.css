@@ -1347,3 +1347,16 @@ input::-ms-reveal, input::-ms-clear { display:none; }   /* Edge: sin doble ojito
 .paginacion .actual { background:var(--primary); border-color:var(--primary); color:#fff; font-weight:700; }
 .paginacion .pag-info { border:0; color:var(--text-muted); }
 .dim-auto { margin:8px 0 0; font-size:.85rem; color:var(--success-text); }
+
+/* ===== V4.8 — QR de retiro ===== */
+.retiro-item.retiro-item-qr { display:flex; align-items:center; gap:16px; justify-content:flex-start; flex-wrap:wrap; }
+.retiro-item-qr .qr-box { flex:0 0 auto; }
+.retiro-item-txt { flex:1 1 220px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.retiro-item-txt p { margin:0; font-size:.88rem; color:var(--text-muted); }
+.retiro-taller { margin-top:16px; padding:16px; border:2px solid var(--primary); border-radius:14px; background:var(--surface); }
+.retiro-datos { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0 0 14px; font-size:.95rem; }
+.retiro-datos dt { color:var(--text-muted); font-weight:600; }
+.retiro-datos dd { margin:0; color:var(--text-main); }
+.btn-entregar { font-size:1.05rem; padding:14px; }
+.retiro-nota { margin:8px 0 0; font-size:.8rem; color:var(--text-muted); text-align:center; }
+.ficha-taller-link { text-align:center; margin:18px 0 0; font-size:.85rem; }

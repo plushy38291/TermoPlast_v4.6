@@ -12,6 +12,7 @@
 // ============================================================
 require __DIR__ . '/../includes/proteger_admin.php';
 require __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../includes/seguridad.php';   // registrar_evento() (auditoría)
 
 // Solo el administrador gestiona el conocimiento del asistente.
 requiere_rol('administrador');
@@ -70,12 +71,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             $resp = curl_exec($ch); $err = curl_errno($ch); curl_close($ch);
             if ($err || $resp === false) {
-                $mensaje = "El servicio del asistente no está activo. Levantá el chatbot (python app.py) e intentá de nuevo.";
+                $mensaje = "El asistente no está encendido en este momento. Esperá un minuto y volvé a intentar.";
                 $tipo_alerta = "error"; $offline = true;
             } else {
                 $j = json_decode($resp, true);
                 if (!empty($j['ok'])) {
-                    registrar_evento($pdo, 'kb_subida', "Documento al RAG: {$j['fuente']} ({$j['fragmentos']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
+                    registrar_evento($pdo, 'kb_subida', "Documento al asistente: {$j['fuente']} ({$j['fragmentos']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
                     $mensaje = "Documento «" . htmlspecialchars((string)$j['fuente']) . "» agregado: {$j['fragmentos']} fragmentos indexados.";
                     $tipo_alerta = "success";
                 } else {
@@ -97,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             [$ok, $datos, $off] = cb_post_json('/ingestar', ['nombre' => $nombre, 'texto' => $texto]);
             $offline = $off;
             if ($ok) {
-                registrar_evento($pdo, 'kb_subida', "Texto al RAG: {$datos['fuente']} ({$datos['fragmentos']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
+                registrar_evento($pdo, 'kb_subida', "Texto al asistente: {$datos['fuente']} ({$datos['fragmentos']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
                 $mensaje = "Texto «" . htmlspecialchars((string)$datos['fuente']) . "» agregado: {$datos['fragmentos']} fragmentos."; $tipo_alerta = "success";
             } else {
                 $mensaje = is_array($datos) ? ("No se pudo procesar: " . htmlspecialchars($datos['error'] ?? '')) : htmlspecialchars((string)$datos);
@@ -112,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         [$ok, $datos, $off] = cb_post_json('/eliminar_conocimiento', ['fuente' => $fuente]);
         $offline = $off;
         if ($ok) {
-            registrar_evento($pdo, 'kb_borrado', "Quitó del RAG: $fuente ({$datos['eliminados']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
+            registrar_evento($pdo, 'kb_borrado', "Quitó del asistente: $fuente ({$datos['eliminados']} frag.)", (string)($_SESSION['admin_id'] ?? ''));
             $mensaje = "Documento «" . htmlspecialchars($fuente) . "» eliminado del conocimiento."; $tipo_alerta = "success";
         } else {
             $mensaje = "No se pudo eliminar (¿servicio activo?)."; $tipo_alerta = "error";
@@ -165,7 +166,7 @@ if (function_exists('curl_init')) {
 
         <?php if (!$servicio_ok): ?>
             <div class="alert alert-error">
-                ⚠️ El servicio del asistente (Flask, puerto 5001) no responde. Para gestionar el conocimiento, levantá el chatbot: <code>python app.py</code> dentro de la carpeta <code>chatbot/</code>.
+                ⚠️ El asistente no está encendido en este momento (tarda alrededor de un minuto en arrancar). Esperá un poco y recargá la página.
             </div>
         <?php endif; ?>
 

@@ -219,10 +219,6 @@ $CONFIG_SIM = [
                     <svg viewBox="0 0 160 160" class="sim-res-pieza" id="simResPieza" aria-hidden="true"></svg>
                     <ul class="sim-res-datos" id="simResDatos"></ul>
                 </div>
-                <div class="sim-res-qr">
-                    <div class="qr-box" id="simQr"></div>
-                    <p class="sim-nota">Escaneá el QR para pedir esta pieza de verdad en TermoPlast.</p>
-                </div>
                 <div class="sim-acciones">
                     <a class="btn" href="<?php echo BASE_URL; ?>/pages/hacer_pedido.php">Hacer este pedido</a>
                     <button type="button" class="btn btn-secondary" id="simOtra">Moldear otra pieza</button>
@@ -231,7 +227,6 @@ $CONFIG_SIM = [
         </div>
     </main>
 
-    <script src="<?php echo BASE_URL; ?>/assets/js/vendor/qrcode.js"></script>
     <script src="<?php echo BASE_URL; ?>/assets/js/simulador.js?v=<?php echo ASSET_V; ?>"></script>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>

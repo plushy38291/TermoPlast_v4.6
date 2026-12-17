@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-//  roles.php — Control de acceso por ROL (requisito 3).
+//  roles.php — Control de acceso por ROL.
 //
 //  El sistema maneja TRES roles:
 //    · administrador  → acceso total (gestión de usuarios, seguridad).

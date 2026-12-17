@@ -1,5 +1,5 @@
 // ============================================================
-//  qr.js — Autogenera códigos QR en el navegador (requisito 6).
+//  qr.js — Autogenera códigos QR en el navegador.
 //  Busca todos los elementos con [data-qr] y dibuja adentro un QR
 //  que codifica la URL indicada. Usa la librería local qrcode.js
 //  (expone el global `qrcode`). La imagen es un data:GIF, permitido

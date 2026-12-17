@@ -72,16 +72,15 @@ try {
                 <p><code style="font-size:1.25rem;letter-spacing:.5px;background:var(--primary-soft);color:var(--primary);padding:.3rem .6rem;border-radius:8px;"><?php echo htmlspecialchars($clave_plana); ?></code></p>
                 <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
                 <p>⚠️ Anotá esta contraseña ahora: <strong>no se vuelve a mostrar</strong>. Después podés cambiarla.</p>
-                <p>🔒 Por seguridad, <strong>eliminá o renombrá</strong> <code>crear_admin.php</code>. Igual este script ya quedó inerte: no puede pisar la contraseña de un admin existente.</p>
+                <p>🔒 Guardá la contraseña en un lugar seguro. Esta página no se puede volver a usar: no cambia la contraseña de un administrador que ya existe.</p>
                 <a class="btn" href="<?php echo BASE_URL; ?>/admin/admin_login.php">Ir a iniciar sesión como Admin →</a>
             </div>
 
         <?php elseif ($estado === 'existe'): ?>
             <div class="card reveal">
                 <div class="card-h">Este script está deshabilitado ✅</div>
-                <p>Ya existe al menos un administrador en el sistema, así que <strong>crear_admin.php no hace nada</strong> (no toca ninguna contraseña). Es el comportamiento esperado y seguro.</p>
+                <p>Ya hay un administrador creado, así que esta página no hace nada y no cambia ninguna contraseña.</p>
                 <p>Si olvidaste la contraseña, cambiala desde la base de datos o desde otro admin; este script no sirve para recuperarla, justamente para que nadie pueda usarlo con ese fin.</p>
-                <p>🔒 Recomendado: <strong>eliminá o renombrá</strong> <code>crear_admin.php</code> del servidor.</p>
                 <a class="btn" href="<?php echo BASE_URL; ?>/admin/admin_login.php">Ir a iniciar sesión como Admin →</a>
             </div>
 

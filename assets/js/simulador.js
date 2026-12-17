@@ -298,16 +298,6 @@
       li.lastChild.textContent = r[1];
       ul.appendChild(li);
     });
-    var qr = $('simQr');
-    qr.innerHTML = '';
-    if (typeof qrcode !== 'undefined' && CFG.urlPedido) {
-      try {
-        var q = qrcode(0, 'M'); q.addData(CFG.urlPedido); q.make();
-        qr.innerHTML = q.createImgTag(4, 8);
-        var img = qr.querySelector('img');
-        if (img) { img.alt = 'QR para hacer un pedido'; img.style.width = '120px'; img.style.height = '120px'; img.style.imageRendering = 'pixelated'; }
-      } catch (e) { qr.textContent = ''; }
-    }
     $('simModal').hidden = false;
     $('simOtra').focus();
   }

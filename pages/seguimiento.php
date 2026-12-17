@@ -99,12 +99,10 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
             </div>
         <?php endif; ?>
 
-        <?php if ($qr_aviso && count($en_proceso) > 0): ?>
+        <?php if ($qr_aviso && count($listos_retiro) > 0): ?>
             <div class="alert alert-error fade-in" style="margin-bottom:16px;">
-                ⚠️ Los códigos QR apuntan a <strong>localhost</strong>, así que no se van a poder escanear
-                desde otro celular. Para habilitarlos, definí <code>URL_PUBLICA</code> en
-                <code>config/catalogo.php</code> con la IP de red de esta PC (ej:
-                <code>http://192.168.0.15/TermoPlast</code>) o entrá a la app por esa IP.
+                ⚠️ Estás entrando desde esta misma computadora, así que el código QR de retiro
+                no se va a poder abrir desde otro celular. Entrá a la app con su dirección pública.
             </div>
         <?php endif; ?>
 
@@ -128,9 +126,15 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                     </div>
                     <div class="retiro-lista">
                         <?php foreach ($listos_retiro as $p): ?>
-                            <div class="retiro-item">
-                                <div><strong>#<?php echo $p['id']; ?></strong> — <?php echo htmlspecialchars(tp_nombre_pieza($p['diseno_nombre'], $p['tipo_objeto'], $NOMBRE_LINDO)); ?> × <?php echo $p['cantidad']; ?></div>
-                                <span class="badge badge-finalizado">Listo para retirar</span>
+                            <?php $ficha_url = $HOST_BASE . '/pages/ficha_pedido.php?c=' . urlencode($p['codigo'] ?? ''); ?>
+                            <div class="retiro-item retiro-item-qr">
+                                <div class="qr-box" data-qr="<?php echo htmlspecialchars($ficha_url); ?>" aria-label="Código QR para retirar el pedido #<?php echo (int)$p['id']; ?>"></div>
+                                <div class="retiro-item-txt">
+                                    <div><strong>#<?php echo $p['id']; ?></strong> — <?php echo htmlspecialchars(tp_nombre_pieza($p['diseno_nombre'], $p['tipo_objeto'], $NOMBRE_LINDO)); ?> × <?php echo $p['cantidad']; ?></div>
+                                    <span class="badge badge-finalizado">Listo para retirar</span>
+                                    <p>Mostrá este código al retirar: el taller lo escanea con el celular y registra la entrega al instante.</p>
+                                    <small>Código: <strong><?php echo htmlspecialchars($p['codigo'] ?? ''); ?></strong></small>
+                                </div>
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -153,17 +157,6 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                                     <?php $clase = ''; if ($num < $paso_actual) $clase = 'completed'; elseif ($num == $paso_actual) $clase = 'active'; ?>
                                     <div class="step <?php echo $clase; ?>"><?php echo $num; ?><span class="step-label"><?php echo $label; ?></span></div>
                                 <?php endforeach; ?>
-                            </div>
-                        </div>
-
-                        <?php // QR (req 6): se autogenera en el navegador y lleva a la ficha pública del pedido. ?>
-                        <?php $ficha_url = $HOST_BASE . '/pages/ficha_pedido.php?c=' . urlencode($p['codigo'] ?? ''); ?>
-                        <div class="qr-flow">
-                            <div class="qr-box" data-qr="<?php echo htmlspecialchars($ficha_url); ?>" aria-label="Código QR del pedido"></div>
-                            <div class="qr-text">
-                                <strong>Seguimiento con QR</strong>
-                                <p>Escaneá este código para ver el estado de producción del pedido #<?php echo $p['id']; ?> desde el celular, sin iniciar sesión.</p>
-                                <a href="<?php echo htmlspecialchars($ficha_url); ?>" target="_blank" rel="noopener">Abrir ficha pública →</a>
                             </div>
                         </div>
 

@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-//  dashboard.php — Panel analítico (requisito 4) · V4.1
+//  dashboard.php — Panel analítico · V4.1
 //  Presenta los datos con la "forma mockup": stat-tiles con
 //  variación, flujo tipo embudo, anillos (gauges) y gráficos,
 //  todo con datos REALES. Dos series salen de STORED PROCEDURES.

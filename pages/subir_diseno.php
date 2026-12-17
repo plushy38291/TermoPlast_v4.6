@@ -145,7 +145,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
                         <div class="dropzone-text">
                             <span style="font-size: 2rem;">📄</span>
                             <p>Hacé clic o arrastrá tu archivo <strong>.SVG</strong> aquí</p>
-                            <small>Formato exclusivo soportado: SVG 1.1 (Vectores planos)</small>
+                            <small>Solo dibujos vectoriales en formato .SVG</small>
                         </div>
                     </div>
                 </div>
@@ -179,7 +179,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET" && ($flash = flash_tomar())) {
             </form>
 
             <div class="card summary-card">
-                <h3>Requisitos del Vector SVG</h3>
+                <h3>Qué tiene que tener tu archivo</h3>
                 <hr class="divider">
                 <ul class="svg-requirements-list">
                     <li>✔ <strong>Formato único:</strong> Debe ser un archivo estricto <code>.svg</code>.</li>

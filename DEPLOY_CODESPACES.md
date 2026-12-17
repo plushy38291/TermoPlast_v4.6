@@ -1,10 +1,10 @@
 # TermoPlast — Despliegue público con GitHub Codespaces
 
-Con esto conseguís el **despliegue web público 100% funcional** que pide la consigna,
+Con esto conseguís un **despliegue web público 100 % funcional**,
 gratis y sin tarjeta de crédito. Levanta todo el sistema (PHP + Python + MySQL) en la
 nube de GitHub y te da una URL accesible desde cualquier navegador.
 
-## Requisito
+## Qué necesitás
 - Una cuenta de **GitHub** (gratis). Codespaces viene incluido (120 horas/mes sin tarjeta).
 
 ## Paso 1 — Crear el repositorio
